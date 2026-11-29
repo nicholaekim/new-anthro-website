@@ -71,7 +71,7 @@ export const louisiana: Chapter = {
         title: "1930 Census: Enumerator Instructions, paragraphs 150, 151 and 155 (Column 12, “Color or race”)",
         holder: "U.S. Census Bureau (page image); IPUMS USA (online transcription)",
         reference:
-          "Paragraphs 150, 151 and 155; https://usa.ipums.org/usa/voliii/inst1930.shtml. Page image: U.S. Department of Commerce, Bureau of the Census, Fifteenth Census of the United States, Instructions to Enumerators, Population and Agriculture (Form 15-100; Washington: Government Printing Office, 1930), pp. 26-27, scan published by the U.S. Census Bureau at https://www.census.gov/content/dam/Census/programs-surveys/decennial/technical-documentation/questionnaires/1930instructions.pdf (PDF page 19).",
+          "Paragraphs 150, 151 and 155; https://usa.ipums.org/usa/voliii/inst1930.shtml. Page image: U.S. Department of Commerce, Bureau of the Census, Fifteenth Census: Instructions to Enumerators, Population and Agriculture (Form 15-100; Washington: Government Printing Office, 1930), pp. 26-27, scan published by the U.S. Census Bureau at https://www.census.gov/content/dam/Census/programs-surveys/decennial/technical-documentation/questionnaires/1930instructions.pdf (PDF page 19).",
         rights:
           "The IPUMS USA website carries a general site copyright notice; no separate rights statement is given for the instruction text. The U.S. Census Bureau scan carries no rights statement. Check before reuse.",
         alterations:
