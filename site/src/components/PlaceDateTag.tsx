@@ -2,9 +2,10 @@
 
 import { useActiveBeat } from "./StoryProgress";
 
-// Shows the historical year until the present-day beat (7) is the active section (StoryProgress),
-// so it changes only at that beat boundary. Without scripts it shows the historical year.
-// It never takes clicks. Below the breakpoint it sits on its own row under the header, at the
+// Shows the year of the era the reader is looking at (StoryProgress): the historical year before
+// beat 6, the era beat 6's stage shows while it is the active section (so leaving it upward shows
+// the historical year again, wherever its range was left), and 2020 from beat 7. Without scripts,
+// and before beat 6's stage is set up, it shows the historical year. It never takes clicks. Below the breakpoint it sits on its own row under the header, at the
 // right (the person card button is at the left of that row), so it covers no control; at the
 // breakpoint it sits in the header's row, which has room for it. The chapter's position
 // ("Chapter 1 of 4") sits beside it: in the header's row at every width, at its right end (the
@@ -22,8 +23,8 @@ export function PlaceDateTag({
   presentYear: number;
   position?: { number: number; count: number };
 }) {
-  const { activeBeat } = useActiveBeat();
-  const present = activeBeat !== null && activeBeat >= 7;
+  const { activeBeat, eraInView } = useActiveBeat();
+  const present = activeBeat !== null && (activeBeat >= 7 || (activeBeat === 6 && eraInView === "present"));
   return (
     <div className="pointer-events-none fixed right-2 top-0 z-30 flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:gap-3">
       {position && (
