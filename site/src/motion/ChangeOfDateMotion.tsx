@@ -202,24 +202,44 @@ export function ChangeOfDateMotion({
     { scope: wrapper, dependencies: [eraInView, mode], revertOnUpdate: true },
   );
 
-  // Both documents load once the stage nears the view. They stay lazy in the markup: without
-  // scripts they follow one another and load as they are reached; eager, Next would preload both
-  // with the page, and Chrome reports the preloads as unused.
+  // Both documents load early: at low priority once the page has loaded and the browser is idle,
+  // so a reader scrolling down at a normal pace on a slow connection does not meet an empty stage
+  // (on an emulated slow 4G connection, reading from section 3 at 1000px a second, the 2020 scan
+  // had not arrived by the midpoint of the pin when it was fetched only as the stage neared); and
+  // at once if the stage nears the view first (a jump straight to beat 6). They stay lazy in the
+  // markup: without scripts they follow one another and load as they are reached; eager, Next
+  // would preload both with the page, and Chrome reports the preloads as unused.
   useEffect(() => {
     const el = stage.current;
     if (!enhanced || !el) return;
-    const load = () => el.querySelectorAll<HTMLImageElement>("[data-document] img").forEach((img) => (img.loading = "eager"));
-    if (typeof IntersectionObserver === "undefined") return load();
+    const load = (priority: "low" | "auto") =>
+      el.querySelectorAll<HTMLImageElement>("[data-document] img").forEach((img) => {
+        if (img.loading === "eager") return;
+        img.fetchPriority = priority;
+        img.loading = "eager";
+      });
+    if (typeof IntersectionObserver === "undefined") return load("auto");
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
-        load();
+        load("auto");
         observer.disconnect();
       },
       { rootMargin: PRELOAD_MARGIN },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    let idle = 0;
+    const whenIdle = () => {
+      idle = window.requestIdleCallback ? window.requestIdleCallback(() => load("low")) : window.setTimeout(() => load("low"), 1);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", whenIdle);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
   }, [enhanced]);
 
   // The era in view is passed to the person card while enhanced.
@@ -254,7 +274,7 @@ export function ChangeOfDateMotion({
   return (
     <section data-beat="6" id="beat-6" aria-labelledby="beat-6-heading" className="beat">
       <div ref={wrapper} data-change-of-date data-enhanced={enhanced ? "" : undefined} className="flex flex-col gap-5">
-        <div className="flex items-end justify-between gap-4">
+        <div data-stage-head className="flex items-end justify-between gap-4">
           {intro}
           {enhanced && (
             <p ref={date} aria-hidden data-date-indicator className="font-title font-light leading-none tabular-nums">

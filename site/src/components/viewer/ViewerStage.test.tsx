@@ -10,12 +10,17 @@ import { fixtureItem } from "@/test/fixtures";
 // observe, as a browser does. The page is 10 by 10, so it is drawn 300 by 300 in a 400 by 300 view.
 // dialogScrolls: whether the dialog is one scrolling column (below the breakpoint).
 let dialogScrolls = true;
+// The image area's size, and a way to report a change of it (a resized window), as a browser would.
+let areaSize = { width: 400, height: 300 };
+let resized: () => void = () => {};
 beforeEach(() => {
   sessionStorage.clear();
   dialogScrolls = true;
+  areaSize = { width: 400, height: 300 };
   class Observer {
     constructor(private readonly callback: ResizeObserverCallback) {}
     observe() {
+      resized = () => act(() => this.callback([], this as unknown as ResizeObserver));
       this.callback([], this as unknown as ResizeObserver);
     }
     unobserve() {}
@@ -25,13 +30,13 @@ beforeEach(() => {
   const size = (el: Element, viewport: number, dialog: number) =>
     el.matches("[data-viewer-viewport]") ? viewport : el.matches("dialog") ? dialog : 0;
   vi.spyOn(Element.prototype, "clientWidth", "get").mockImplementation(function (this: Element) {
-    return size(this, 400, 1000);
+    return size(this, areaSize.width, 1000);
   });
   vi.spyOn(Element.prototype, "clientHeight", "get").mockImplementation(function (this: Element) {
-    return size(this, 300, 800);
+    return size(this, areaSize.height, 800);
   });
   vi.spyOn(Element.prototype, "scrollHeight", "get").mockImplementation(function (this: Element) {
-    return this.matches("dialog") && dialogScrolls ? 2000 : size(this, 300, 800);
+    return this.matches("dialog") && dialogScrolls ? 2000 : size(this, areaSize.height, 800);
   });
 });
 afterEach(() => {
@@ -52,7 +57,7 @@ function scan(): { item: Item; highlights: Highlight[] } {
 }
 
 // The modules are loaded fresh, as a page load would, so the stored motion mode is read.
-async function openViewer(mode: "full" | "still" = "still") {
+async function openViewer(mode: "full" | "still" = "still", change?: (item: Item) => void) {
   sessionStorage.setItem("opmb:motion", mode);
   vi.resetModules();
   const [{ MotionProvider }, { CloseView }, { gsap }] = await Promise.all([
@@ -61,6 +66,7 @@ async function openViewer(mode: "full" | "still" = "still") {
     import("@/motion/gsap"),
   ]);
   const { item, highlights } = scan();
+  change?.(item);
   const user = userEvent.setup();
   render(
     <MotionProvider>
@@ -271,5 +277,104 @@ describe("stepping through passages", () => {
     const to = vi.spyOn(gsap, "to");
     await user.click(within(dialog).getByRole("button", { name: "Next passage" }));
     expect(to).toHaveBeenCalled();
+  });
+});
+
+// Where the page is drawn (its transform and laid-out size), and where each outline is drawn.
+const numbers = (transform: string) => {
+  const m = /translate\(([-\d.e]+)px(?:, ([-\d.e]+)px)?\)(?: scale\(([-\d.e]+)\))?/.exec(transform);
+  if (!m) throw new Error(`no transform in "${transform}"`);
+  return { x: Number(m[1]), y: Number(m[2] ?? 0), scale: Number(m[3] ?? 1) };
+};
+function expectOutlinesOnPassages(area: HTMLElement) {
+  const pageEl = area.querySelector("[data-viewer-page]") as HTMLElement;
+  const view = numbers(pageEl.style.transform);
+  const width = parseFloat(pageEl.style.width);
+  const height = parseFloat(pageEl.style.height);
+  for (const h of scan().highlights) {
+    const outline = area.querySelector<HTMLElement>(`[data-highlight="${h.id}"]`) as HTMLElement;
+    const at = numbers(outline.style.transform);
+    expect(at.x).toBeCloseTo(view.x + h.region.x * width * view.scale, 2);
+    expect(at.y).toBeCloseTo(view.y + h.region.y * height * view.scale, 2);
+    expect(parseFloat(outline.style.width)).toBeCloseTo(h.region.w * width * view.scale, 2);
+    expect(parseFloat(outline.style.height)).toBeCloseTo(h.region.h * height * view.scale, 2);
+  }
+}
+
+describe("the first view", () => {
+  it("opens a tall document at the width of the image area, from its top, where the whole page would leave the width mostly empty", async () => {
+    // 10 by 20 in 400 by 300: whole, the page is 150 wide; at fit width 400 (267%).
+    const { dialog, page } = await openViewer("still", (item) => (item.image = { src: "/scan.png", width: 10, height: 20 }));
+    expect(numbers(page()).scale).toBeCloseTo(400 / 150, 3);
+    expect(numbers(page()).y).toBe(0);
+    expect(within(dialog).getByText(/267%/)).toBeInTheDocument();
+  });
+
+  it("opens a photograph whole, however tall", async () => {
+    const { page } = await openViewer("still", (item) => {
+      item.kind = "photograph";
+      item.image = { src: "/scan.png", width: 10, height: 20 };
+    });
+    expect(numbers(page()).scale).toBe(1);
+  });
+
+  it("opens a document whole where the whole page already fills most of the width", async () => {
+    const { page } = await openViewer();
+    expect(page()).toBe(WHOLE);
+  });
+});
+
+describe("the outlines stay on their passages", () => {
+  it("at the whole page, at fit width, at the largest zoom and after the image area changes size", async () => {
+    const { dialog, area, user } = await openViewer();
+    expectOutlinesOnPassages(area);
+    await user.click(within(dialog).getByRole("button", { name: "Fit width" }));
+    expectOutlinesOnPassages(area);
+    for (let i = 0; i < 12; i++) fireEvent.keyDown(area, { key: "+" });
+    expect(within(dialog).getByText(/800%/)).toBeInTheDocument();
+    expectOutlinesOnPassages(area);
+    // A narrower, taller area (a window resized across the breakpoint): the page is laid out
+    // again at its new fitted size, and the outlines follow it.
+    areaSize = { width: 250, height: 500 };
+    resized();
+    expect(parseFloat((area.querySelector("[data-viewer-page]") as HTMLElement).style.width)).toBe(250);
+    expectOutlinesOnPassages(area);
+    areaSize = { width: 900, height: 600 };
+    resized();
+    expectOutlinesOnPassages(area);
+  });
+});
+
+describe("loading the page", () => {
+  it("says the page is loading until it has loaded, then says nothing", async () => {
+    const { area, dialog } = await openViewer();
+    const status = await within(dialog).findByRole("status", { name: "" });
+    await vi.waitFor(() => expect(status).toHaveTextContent("Loading the page"));
+    expect(status).toHaveTextContent("Loading the page");
+    fireEvent.load(area.querySelector("[data-viewer-page] img") as HTMLImageElement);
+    await vi.waitFor(() => expect(within(dialog).queryByRole("status", { name: "" })).toBeNull());
+    expect(within(dialog).queryByText(/loading the page/i)).toBeNull();
+  });
+
+  it("says so, with the original source, when the file cannot be loaded", async () => {
+    const { area, dialog } = await openViewer("still", (item) => {
+      item.status = "sourced";
+      item.provenance.reference = "fixture reference; https://example.org/catalogue/item-7";
+    });
+    fireEvent.error(area.querySelector("[data-viewer-page] img") as HTMLImageElement);
+    await vi.waitFor(() => expect(within(dialog).getByRole("status", { name: "" })).toHaveTextContent("The page could not be loaded."));
+    expect(within(dialog).getByRole("link", { name: /original source/i })).toHaveAttribute("href", "https://example.org/catalogue/item-7");
+  });
+});
+
+describe("double-click", () => {
+  it("zooms in about the point clicked, and back to the whole page at the largest zoom", async () => {
+    const { area, page } = await openViewer();
+    fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
+    expect(numbers(page()).scale).toBe(2);
+    for (let i = 0; i < 2; i++) fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
+    expect(numbers(page()).scale).toBe(8);
+    fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
+    expect(page()).toBe(WHOLE);
   });
 });

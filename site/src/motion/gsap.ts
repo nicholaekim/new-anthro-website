@@ -47,9 +47,19 @@ if (typeof window !== "undefined") {
   // records the value it finds when registered and writes it back on every refresh, so tell it too.
   ScrollTrigger.clearScrollMemory("manual");
   // Positions are measured at creation and on refresh: measure again once late fonts and
-  // opened or closed disclosures have changed the page's height.
+  // opened or closed disclosures have changed the page's height. Not for a dialog (the close
+  // view) or a disclosure inside one: they leave the page's height as it is, and a refresh takes
+  // a pinned section out of its spacer and back, which would drop a modal dialog inside it (beat
+  // 6's close view) out of the top layer.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  document.addEventListener("toggle", () => ScrollTrigger.refresh(), true);
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      if (e.target instanceof Element && e.target.closest("dialog")) return;
+      ScrollTrigger.refresh();
+    },
+    true,
+  );
 }
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };

@@ -93,3 +93,18 @@
   min-height: 0;
   padding-block: 1.25rem;
 }
+
+/* A page image that opens its close view (sections 3 and 7; CloseView's OpensCloseView, marked
+   once its script runs): the zoom cursor, and under the pointer the mat's edge in the interface
+   colour. Nothing is drawn over the image; the labelled button under it says what a click does. */
+[data-opens-close-view] {
+  cursor: zoom-in;
+}
+@media (hover: hover) {
+  [data-opens-close-view]:hover > [data-mount] {
+    border-color: var(--color-interface-deep);
+  }
+}
+html[data-motion="full"] [data-opens-close-view] > [data-mount] {
+  transition: border-color var(--duration-quick) var(--ease-house);
+}

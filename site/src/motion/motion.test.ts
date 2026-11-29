@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { eraFromProgress, scrollTargetForEra } from "./era";
 import { resolveMotionMode } from "./motionMode";
 
@@ -27,5 +27,23 @@ describe("scrollTargetForEra", () => {
   it("is the trigger's start for the historical era and its end for the present", () => {
     expect(scrollTargetForEra(100, 900, "historical")).toBe(100);
     expect(scrollTargetForEra(100, 900, "present")).toBe(900);
+  });
+});
+
+describe("measuring the pins again when something opens or closes", () => {
+  // A refresh takes a pinned section out of its spacer and puts it back; a modal dialog inside
+  // it (beat 6's close view) would leave the top layer and stop being modal.
+  it("measures again for a disclosure in the page, never for a dialog or anything inside one", async () => {
+    const { ScrollTrigger } = await import("./gsap");
+    const refresh = vi.spyOn(ScrollTrigger, "refresh").mockImplementation(() => {});
+    document.body.innerHTML = "<details id='page'></details><dialog><details id='inside'></details></dialog>";
+    const toggle = (el: Element) => el.dispatchEvent(new Event("toggle"));
+    toggle(document.querySelector("dialog") as Element);
+    toggle(document.getElementById("inside") as Element);
+    expect(refresh).not.toHaveBeenCalled();
+    toggle(document.getElementById("page") as Element);
+    expect(refresh).toHaveBeenCalledTimes(1);
+    refresh.mockRestore();
+    document.body.innerHTML = "";
   });
 });

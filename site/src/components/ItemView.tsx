@@ -1,7 +1,7 @@
 import { isSlot } from "@/content/slot";
 import type { Item } from "@/content/types";
 import { Transcription } from "./Bilingual";
-import { CloseView } from "./CloseView";
+import { CloseView, OpensCloseView } from "./CloseView";
 import { Disclosure } from "./Disclosure";
 import { Mount } from "./Mount";
 import { ProvenanceList } from "./ProvenanceList";
@@ -30,7 +30,14 @@ export function ItemView({ item }: { item: Item }) {
   const body = (
     <div className="flex flex-col gap-5 font-yours text-[1.0625rem] leading-[1.65]">
       <div className="flex flex-col gap-3">
-        <Mount image={item.image} alt={item.alt} gapNote={item.gapNote} notice source={source} />
+        {item.image ? (
+          // The page itself also opens the close view (the button below is the keyboard's way).
+          <OpensCloseView>
+            <Mount image={item.image} alt={item.alt} />
+          </OpensCloseView>
+        ) : (
+          <Mount image={null} alt={item.alt} gapNote={item.gapNote} notice source={source} />
+        )}
         <ItemCaption item={item} source={source} />
       </div>
       <CloseView item={item} />

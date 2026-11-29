@@ -200,3 +200,27 @@ describe("ItemView", () => {
     expect(article.querySelector("ol li")?.closest("details")).toBeNull();
   });
 });
+
+describe("opening the close view from the page itself", () => {
+  it("opens it by a click on the image, keeping one control in the tab order for it", async () => {
+    const user = (await import("@testing-library/user-event")).default.setup();
+    const item = withImage();
+    item.alt = "fixture alt text";
+    render(<ItemView item={item} />);
+    const image = screen.getByRole("img", { name: "fixture alt text" });
+    // The image is no control of its own: the labelled button is the one way in by keyboard.
+    expect(image.closest("button, a, [tabindex]")).toBeNull();
+    expect(screen.getAllByRole("button", { name: /open close view/i })).toHaveLength(1);
+    await user.click(image);
+    const dialog = document.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog).toHaveAttribute("open");
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("leaves an item without an image as it was: no click on its notice opens anything", async () => {
+    const user = (await import("@testing-library/user-event")).default.setup();
+    render(<ItemView item={fixtureItem("item")} />);
+    await user.click(screen.getByText(/image not shown/i));
+    expect(document.querySelector("dialog[open]")).toBeNull();
+  });
+});

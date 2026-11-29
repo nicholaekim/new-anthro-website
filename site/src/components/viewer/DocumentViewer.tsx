@@ -215,6 +215,8 @@ export function DocumentViewer({
                 image={image}
                 src={image.src}
                 alt={isSlot(item.alt) ? `[${item.alt.slot}]` : item.alt}
+                isDocument={item.kind === "document"}
+                source={sourceAddress(item)}
                 highlights={highlights}
                 selectedId={selectedId}
                 request={request}

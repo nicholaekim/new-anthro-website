@@ -3,6 +3,7 @@ import {
   panIntoView,
   clampView,
   fitSize,
+  firstView,
   fitWidthView,
   MAX_SCALE,
   MIN_SCALE,
@@ -252,5 +253,22 @@ describe("the image's proportions", () => {
         }
       }
     }
+  });
+});
+
+describe("firstView", () => {
+  it("opens a document at fit width, from its top, when the whole page would fill under two thirds of the width", () => {
+    // 400 of 900 wide whole: fit width is 2.25 times.
+    expect(firstView(content, viewport, true)).toEqual(fitWidthView(content, viewport));
+    expect(firstView(content, viewport, true)).toMatchObject({ scale: 2.25, x: 0, y: 0 });
+  });
+
+  it("opens a document whole when the whole page already fills two thirds of the width or more", () => {
+    const narrow: Size = { width: 600, height: 600 }; // whole, the page is 400 of 600 wide
+    expect(firstView(content, narrow, true)).toEqual(wholePage(content, narrow));
+  });
+
+  it("always opens a photograph whole", () => {
+    expect(firstView(content, viewport, false)).toEqual(wholePage(content, viewport));
   });
 });
