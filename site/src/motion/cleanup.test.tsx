@@ -1,0 +1,130 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { chapters, person } from "@/content";
+
+// The real chapter pages, in full motion at the breakpoint: every pin, scrub and section reveal is
+// set up, then the page goes away or Motion is turned off, and nothing may be left behind.
+
+// jsdom has no layout, so line splitting means nothing here.
+vi.mock("gsap/SplitText", () => {
+  class SplitText {
+    lines: Element[] = [];
+    revert() {}
+    kill() {}
+    static register() {}
+  }
+  return { SplitText, default: SplitText };
+});
+
+beforeEach(() => sessionStorage.clear());
+afterEach(() => vi.restoreAllMocks());
+
+// jsdom matches no media query; here the window is wide (the motion query) and nothing asks for
+// reduced motion, as in EraSwitch.test.tsx.
+function wideWindow() {
+  vi.spyOn(window, "matchMedia").mockImplementation(
+    (media: string) =>
+      ({
+        media,
+        matches: media.includes("min-width: 1024px"),
+        onchange: null,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList,
+  );
+}
+
+// Every section after the title page reports its top far below the view, so each one's entrance
+// (SectionReveals) is set up with its own trigger, as on a real first load.
+function placeLaterSectionsBelowTheView(top = 5000) {
+  const real = HTMLElement.prototype.getBoundingClientRect;
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+    if (!this.closest("section[data-beat]:not([data-beat='1'])")) return real.call(this);
+    return { top, bottom: top + 100, left: 0, right: 100, width: 100, height: 100, x: 0, y: top, toJSON: () => ({}) };
+  });
+}
+
+// The motion override lives in module memory, so every test loads the modules fresh, as a page load would.
+async function renderFull(slug: string) {
+  wideWindow();
+  placeLaterSectionsBelowTheView();
+  sessionStorage.setItem("opmb:motion", "full");
+  vi.resetModules();
+  const [{ MotionProvider }, { ChapterPage }, { MotionSwitch }, { gsap, ScrollTrigger }] = await Promise.all([
+    import("@/motion/MotionProvider"),
+    import("@/components/ChapterPage"),
+    import("@/components/MotionSwitch"),
+    import("@/motion/gsap"),
+  ]);
+  const chapter = chapters.find((c) => c.slug === slug);
+  if (!chapter) throw new Error(`no chapter ${slug}`);
+  const utils = render(
+    <MotionProvider>
+      <MotionSwitch />
+      <ChapterPage chapter={chapter} person={person} next={{ href: "/ending", label: "Ending" }} position={{ number: 1, count: 4 }} />
+    </MotionProvider>,
+  );
+  // Tweens still holding an element of the page (a reverted or killed one is gone from the timeline).
+  const elementTweens = () =>
+    gsap.globalTimeline
+      .getChildren(true, true, false)
+      .flatMap((t) => t.targets() as unknown[])
+      .filter((x): x is Element => x instanceof Element);
+  return { ...utils, chapter, ScrollTrigger, elementTweens };
+}
+
+// next/image writes its own color: transparent on every img; anything else inline, even an empty
+// style attribute, is a leftover.
+const leftoverStyles = (root: ParentNode) =>
+  [...root.querySelectorAll<HTMLElement>("[style]")]
+    .filter((el) => el.tagName !== "IMG")
+    .map((el) => `${el.outerHTML.slice(0, 40)} style=${JSON.stringify(el.getAttribute("style"))}`);
+
+// The pinned sections' triggers: beat 2's, and beat 6's where the chapter has that section.
+function expectPins(container: HTMLElement, triggers: { trigger?: Element }[]) {
+  const within = (beat: string) => {
+    const section = container.querySelector(`section[data-beat="${beat}"]`);
+    return triggers.filter((t) => t.trigger && section?.contains(t.trigger)).length;
+  };
+  expect(within("2")).toBeGreaterThan(0);
+  const hasBeat6 = !!container.querySelector('section[data-beat="6"]');
+  expect(within("6") > 0).toBe(hasBeat6);
+  expect(container.querySelectorAll("[data-pinned]")).toHaveLength(hasBeat6 ? 1 : 0);
+}
+
+const twoFrames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+describe("motion clean-up on the real chapter pages", () => {
+  it.each(chapters.map((c) => c.slug))("%s: removes every scroll trigger when the page unmounts", async (slug) => {
+    const { container, unmount, chapter, ScrollTrigger, elementTweens } = await renderFull(slug);
+    // Beat 2 pins, and beat 6 too where the chapter has it; the tweens hold the page's elements.
+    expectPins(container, ScrollTrigger.getAll());
+    expect(elementTweens().length).toBeGreaterThan(0);
+
+    unmount();
+
+    expect(ScrollTrigger.getAll()).toHaveLength(0);
+    expect(elementTweens()).toEqual([]);
+    expect(chapter.slug).toBe(slug);
+  });
+
+  it.each(chapters.map((c) => c.slug))("%s: removes every scroll trigger when motion is turned off", async (slug) => {
+    const { container, ScrollTrigger, elementTweens } = await renderFull(slug);
+    expectPins(container, ScrollTrigger.getAll());
+
+    await userEvent.click(screen.getByRole("button", { name: "Motion" }));
+    await twoFrames();
+
+    expect(screen.getByRole("button", { name: "Motion" })).toHaveAttribute("aria-pressed", "false");
+    expect(ScrollTrigger.getAll()).toHaveLength(0);
+    expect(elementTweens()).toEqual([]);
+    expect(container.querySelectorAll("[data-pinned], [data-entering]")).toHaveLength(0);
+    // No pin spacer is left around a section, and nothing a tween wrote is left inline.
+    for (const section of container.querySelectorAll("section[data-beat]")) expect(section.parentElement?.tagName).toBe("MAIN");
+    expect(leftoverStyles(container)).toEqual([]);
+  });
+});

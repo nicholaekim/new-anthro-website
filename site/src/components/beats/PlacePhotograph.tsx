@@ -3,6 +3,7 @@ import { PlacePhotographMotion } from "@/motion/PlacePhotographMotion";
 import { BeatHeading } from "../BeatHeading";
 import { ItemView } from "../ItemView";
 import { SlotText } from "../SlotText";
+import { chapterImageOnlySlots } from "../sources/itemFields";
 
 // The side column, at the breakpoint only, holds the place and the year set large and upright:
 // typography, not imagery, so it reads the same whether or not the chapter has a photograph
@@ -18,7 +19,10 @@ export function PlacePhotograph({ chapter }: { chapter: Chapter }) {
         <div className="flex flex-col gap-6 pt-4">
           <BeatHeading beat={2} />
           <ItemView item={chapter.photograph} />
-          <p className="measure"><SlotText value={chapter.photographContext} /></p>
+          {/* Left out while it would only describe a photograph that is not shown (itemFields.ts). */}
+          {chapterImageOnlySlots(chapter).length === 0 && (
+            <p className="measure"><SlotText value={chapter.photographContext} /></p>
+          )}
         </div>
         <div aria-hidden data-place-figures className="pointer-events-none relative hidden select-none overflow-hidden lg:block">
           <p

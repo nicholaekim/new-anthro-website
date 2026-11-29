@@ -99,6 +99,23 @@ describe("opening sequence", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(shown(opening.title));
   });
 
+  it.each(["Skip", "focus on a part"])("in full mode, leaves no style attribute, not even an empty one, once finished by %s", async (how) => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <MotionProvider>
+        <OpeningPage />
+      </MotionProvider>,
+    );
+    // While it plays, the parts carry the sequence's inline values.
+    expect(container.querySelector<HTMLElement>('[data-opening-part="card"]')?.hasAttribute("style")).toBe(true);
+    if (how === "Skip") await user.click(screen.getByRole("button", { name: "Skip" }));
+    else act(() => container.querySelector<HTMLElement>("[data-opening-part='begin'] a")?.focus());
+    await act(async () => {});
+    const touched = container.querySelectorAll("[data-opening-part], [data-opening-light], [data-opening-bar]");
+    expect(touched.length).toBeGreaterThan(0);
+    expect([...touched].filter((el) => el.hasAttribute("style")).map((el) => el.outerHTML.slice(0, 80))).toEqual([]);
+  });
+
   it("replays when Restart is chosen on the opening page itself", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(OPENING_SEEN_KEY, "1");

@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { Highlight } from "@/content/regions";
 import type { ImageRef } from "@/content/types";
 import { DURATION, gsap, HOUSE_EASE, useGSAP } from "@/motion/gsap";
 import { useMotionMode } from "@/motion/MotionProvider";
 import {
   fitSize,
+  MAX_SCALE,
   MIN_SCALE,
   fitWidthView,
   panBy,
@@ -271,14 +272,27 @@ export function ViewerStage({
   const view = layout?.view;
   const content = layout?.content;
   const percent = view ? Math.round(view.scale * 100) : 100;
+  // At either limit the button that would go further is marked unavailable; it keeps its focus.
+  const atMin = !view || view.scale <= MIN_SCALE + 1e-6;
+  const atMax = !!view && view.scale >= MAX_SCALE - 1e-6;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
-      <div className="-mx-2 flex flex-wrap items-center gap-x-1 gap-y-1">
-        <button type="button" onClick={() => zoomBy(ZOOM_STEP)} className="target quiet px-2 text-sm">
+      <div role="group" aria-label="Zoom" data-zoom-controls className="viewer-zoom -mx-2 flex flex-wrap items-center gap-x-1 gap-y-1">
+        <button
+          type="button"
+          aria-disabled={atMax || undefined}
+          onClick={() => !atMax && zoomBy(ZOOM_STEP)}
+          className="target quiet px-2 text-sm"
+        >
           Zoom in
         </button>
-        <button type="button" onClick={() => zoomBy(1 / ZOOM_STEP)} className="target quiet px-2 text-sm">
+        <button
+          type="button"
+          aria-disabled={atMin || undefined}
+          onClick={() => !atMin && zoomBy(1 / ZOOM_STEP)}
+          className="target quiet px-2 text-sm"
+        >
           Zoom out
         </button>
         <button
@@ -293,11 +307,12 @@ export function ViewerStage({
           onClick={() => moveTo((l) => wholePage(l.content, l.viewport), true)}
           className="target quiet px-2 text-sm"
         >
-          Reset<span className="sr-only"> to the whole page</span>
+          Reset <span className="sr-only">to the whole page</span>
         </button>
-        <span aria-hidden className="soft px-2 font-interface text-sm tabular-nums">
-          {percent}%
-        </span>
+        <p data-zoom-level className="soft px-2 font-interface text-sm tabular-nums">
+          <span className="sr-only">Zoom </span>
+          {percent}%{atMin && <span className="viewer-zoom-whole">, whole page</span>}
+        </p>
         <span aria-live="polite" className="sr-only">
           {zoomMessage}
         </span>
@@ -316,7 +331,13 @@ export function ViewerStage({
         onPointerCancel={onPointerEnd}
         // While the page is whole a one-finger drag scrolls the dialog past it (a phone); once
         // zoomed, every touch gesture is the viewer's, to pan and pinch.
-        style={{ touchAction: !view || view.scale <= MIN_SCALE ? "pan-y" : "none" }}
+        style={
+          {
+            touchAction: !view || view.scale <= MIN_SCALE ? "pan-y" : "none",
+            // The page's proportions, for sizing the stage on phones (viewer.css).
+            "--page-ratio": image.width > 0 && image.height > 0 ? image.width / image.height : 0.75,
+          } as CSSProperties
+        }
         className="relative min-h-0 flex-1 cursor-grab overflow-hidden border border-(--hair) bg-paper-deep select-none active:cursor-grabbing"
       >
         <div

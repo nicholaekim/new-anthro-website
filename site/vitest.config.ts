@@ -10,5 +10,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
+    // Whole pages render under jsdom; on a busy machine three of them passed 5 seconds.
+    testTimeout: 30000,
   },
 });

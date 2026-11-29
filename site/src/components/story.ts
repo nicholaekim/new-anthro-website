@@ -1,4 +1,4 @@
-import { CONFIDENCE_LEVELS, type Basis, type ConfidenceLevel, type Era } from "@/content/types";
+import { CONFIDENCE_LEVELS, type Basis, type Chapter, type ConfidenceLevel, type Era } from "@/content/types";
 
 // The chapter's sections, named once: the beat headings and the story bar both read this list.
 // Beat 1's heading is the chapter's own title, so its label is used by the story bar only.
@@ -14,6 +14,30 @@ export const SECTION_LABELS = {
 } as const;
 
 export type Beat = keyof typeof SECTION_LABELS;
+
+// What each section does in the chapter's sequence, shown beside its number above the heading
+// (BeatHeading). Interface labels only: they name the section's job, never what it finds. Beat 1
+// has none: its heading is the chapter's own title.
+export const SECTION_DESCRIPTORS: Record<Exclude<Beat, 1>, string> = {
+  2: "The setting",
+  3: "The documents",
+  4: "The rule, then",
+  5: "The rule applied",
+  6: "Then and now",
+  7: "The rule, now",
+  8: "Where to go next",
+};
+
+// The sections a chapter has, in order: beat 4 only with a historical basis, beat 5 only with a
+// historical outcome, beat 6 only when both of its documents are there. The chapter page and
+// scripts/check-site.mjs (every link to a section must find it) both read this.
+export function chapterBeats(chapter: Pick<Chapter, "items" | "basis" | "outcome" | "changeOfDate" | "present">): Beat[] {
+  const pair = chapter.changeOfDate;
+  const historical = pair && chapter.items.some((i) => i.id === pair.historicalItemId);
+  const present = pair && chapter.present.instrument?.id === pair.presentItemId;
+  const beats: (Beat | false)[] = [1, 2, 3, !!chapter.basis && 4, !!chapter.outcome && 5, !!(historical && present) && 6, 7, 8];
+  return beats.filter((b): b is Beat => b !== false);
+}
 
 export const sectionNumber = (beat: number) => String(beat).padStart(2, "0");
 

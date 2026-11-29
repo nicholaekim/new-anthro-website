@@ -1,0 +1,113 @@
+/* Section flow, section headings, the then-and-now comparison. Colours and type come from the theme in ../globals.css. */
+
+/* The section's opening line (BeatHeading): number, a short rule, the section's descriptor. The
+   short rule is the quiet mark where each section starts, the same motif as the title page's
+   "Chapter 01" rule; it is one line, as tall as the number was alone. */
+[data-beat-tick] {
+  display: block;
+  flex: none;
+  width: 2rem;
+  height: 1px;
+  background: var(--hair);
+}
+
+/* Beat 6's then-and-now (EraComparison). Narrower than 640px each question's two answers follow
+   one another, each with its year; from 640px a grid of three columns, question, then, now, with
+   the years once above their columns (the cells' own years are then read but not shown). */
+[data-compare-grid] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+[data-compare-head] {
+  display: none;
+}
+[data-compare-row] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--hair);
+  padding-top: 1rem;
+}
+/* Every answer keeps its 3px of room on the left whether or not it is marked: no shift. */
+[data-compare-cell] {
+  padding-left: 0.75rem;
+  box-shadow: inset 2px 0 0 transparent;
+}
+@media (min-width: 640px) {
+  [data-compare-grid] {
+    display: grid;
+    grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 0;
+  }
+  [data-compare-head],
+  [data-compare-row] {
+    display: contents;
+  }
+  [data-compare-head] > * {
+    padding-bottom: 0.5rem;
+    padding-left: 0.75rem;
+  }
+  [data-compare-head] > :first-child {
+    padding-left: 0;
+  }
+  [data-compare-row] > * {
+    border-top: 1px solid var(--hair);
+    padding-top: 0.875rem;
+    padding-bottom: 1rem;
+  }
+  [data-compare-year] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The quotation, shortened to its opening lines here (the whole of it stays in the markup and is
+   read in full); the link below it goes to the section that quotes it in full, with its citation. */
+[data-compare-quote] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+[data-language-part] [data-compare-quote] {
+  -webkit-line-clamp: 3;
+}
+
+/* The era the stage has in view (data-era-in-view, set by the script): its answers carry a brass
+   bar and its year an "In view" label. Without the script nothing is marked and no label shows. */
+[data-in-view-label] {
+  display: none;
+  margin-left: 0.75em;
+  color: var(--color-interface);
+}
+:is(
+    [data-compare-host][data-era-in-view="historical"] [data-compare-era="historical"],
+    [data-compare-host][data-era-in-view="present"] [data-compare-era="present"]
+  )
+  [data-in-view-label] {
+  display: inline;
+}
+:is([data-compare-host][data-era-in-view="historical"], [data-compare-host][data-era-in-view="present"]) [data-compare-head] [data-compare-era] {
+  color: var(--soft);
+}
+:is(
+    [data-compare-host][data-era-in-view="historical"] [data-compare-head] [data-compare-era="historical"],
+    [data-compare-host][data-era-in-view="present"] [data-compare-head] [data-compare-era="present"]
+  ) {
+  color: var(--color-paper);
+}
+:is(
+    [data-compare-host][data-era-in-view="historical"] [data-compare-cell][data-compare-era="historical"],
+    [data-compare-host][data-era-in-view="present"] [data-compare-cell][data-compare-era="present"]
+  ) {
+  box-shadow: inset 2px 0 0 var(--color-interface);
+}
+html[data-motion="full"] [data-compare-cell] {
+  transition: box-shadow var(--duration-quick) var(--ease-house);
+}

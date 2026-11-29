@@ -22,7 +22,7 @@ function restore(place: Place) {
   window.scrollTo({ top: scrollForPlace(place, tops, m.heights, m.line), behavior: "instant" });
 }
 
-// Pressed while motion is full. The choice overrides the system preference for this visit.
+// Pressed while motion is full, and then it reads "Motion on"; otherwise "Motion off". The choice overrides the system preference for this visit.
 // Switching adds or removes the pins and their spacing, so on a chapter page the reader is kept
 // at the same place in the same section: recorded before the switch, restored two frames after
 // it, once the set-ups have been rebuilt or reverted.
@@ -36,9 +36,16 @@ export function MotionSwitch() {
     if (place) requestAnimationFrame(() => requestAnimationFrame(() => restore(place)));
   }
 
+  // The state is said in words beside the name ("Motion on", "Motion off"). The word is hidden from
+  // screen readers, which hear the name, "Motion", and the pressed state instead.
+  const on = mode === "full";
   return (
-    <button type="button" aria-pressed={mode === "full"} onClick={toggle} className="target quiet px-2 hover:text-interface">
+    <button type="button" aria-pressed={on} onClick={toggle} className="target quiet gap-[0.3em] px-2 hover:text-interface">
       Motion
+      <span aria-hidden="true" data-motion-state className="motion-state">
+        {" "}
+        {on ? "on" : "off"}
+      </span>
     </button>
   );
 }

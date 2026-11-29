@@ -72,7 +72,7 @@ export const johannesburg: Chapter = {
         holder:
           "Wikimedia Commons (page image, a scan of the Statutes of the Union of South Africa, 1950); South African History Online (copy read)",
         reference:
-          "Act No. 30 of 1950; section 1 on printed pages 275 and 277 and section 11 on pages 283 to 285 of the scanned statute volume; English text (the Afrikaans text was the signed version); SAHO file leg19500707.028.020.030.pdf; image shows printed page 277, from the byte-identical file on Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Population_Registration_Act_1950.pdf",
+          "Act No. 30 of 1950; section 1 on printed pages 275 and 277 and section 11 on pages 283 to 287 of the scanned statute volume; English text (the Afrikaans text was the signed version); SAHO file leg19500707.028.020.030.pdf; image shows printed page 277, from the byte-identical file on Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Population_Registration_Act_1950.pdf",
         rights:
           "Public domain in South Africa as a work of the South African Government published more than 50 years ago, as stated on the Wikimedia Commons file page. South African History Online, where the text was read, licenses its content CC BY-NC-SA 4.0 and asks to be credited and notified when its archive material is reproduced (https://www.sahistory.org.za/policy).",
         alterations:
@@ -110,7 +110,7 @@ export const johannesburg: Chapter = {
         title: "Group Areas Act, No. 41 of 1950 (assented to 24 June 1950), section 2, as enacted",
         holder: "South African History Online (sahistory.org.za)",
         reference:
-          "Act No. 41 of 1950; section 1(viii) on printed page 409 and section 2 on page 413 of the scanned statute volume; SAHO file leg19500707.028.020.041.pdf, " +
+          "Act No. 41 of 1950; section 1(viii) on printed page 409 and section 2 on pages 413 and 415 of the scanned statute volume; SAHO file leg19500707.028.020.041.pdf, " +
           GAA_URL,
         rights:
           "South African History Online licenses its content CC BY-NC-SA 4.0, asks to be credited and notified when its public-domain archive material is reproduced, and says republication elsewhere on the web needs permission (https://www.sahistory.org.za/policy). No image of its scan is shown here for that reason.",
@@ -152,7 +152,7 @@ export const johannesburg: Chapter = {
     confidence:
       "Cannot be determined. The definitions turn on appearance, on general acceptance and, for \"native\", on whether a person \"in fact\" is a member of an \"aboriginal race or tribe of Africa\", a phrase the Act does not define. The card records no physical description and no community's acceptance, so the outcome rests on an official's assessment the card cannot predict.",
     citation:
-      "Population Registration Act, No. 30 of 1950 (Union of South Africa), ss. 1, 3, 5(1), 11(1) and 19(1), printed pages 277, 279, 283 and 293, South African History Online," +
+      "Population Registration Act, No. 30 of 1950 (Union of South Africa), ss. 1, 3, 5(1), 11(1) and 19(1), printed pages 277, 279, 283 and 293, South African History Online, " +
       PRA_URL +
       ", accessed 26 November 2026.",
   },
@@ -168,7 +168,7 @@ export const johannesburg: Chapter = {
       image: { src: "/images/johannesburg/johannesburg-present-instrument.jpg", width: 1600, height: 2265 },
       alt: "Page 13 of Government Gazette No. 37873 of 1 August 2014, showing the blank one-page form EEA1, Declaration by Employee.",
       longDescription:
-        "The gazette's running head and the page number 13 are at the top, and a footer line about the gazette's online availability is at the bottom. Below the head, a boxed banner carries the Department of Labour emblem on the left and \"PAGE 1 OF 1\" and \"EEA1\" on the right. The form itself is a bordered box under the title and \"(Confidential)\": a narrow left column of notes headed \"Please read this first\" and a wider right column of numbered questions with empty tick boxes. The row of four category boxes sits in the right column under question 3, and the definition of designated groups is in the left column under \"Please note\".",
+        "The gazette's running head and the page number 13 are at the top, and a footer line about the gazette's online availability is at the bottom. Below the head, a boxed banner carries the Department of Labour emblem on the left and \"PAGE 1 OF 1\" and \"EEA1\" on the right. The form itself is a bordered box with the title and \"(Confidential)\" across its top: a narrow left column of notes headed \"Please read this first\" and a wider right column of numbered questions with empty tick boxes. The row of four category boxes sits in the right column under question 3, and the definition of designated groups is in the left column under \"Please note\".",
       transcription:
         "DECLARATION BY EMPLOYEE\n(Confidential)\n[...]\nThis form is used to obtain information from employees for the purpose of assisting employers in conducting an analysis on the workforce profile. [...]\n3. Please indicate to which categories you belong with an 'X' below:\nMale Female\nAfrican Coloured Indian White\n[...]\n'Designated groups', mean black people, women and people with disabilities who-\na) Are citizens of the Republic of South Africa by birth or descent; or\nb) Became citizens of the Republic of South Africa by naturalization - [...]\n4. I verify that the above information is true and correct.",
       translation: null,
@@ -217,6 +217,6 @@ export const johannesburg: Chapter = {
         ", accessed 26 November 2026.",
     },
     reflection:
-      "Between 1955 and 2020 the decision in Johannesburg moved from an official to the person. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\", and anyone could object to someone else's classification before a board. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, used to count a workforce rather than to enter them in a national register. What did not change is the set of named categories: the 2020 form still lists \"Coloured\" and \"White\" among four boxes and has no place for \"mixed\". Both systems also leave the last word with someone other than the person: the Director and, on objection, a board then; the employer's \"reliable historical and existing data\" now, if the employee refuses or gives inaccurate information.",
+      "Between 1955 and 2020 the decision in Johannesburg moved from an official to the person. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\", and anyone could object to someone else's classification before a board. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, used to count a workforce rather than to enter them in a national register. What did not change is the set of named categories: the 2020 form still lists \"Coloured\" and \"White\" among four boxes and has no place for \"mixed\". Both systems also leave the last word with someone other than the person: the Director, on objection a board and, on appeal against one's own classification, the Supreme Court then; the employer's \"reliable historical and existing data\" now, if the employee refuses or gives inaccurate information.",
   },
 };

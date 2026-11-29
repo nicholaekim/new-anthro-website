@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { pageTitle } from "@/app/title";
+import { ENDING_DESCRIPTION, pageMetadata } from "@/app/title";
 import { ComparisonMatrix } from "@/components/ending/ComparisonMatrix";
 import { ReferenceList } from "@/components/ending/ReferenceList";
 import { OPENING_CARD } from "@/components/navLinks";
@@ -12,7 +12,7 @@ import type { Text } from "@/content/slot";
 import { CoverLink } from "@/motion/CoverLink";
 import { Reveal } from "@/motion/Reveal";
 
-export const metadata: Metadata = { title: pageTitle("Ending") };
+export const metadata: Metadata = pageMetadata("Ending", ENDING_DESCRIPTION);
 
 function Part({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
   return (

@@ -2,13 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
-import { CoverLink } from "@/motion/CoverLink";
+import { ChapterJourney } from "./journey/ChapterJourney";
 import type { NavLink } from "./navLinks";
 import { useDismiss } from "./useDismiss";
 
 // A native disclosure: the links are in the HTML and work without scripts. With scripts the
 // panel closes on Escape, when focus leaves it, on a press outside it (useDismiss), and when any
-// of its links is chosen.
+// of its links is chosen. The panel holds the journey (ChapterJourney): the opening, the four
+// chapters with both years, the ending.
 // The links come from the server (navLinks), so the chapter content stays out of the client bundle.
 export function NavMenu({ links }: { links: readonly NavLink[] }) {
   const pathname = usePathname();
@@ -21,22 +22,13 @@ export function NavMenu({ links }: { links: readonly NavLink[] }) {
   return (
     <details ref={ref} data-nav-menu className="relative" onKeyDown={onKeyDown} onBlur={onBlur} onClick={onClick}>
       <summary className="target quiet px-2 hover:text-interface">Menu</summary>
-      {/* The shadow is the sheets' low shadow, deeper, so the panel reads as lifted above the page. */}
-      <nav aria-label="Site" className="absolute left-0 top-full z-30 mt-2 min-w-64 border border-rule bg-raised p-2 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.8)]">
-        <ol className="flex flex-col">
-          {links.map((l) => (
-            <li key={l.href}>
-              <CoverLink
-                href={l.href}
-                card={l.card}
-                aria-current={l.href === pathname ? "page" : undefined}
-                className="target quiet w-full px-2 py-1 text-sm hover:text-interface aria-[current=page]:font-semibold aria-[current=page]:text-interface"
-              >
-                {l.label}
-              </CoverLink>
-            </li>
-          ))}
-        </ol>
+      {/* The shadow is the sheets' low shadow, deeper, so the panel reads as lifted above the page.
+          At most the viewport's width less the header's gutters, so it never overflows at 320px. */}
+      <nav
+        aria-label="Site"
+        className="absolute left-0 top-full z-30 mt-2 w-max min-w-64 max-w-[calc(100vw-1rem)] border border-rule bg-raised p-2 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.8)]"
+      >
+        <ChapterJourney links={links} current={pathname} />
       </nav>
     </details>
   );

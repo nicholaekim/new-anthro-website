@@ -39,7 +39,7 @@ function Entries({ entries }: { entries: string[] }) {
         <li key={i} className="pl-6 -indent-6">
           {linkSegments(entry).map((s, j) =>
             s.href ? (
-              <a key={j} href={s.href} className="underline decoration-(--soft) hover:decoration-current">
+              <a key={j} href={s.href} className="source-address">
                 {s.text}
               </a>
             ) : (

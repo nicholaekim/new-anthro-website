@@ -12,7 +12,7 @@ import { MotionProvider } from "@/motion/MotionProvider";
 import { MotionReady } from "@/motion/MotionReady";
 import { pendingScript } from "@/motion/pending";
 import "./globals.css";
-import { SITE_NAME } from "./title";
+import { siteMetadata } from "./title";
 
 // The four voices. The source voice is provisional until the real sources are seen.
 const source = IBM_Plex_Mono({ variable: "--font-source", subsets: ["latin"], weight: ["400", "600"] });
@@ -21,9 +21,8 @@ const yours = Source_Serif_4({ variable: "--font-yours", subsets: ["latin"], axe
 const title = Fraunces({ variable: "--font-title", subsets: ["latin"], axes: ["opsz"] });
 const iface = Inter({ variable: "--font-interface", subsets: ["latin"] });
 
-export const metadata: Metadata = {
-  title: SITE_NAME,
-};
+// The site name and description and the Open Graph basics (title.ts); each page adds its own.
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

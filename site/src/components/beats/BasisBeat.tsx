@@ -3,10 +3,11 @@ import { BeatHeading } from "../BeatHeading";
 import { Bilingual } from "../Bilingual";
 import { Disclosure } from "../Disclosure";
 import { SlotText } from "../SlotText";
+import { LinkedText } from "../sources/LinkedText";
 
 // Also used for the present-day basis in beat 7. person is null when the chapter shows no
 // person card; then no facts are listed. The labels are plain text: the card is a closed
-// popover below the breakpoint, so a link to it would go nowhere.
+// popover below the breakpoint, so a link to it would go nowhere. The citation's address is a link.
 export function BasisView({ basis, person }: { basis: Basis; person: PersonCard | null }) {
   const factsUsed = person?.facts.filter((f) => basis.cardFactsUsed.includes(f.id)) ?? [];
   return (
@@ -24,9 +25,9 @@ export function BasisView({ basis, person }: { basis: Basis; person: PersonCard 
         )}
       />
       <Disclosure summary="Citation">
-        <span className="soft">
-          <SlotText value={basis.citation} />
-        </span>
+        <p className="soft source-citation">
+          <LinkedText value={basis.citation} />
+        </p>
       </Disclosure>
       <p className="measure"><SlotText value={basis.explanation} /></p>
       {factsUsed.length > 0 && (

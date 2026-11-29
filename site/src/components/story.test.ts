@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fixtureChapter } from "@/test/fixtures";
 import {
   activeIndex,
+  chapterBeats,
   confidenceSteps,
   CONFIDENCE_WORDS,
   emphasisFor,
@@ -12,6 +13,9 @@ import {
   sectionTag,
   placeAt,
   scrollForPlace,
+  SECTION_DESCRIPTORS,
+  SECTION_LABELS,
+  sectionNumber,
   stepIndex,
 } from "./story";
 
@@ -114,6 +118,34 @@ describe("placeAt and scrollForPlace", () => {
   });
 });
 
+describe("section labels and descriptors", () => {
+  it("keeps the section labels and order the headings and the story bar share", () => {
+    expect(Object.entries(SECTION_LABELS)).toEqual([
+      ["1", "Title"],
+      ["2", "Place"],
+      ["3", "Items"],
+      ["4", "Basis"],
+      ["5", "Outcome"],
+      ["6", "Change of date"],
+      ["7", "Present day"],
+      ["8", "Next"],
+    ]);
+    expect(sectionNumber(2)).toBe("02");
+  });
+
+  it("gives each section a short descriptor: every section after the title page, a few plain words", () => {
+    expect(Object.keys(SECTION_DESCRIPTORS)).toEqual(["2", "3", "4", "5", "6", "7", "8"]);
+    const words = Object.values(SECTION_DESCRIPTORS);
+    for (const d of words) {
+      expect(d.split(" ").length).toBeLessThanOrEqual(4);
+      expect(d.length).toBeLessThanOrEqual(20);
+      expect(d).toMatch(/^[A-Z][a-z ,]+$/);
+    }
+    // Each says something of its own.
+    expect(new Set(words).size).toBe(words.length);
+  });
+});
+
 describe("sectionTag", () => {
   it("is the two-digit number and the section's label", () => {
     expect(sectionTag(4)).toBe("04 Basis");
@@ -206,5 +238,30 @@ describe("confidence", () => {
       low: "Low",
       undetermined: "Cannot be determined",
     });
+  });
+});
+
+describe("chapterBeats", () => {
+  it("lists every section a full chapter has, in order", () => {
+    expect(chapterBeats(fixtureChapter())).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+
+  it("leaves out beat 5 without a historical outcome, and beat 4 without a historical basis", () => {
+    expect(chapterBeats(fixtureChapter(1, { withOutcome: false }))).toEqual([1, 2, 3, 4, 6, 7, 8]);
+    const c = fixtureChapter();
+    c.basis = null;
+    expect(chapterBeats(c)).toEqual([1, 2, 3, 5, 6, 7, 8]);
+  });
+
+  it("leaves out beat 6 unless both of its documents are in the chapter", () => {
+    const missingHistorical = fixtureChapter();
+    missingHistorical.changeOfDate = { historicalItemId: "nowhere", presentItemId: missingHistorical.present.instrument!.id };
+    expect(chapterBeats(missingHistorical)).not.toContain(6);
+    const noInstrument = fixtureChapter();
+    noInstrument.present.instrument = null;
+    expect(chapterBeats(noInstrument)).not.toContain(6);
+    const none = fixtureChapter();
+    none.changeOfDate = null;
+    expect(chapterBeats(none)).not.toContain(6);
   });
 });

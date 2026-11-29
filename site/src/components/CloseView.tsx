@@ -9,7 +9,8 @@ import { HighlightList } from "./viewer/HighlightList";
 
 // The close view: a modal native dialog holding the document viewer, opened by "Open close view"
 // or, under a document image, by the name of one of its highlights, which opens it at that
-// highlight. Its contents (and so the full-size image) render only while it is open. The
+// highlight. Its contents (and so the full-size image) render only while it is open; an item
+// with nothing to read or zoom beyond its display in the page has none. The
 // dialog's own Escape handling closes it; either way focus returns to the control that opened it.
 export function CloseView({
   item,
@@ -44,6 +45,10 @@ export function CloseView({
     setOpen(null);
     openerRef.current?.focus();
   }
+
+  // An item with no image, no transcription and no annotations has nothing more to show close
+  // up than the page already shows: no control is offered.
+  if (!item.image && item.transcription === null && item.annotations.length === 0) return null;
 
   return (
     <div className="flex flex-col gap-3">

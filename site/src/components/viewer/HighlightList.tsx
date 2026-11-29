@@ -19,7 +19,7 @@ export function HighlightList({
 }) {
   const numbered = selectedId !== undefined;
   return (
-    <ul aria-labelledby={labelledBy} className="-mx-2 flex flex-wrap gap-x-1">
+    <ul aria-labelledby={labelledBy} data-highlight-list className="-mx-2 flex flex-wrap gap-x-1">
       {highlights.map((h, i) => (
         <li key={h.id}>
           <button
@@ -30,7 +30,7 @@ export function HighlightList({
             onClick={(e) => onChoose(h.id, e)}
             className="target quiet gap-1.5 px-2 text-sm aria-[current=true]:border-(--soft) aria-[current=true]:no-underline"
           >
-            {numbered && <span aria-hidden className="soft tabular-nums">{i + 1}</span>}
+            {numbered && <span aria-hidden data-highlight-number className="soft tabular-nums">{i + 1}</span>}
             {h.label}
           </button>
         </li>

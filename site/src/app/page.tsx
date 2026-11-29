@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { chapterTitleCard } from "@/components/navLinks";
+import { ChapterJourney } from "@/components/journey/ChapterJourney";
+import { chapterTitleCard, navLinks } from "@/components/navLinks";
 import { PersonCardView } from "@/components/PersonCardView";
 import { SlotText } from "@/components/SlotText";
 import { chapters, person } from "@/content";
@@ -7,9 +8,9 @@ import { opening } from "@/content/pages";
 import { CoverLink } from "@/motion/CoverLink";
 import { OpeningMotion } from "@/motion/OpeningMotion";
 import { Reveal } from "@/motion/Reveal";
-import { pageTitle } from "./title";
+import { pageMetadata, SITE_DESCRIPTION } from "./title";
 
-export const metadata: Metadata = { title: pageTitle("Opening") };
+export const metadata: Metadata = pageMetadata("Opening", SITE_DESCRIPTION);
 
 // The light and the border around the person card are decoration, present in the still page. They
 // are marked data-reveal so the pending mark covers them until the opening sequence is set up. The
@@ -49,14 +50,18 @@ export default function OpeningPage() {
           <h2 id="site-note-heading" className="font-title text-xl">Note on language and content</h2>
           <p className="measure soft text-base leading-relaxed"><SlotText value={opening.siteNote} /></p>
         </section>
-        <CoverLink
-          data-opening-part="begin"
-          href={`/chapters/${first.slug}`}
-          card={chapterTitleCard(first, 1, chapters.length)}
-          className="target self-start border border-paper/70 px-6 py-3 font-interface text-sm tracking-[0.04em] text-paper hover:border-paper hover:bg-paper hover:text-ink"
-        >
-          Begin: {first.place}, {first.historicalYear}
-        </CoverLink>
+        {/* The way in, then the whole journey under it, quieter: one part of the sequence, so both
+            arrive together. */}
+        <div data-opening-part="begin" className="flex flex-col gap-10">
+          <CoverLink
+            href={`/chapters/${first.slug}`}
+            card={chapterTitleCard(first, 1, chapters.length)}
+            className="target self-start border border-paper/70 px-6 py-3 font-interface text-sm tracking-[0.04em] text-paper hover:border-paper hover:bg-paper hover:text-ink"
+          >
+            Begin: {first.place}, {first.historicalYear}
+          </CoverLink>
+          <ChapterJourney links={navLinks(chapters)} current="/" label="All chapters" />
+        </div>
       </main>
     </OpeningMotion>
   );
