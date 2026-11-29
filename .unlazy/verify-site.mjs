@@ -36,6 +36,17 @@ if (mode === 'test') {
   const missing = pages.filter((p) => !existsSync(join(site, '.next', 'server', 'app', p + '.html')));
   if (missing.length) fail(missing.map((p) => 'not prerendered: ' + p));
   console.log('SITE-BUILD-OK');
+} else if (mode === 'types') {
+  npm('exec -- tsc --noEmit');
+  console.log('SITE-TYPES-OK');
+} else if (mode === 'links') {
+  // Every image, chapter page and in-site link the content names exists.
+  execSync('node site/scripts/check-site.mjs', { cwd: join(site, '..'), stdio: 'inherit' });
+  console.log('SITE-LINKS-OK');
+} else if (mode === 'slots') {
+  // docs/placeholder-audit.md matches the content as it is now.
+  execSync('node site/scripts/placeholder-audit.mjs --check', { cwd: join(site, '..'), stdio: 'inherit' });
+  console.log('SITE-SLOTS-OK');
 } else {
   fail(['unknown mode: ' + mode]);
 }

@@ -74,3 +74,33 @@ Scope: the default design in design-plan.md built as a working Next.js site in s
 
 - [x] G7: every finding from the final whole-branch review is fixed or recorded with a ruling
   EVIDENCE: manual, 2026-11-26. Final review at 3d87d00: 0 critical, 4 important, 6 minor worth fixing, 2 deferred minors promoted. All twelve (A to L) were fixed in ed7808f and a scoped re-review returned "all findings addressed" with no new critical or important breakage. Left by the reviewer's triage and recorded in the build ledger and README known limitations: 29 deferred minors (5 already resolved at head), plus 2 new minors from the re-review (README wording on line breaks on the opening page; a removed greater-than-zero guard in one test) and 2 noted assumptions (beat 6 height cap hard-codes header and beat-bar heights; validateChapter reads the live person card).
+
+- [ ] G21: the site type-checks with no errors
+  CHECK: node .unlazy/verify-site.mjs types
+  EXPECT: SITE-TYPES-OK
+
+- [ ] G22: every image, chapter page and in-site link the content names exists
+  CHECK: node .unlazy/verify-site.mjs links
+  EXPECT: SITE-LINKS-OK
+
+- [ ] G23: the placeholder audit document matches the content
+  CHECK: node .unlazy/verify-site.mjs slots
+  EXPECT: SITE-SLOTS-OK
+
+- [ ] G24: the place-and-date tag shows the year of the era section 6 has in view, by scroll, by the range and year buttons, in both motion modes, and returns to the historical year on a new chapter
+
+- [ ] G25: during the section 6 pin no document or quoted text is clipped, each document has a visible control that opens it at a readable size, and the two scans load before they are needed on a slowed connection
+
+- [ ] G26: at 320, 375, 390, 768, 1024, 1280 and 1440 wide, all six pages have no sideways scroll, no overlapping fixed controls, no console error, and every control is at least 24 by 24 pixels (44 on a touch screen)
+
+- [ ] G27: an automated accessibility scan of all six pages and the open close view reports no violation, and keyboard focus is managed through page changes, the close view and the pinned sections
+
+- [ ] G28: every tween and scroll trigger is removed on unmount, on a motion switch and on crossing 1024 pixels, and pins are re-measured after images load and after a resize
+
+- [ ] G29: every quotation, date, title, page number and rights statement was re-read against its source where the source can be reached, and each mismatch is fixed or stated on the site as unverified
+
+- [ ] G30: no served page shows a development placeholder, and every intentionally absent image shows a notice with its reason
+
+- [ ] G31: the README and its known limitations describe the site as it now behaves
+
+- [ ] G32: every finding from the independent final review is fixed or recorded with a ruling
