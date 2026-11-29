@@ -16,6 +16,12 @@ const DEPTH_TRAVEL: [depth: string, y: number][] = [
   ["far", -56],
   ["near", -150],
 ];
+// clearProps and reverts leave an empty style attribute behind; remove it.
+const tidy = (targets: (Element | null)[]) =>
+  targets.forEach((t) => {
+    if (t && t.getAttribute("style") === "") t.removeAttribute("style");
+  });
+
 // The light's drift, in percent of its own size.
 const LIGHT_DRIFT = { xPercent: 3, yPercent: -5 };
 
@@ -76,6 +82,9 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
           return () => {
             cancelAnimationFrame(frame);
             el.removeEventListener("focusin", onFocusIn);
+            // Reverting the pin and the tweens restores an empty style attribute on the wrapper,
+            // the two lines of type and the light: remove it, so nothing is left inline.
+            tidy([el, ...el.querySelectorAll("[data-depth]"), light]);
           };
         }),
       );

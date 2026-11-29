@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pageTitle } from "@/app/title";
+import { chapterDescription, pageMetadata } from "@/app/title";
 import { ChapterPage } from "@/components/ChapterPage";
 import { chapterTitleCard, ENDING_CARD } from "@/components/navLinks";
 import { chapters, getChapter, person } from "@/content";
@@ -12,7 +12,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/chapters/[slug]">): Promise<Metadata> {
   const chapter = getChapter((await params).slug);
   if (!chapter) return {};
-  return { title: pageTitle(`${chapter.place}, ${chapter.historicalYear} and ${chapter.presentYear}`) };
+  const number = chapters.indexOf(chapter) + 1;
+  return pageMetadata(
+    `${chapter.place}, ${chapter.historicalYear} and ${chapter.presentYear}`,
+    chapterDescription(chapter, number, chapters.length),
+  );
 }
 
 export default async function Page({ params }: PageProps<"/chapters/[slug]">) {

@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* One stylesheet per feature area, so each can change without touching this file. */
+@import "./styles/sources.css";
+@import "./styles/journey.css";
+@import "./styles/viewer.css";
+@import "./styles/story.css";
 
 /* Palette roles, as Tailwind theme colours (bg-paper, text-ink, ...).
    static: every role is emitted as a custom property, e.g. var(--color-reserved).
@@ -627,6 +632,34 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
 /* A translated rule shows both texts: the opening lines of each. */
 [data-pinned] [data-language-part] [data-rule-quote] {
   -webkit-line-clamp: 2;
+}
+/* From 1024 to 1279px wide the pin's columns share the width equally and the panel's type is a
+   step smaller, its quotation clamped to three lines (two on touch, where the bars and targets
+   are taller): the longest panels (Sao Paulo's translated rule, Johannesburg's 2020 instrument)
+   ran up to 93px past the stage at 1024 by 768. Measured whole in all four chapters, both eras,
+   at 1024 by 768 and 1280 by 800; the scan is drawn about 272px wide at 1024. */
+@media (max-width: 1279.98px) {
+  [data-pinned] [data-stage] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  [data-pinned] [data-info-title] {
+    font-size: 0.9375rem;
+  }
+  [data-pinned] [data-info-answers] {
+    gap: 0.5rem;
+  }
+  [data-pinned] [data-info-answers] dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  [data-pinned] [data-rule-quote] {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-width: 1279.98px) and (pointer: coarse) {
+  [data-pinned] [data-rule-quote] {
+    -webkit-line-clamp: 2;
+  }
 }
 [data-full-rule],
 [data-pinned] [data-rule-citation] {

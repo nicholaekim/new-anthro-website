@@ -2,8 +2,10 @@ import type { Outcome } from "@/content/types";
 import { BeatHeading } from "../BeatHeading";
 import { Disclosure } from "../Disclosure";
 import { SlotText } from "../SlotText";
+import { LinkedText } from "../sources/LinkedText";
 
-// Also used for the present-day outcome in beat 7, which carries no mark.
+// Also used for the present-day outcome in beat 7, which carries no mark. The citation's
+// address is a link.
 export function OutcomeView({ outcome }: { outcome: Outcome }) {
   return (
     <div className="leaf flex flex-col gap-5 bg-sheet p-6 font-yours sm:p-8">
@@ -13,7 +15,9 @@ export function OutcomeView({ outcome }: { outcome: Outcome }) {
         <SlotText value={outcome.confidence} />
       </p>
       <Disclosure summary="Citation">
-        <SlotText value={outcome.citation} />
+        <p className="source-citation">
+          <LinkedText value={outcome.citation} />
+        </p>
       </Disclosure>
     </div>
   );

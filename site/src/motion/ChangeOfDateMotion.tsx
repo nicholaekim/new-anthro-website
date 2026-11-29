@@ -47,6 +47,8 @@ const PRELOAD_MARGIN = "150% 0px";
 //   range follows the scroll position itself (not the scrub's eased copy), so dragging it scrolls
 //   the page to the matching place and the scroll then sets the range to the year it was given;
 //   the year buttons scroll there smoothly.
+// - The comparison after the stage is told the era in view (data-era-in-view on its host, while
+//   enhanced); story.css marks that era's answers. It sits outside the wrapper, so it never pins.
 // - Otherwise nothing pins: the range paints at once, and the year buttons carry the value
 //   across with a tween in full motion and at once in still mode. Switching Motion or crossing
 //   the breakpoint between two such set-ups keeps the value; leaving the pin returns it to the
@@ -57,12 +59,16 @@ export function ChangeOfDateMotion({
   intro,
   eras,
   swap,
+  comparison,
 }: {
   historicalYear: number;
   presentYear: number;
   intro: ReactNode;
   eras: Record<Era, ReactNode>;
   swap: boolean;
+  // The then-and-now summary (EraComparison): after the stage, outside the pinned wrapper, so
+  // the pin's measured height is unchanged.
+  comparison?: ReactNode;
 }) {
   const { mode, ready } = useMotionMode();
   const enhanced = ready;
@@ -162,6 +168,8 @@ export function ChangeOfDateMotion({
             cross.current = null;
             stopCrossing.current = null;
             if (pinned) apply(0);
+            // Reverting the pin restores the wrapper's style to an empty attribute: remove it.
+            tidy([el]);
           };
         }),
       );
@@ -291,6 +299,12 @@ export function ChangeOfDateMotion({
           </p>
         )}
       </div>
+      {comparison && (
+        // data-enter: it rises in as it enters, in full motion (SectionReveals).
+        <div data-compare-host data-era-in-view={enhanced ? eraInView : undefined} data-enter className="mt-16">
+          {comparison}
+        </div>
+      )}
     </section>
   );
 }

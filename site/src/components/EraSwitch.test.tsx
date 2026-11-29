@@ -253,6 +253,67 @@ describe("beat 6 comparison", () => {
   });
 });
 
+describe("beat 6 pinned, then motion turned off", () => {
+  // jsdom matches no media query; here the window is wide (the motion query) and nothing asks for reduced motion.
+  function wideWindow() {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (media: string) =>
+        ({
+          media,
+          matches: media.includes("min-width: 1024px"),
+          onchange: null,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          addListener: () => {},
+          removeListener: () => {},
+          dispatchEvent: () => false,
+        }) as MediaQueryList,
+    );
+  }
+
+  it("leaves no inline style or trigger behind when motion is turned off, and the range still works", async () => {
+    wideWindow();
+    sessionStorage.setItem("opmb:motion", "full");
+    vi.resetModules();
+    const [{ MotionProvider }, { ChapterPage }, { MotionSwitch }, { ScrollTrigger }] = await Promise.all([
+      import("@/motion/MotionProvider"),
+      import("./ChapterPage"),
+      import("./MotionSwitch"),
+      import("@/motion/gsap"),
+    ]);
+    const { container } = render(
+      <MotionProvider>
+        <MotionSwitch />
+        <ChapterPage chapter={fixtureChapter()} person={fixturePerson()} next={{ href: "/ending", label: "Ending" }} />
+      </MotionProvider>,
+    );
+    const beat6 = container.querySelector<HTMLElement>('section[data-beat="6"]') as HTMLElement;
+    const wrapper = beat6.querySelector("[data-change-of-date]");
+    const inBeat6 = () => ScrollTrigger.getAll().filter((t) => beat6.contains(t.trigger as Node));
+    // Full motion at the breakpoint: the section is pinned and a trigger drives it.
+    expect(wrapper).toHaveAttribute("data-pinned");
+    expect(inBeat6().length).toBeGreaterThan(0);
+    expect(beat6.querySelector("[data-compare-host]")).toHaveAttribute("data-era-in-view", "historical");
+
+    await userEvent.click(screen.getByRole("button", { name: "Motion" }));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    expect(wrapper).not.toHaveAttribute("data-pinned");
+    expect(inBeat6()).toHaveLength(0);
+    expect(ScrollTrigger.getAll()).toHaveLength(0);
+    expect([...beat6.querySelectorAll("[style]")].map((e) => e.outerHTML.slice(0, 80))).toEqual([]);
+    expect(wrapper?.parentElement).toBe(beat6); // no pin spacer left around it
+    // The still version: the range sets the stage and the comparison's mark at once.
+    fireEvent.change(within(beat6).getByRole("slider"), { target: { value: "2020" } });
+    expect(panel(beat6, "present")).not.toHaveAttribute("aria-hidden");
+    expect(beat6.querySelector("[data-compare-host]")).toHaveAttribute("data-era-in-view", "present");
+    // Only the wipe's own value, which the stage carries away from the start, is inline.
+    expect([...beat6.querySelectorAll<HTMLElement>("[style]")].map((e) => e.getAttribute("style"))).toEqual(["--wipe: 1;"]);
+    fireEvent.change(within(beat6).getByRole("slider"), { target: { value: String(fixtureChapter().historicalYear) } });
+    expect(beat6.querySelectorAll("[style]")).toHaveLength(0);
+  });
+});
+
 describe("MotionSwitch", () => {
   it("stores the override under opmb:motion, and MotionProvider reads it back on mount", async () => {
     const first = await load();

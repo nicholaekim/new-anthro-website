@@ -1,6 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Highlight } from "@/content/regions";
 import { slot } from "@/content/slot";
 import type { Item } from "@/content/types";
@@ -67,13 +67,21 @@ describe("CloseView", () => {
     expect(new Set(names).size).toBe(2);
   });
 
-  it('shows "No image" in the mount of an item without an image or a gap note', async () => {
+  it('shows "Image not shown" in the reading view of an item without an image or a gap note', async () => {
     const dialog = await openView(fixtureItem("item"));
-    expect(dialog.querySelector("[data-empty-mount]")).toHaveTextContent("No image");
+    expect(dialog.querySelector("[data-image-notice]")).toHaveTextContent("Image not shown");
+  });
+
+  it("offers no close view for an item with no image, no transcription and no annotations", () => {
+    const { container } = render(<CloseView item={fixtureItem("photo", "photograph")} />);
+    expect(container.querySelector("[data-close-view-open]")).toBeNull();
+    expect(container.querySelector("dialog")).toBeNull();
   });
 
   it("shows the transcription, the annotations and the source information, in that order, without an image", async () => {
-    const dialog = await openView(fixtureItem("item"));
+    const item = fixtureItem("item");
+    item.provenance.reference = "fixture reference";
+    const dialog = await openView(item);
     const text = dialog.textContent ?? "";
     const order = ["fixture transcription", "fixture annotation", "Source information"].map((t) => text.indexOf(t));
     expect(order.every((i) => i >= 0)).toBe(true);
@@ -186,5 +194,215 @@ describe("CloseView with highlights", () => {
     expect(screen.queryByRole("list", { name: /highlights on this page/i })).toBeNull();
     expect(within(dialog).queryByRole("button", { name: /show on page|show highlights/i })).toBeNull();
     expect(dialog).toHaveTextContent("second annotation");
+  });
+});
+
+describe("CloseView passages", () => {
+  // jsdom has no layout: the viewport reports a fixed size and a ResizeObserver reports once, on
+  // observe, so the page is laid out and a chosen passage can be seen to move the view.
+  beforeEach(() => {
+    class Observer {
+      constructor(private readonly callback: ResizeObserverCallback) {}
+      observe() {
+        this.callback([], this as unknown as ResizeObserver);
+      }
+      unobserve() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("ResizeObserver", Observer);
+    const size = (el: Element, viewport: number) => (el.matches("[data-viewer-viewport]") ? viewport : 0);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockImplementation(function (this: Element) {
+      return size(this, 400);
+    });
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockImplementation(function (this: Element) {
+      return size(this, 300);
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  function threePassages(): { item: Item; highlights: Highlight[] } {
+    const item = withImage();
+    item.annotations = [
+      { id: "item-annotation-1", text: slot("first annotation") },
+      { id: "item-annotation-2", text: slot("second annotation") },
+    ];
+    const highlights: Highlight[] = [
+      { id: "h-1", label: "Paragraph 1", region: { x: 0.1, y: 0.1, w: 0.3, h: 0.1 }, annotationIds: ["item-annotation-1"] },
+      { id: "h-2", label: "Paragraph 2", region: { x: 0.5, y: 0.4, w: 0.3, h: 0.1 }, annotationIds: ["item-annotation-2"] },
+      { id: "h-3", label: "Paragraph 3", region: { x: 0.1, y: 0.8, w: 0.3, h: 0.1 }, annotationIds: [] },
+    ];
+    return { item, highlights };
+  }
+
+  async function openPassages() {
+    const { item, highlights } = threePassages();
+    const user = userEvent.setup();
+    const dialog = await openView(item, highlights);
+    const nav = within(dialog).getByRole("group", { name: "Passages" });
+    const next = within(nav).getByRole("button", { name: "Next passage" });
+    const previous = within(nav).getByRole("button", { name: "Previous passage" });
+    const clear = within(nav).getByRole("button", { name: "Clear highlight" });
+    const position = () => (nav.querySelector("[data-passage-position]") as HTMLElement).textContent;
+    const chosen = () => within(dialog).getByRole("list", { name: "Highlights" }).querySelector('[aria-current="true"]')?.textContent ?? null;
+    const page = () => (dialog.querySelector("[data-viewer-page]") as HTMLElement).style.transform;
+    return { dialog, user, nav, next, previous, clear, position, chosen, page };
+  }
+
+  it("moves to the next and the previous passage, in order, zooming to each, by keyboard too", async () => {
+    const { dialog, user, next, previous, chosen, page } = await openPassages();
+    const whole = page();
+    expect(chosen()).toBeNull();
+    await user.click(next);
+    expect(chosen()).toContain("Paragraph 1");
+    expect(within(dialog).getByRole("group", { name: "Page image" }).querySelector('[aria-current="true"]')).toHaveAttribute("data-highlight", "h-1");
+    const first = page();
+    expect(first).not.toBe(whole);
+    await user.click(next);
+    expect(chosen()).toContain("Paragraph 2");
+    expect(page()).not.toBe(first);
+    expect(dialog.querySelector('[data-annotation="item-annotation-2"]')).toHaveAttribute("aria-current", "true");
+    await user.click(previous);
+    expect(chosen()).toContain("Paragraph 1");
+    expect(page()).toBe(first);
+    // By keyboard: focus stays on the control, Enter and Space both step.
+    next.focus();
+    await user.keyboard("{Enter}");
+    expect(chosen()).toContain("Paragraph 2");
+    await user.keyboard(" ");
+    expect(chosen()).toContain("Paragraph 3");
+    expect(document.activeElement).toBe(next);
+  });
+
+  it("shows the passage position as text", async () => {
+    const { user, next, position } = await openPassages();
+    expect(position()).toBe("3 passages, none chosen");
+    await user.click(next);
+    await user.click(next);
+    expect(position()).toBe("Passage 2 of 3: Paragraph 2");
+  });
+
+  it("announces the passage position once, in the one live region", async () => {
+    const { dialog, user, nav, next } = await openPassages();
+    await user.click(next);
+    await user.click(next);
+    const live = [...dialog.querySelectorAll("[aria-live]")];
+    const saying = live.filter((el) => el.textContent?.includes("Passage 2 of 3"));
+    expect(saying).toHaveLength(1);
+    expect(saying[0]).toHaveTextContent("Passage 2 of 3. Showing Paragraph 2. Annotation 2 marked.");
+    // The visible position is not itself live, so it is not said a second time.
+    expect(nav.querySelector("[data-passage-position]")?.closest("[aria-live]")).toBeNull();
+  });
+
+  it("handles the first and last passage: the way past an end is marked unavailable and does nothing", async () => {
+    const { user, next, previous, position, chosen } = await openPassages();
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    expect(next).not.toHaveAttribute("aria-disabled");
+    await user.click(previous);
+    expect(chosen()).toBeNull();
+    await user.click(next);
+    expect(position()).toBe("Passage 1 of 3, the first: Paragraph 1");
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    await user.click(next);
+    await user.click(next);
+    expect(position()).toBe("Passage 3 of 3, the last: Paragraph 3");
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(previous).not.toHaveAttribute("aria-disabled");
+    await user.click(next);
+    expect(chosen()).toContain("Paragraph 3");
+    // Still focusable at the end, so keyboard focus is not lost.
+    expect(next).not.toHaveAttribute("disabled");
+  });
+
+  it("clears the chosen highlight and its marks, and says so", async () => {
+    const { dialog, user, next, clear, position, chosen } = await openPassages();
+    expect(clear).toHaveAttribute("aria-disabled", "true");
+    await user.click(next);
+    expect(dialog.querySelectorAll('[data-annotation][aria-current="true"]')).toHaveLength(1);
+    expect(dialog).toHaveTextContent("About the chosen highlight: Paragraph 1");
+    expect(clear).not.toHaveAttribute("aria-disabled");
+    await user.click(clear);
+    expect(chosen()).toBeNull();
+    expect(dialog.querySelectorAll('[aria-current="true"]')).toHaveLength(0);
+    expect(dialog).not.toHaveTextContent("About the chosen highlight");
+    expect(position()).toBe("3 passages, none chosen");
+    expect(dialog).toHaveTextContent("Highlight cleared.");
+    expect(document.activeElement).toBe(clear);
+    // After clearing, Next starts again from the first.
+    await user.click(next);
+    expect(chosen()).toContain("Paragraph 1");
+  });
+});
+
+describe("CloseView reading view and caption", () => {
+  it("opens a reading view without zoom controls when the item has no image", async () => {
+    const item = fixtureItem("item");
+    item.gapNote = slot("fixture gap note");
+    item.provenance.reference = "fixture reference";
+    const dialog = await openView(item, [
+      { id: "h-1", label: "Paragraph 1", region: { x: 0.1, y: 0.1, w: 0.3, h: 0.1 }, annotationIds: ["item-annotation-1"] },
+    ]);
+    const reading = dialog.querySelector("[data-viewer-reading]");
+    expect(reading).not.toBeNull();
+    for (const text of ["fixture gap note", "fixture transcription", "fixture annotation", "Source information"]) {
+      expect(reading).toHaveTextContent(text);
+    }
+    expect(within(dialog).queryByRole("group", { name: "Page image" })).toBeNull();
+    expect(within(dialog).queryByRole("group", { name: "Zoom" })).toBeNull();
+    expect(within(dialog).queryByRole("group", { name: "Passages" })).toBeNull();
+    for (const name of [/zoom/i, /fit width/i, /reset/i, /passage/i, /clear highlight/i]) {
+      expect(within(dialog).queryByRole("button", { name })).toBeNull();
+    }
+    // Never a stand-in picture.
+    expect(dialog.querySelector("img")).toBeNull();
+  });
+
+  it("shows the item's title and holder as a caption, with the source information one action away", async () => {
+    for (const item of [withImage(), fixtureItem("item")]) {
+      item.provenance.title = "fixture title";
+      item.provenance.holder = "fixture holder";
+      const user = userEvent.setup();
+      const { container, unmount } = render(<CloseView item={item} />);
+      await user.click(screen.getByRole("button", { name: /open close view/i }));
+      const dialog = dialogOf(container);
+      const caption = dialog.querySelector("figcaption[data-viewer-caption]") as HTMLElement;
+      expect(caption).toHaveTextContent("fixture title");
+      expect(caption).toHaveTextContent("fixture holder");
+      const details = dialog.querySelector("details") as HTMLDetailsElement;
+      expect(details.open).toBe(false);
+      await user.click(within(caption).getByRole("button", { name: "See source information" }));
+      expect(details.open).toBe(true);
+      expect(document.activeElement).toBe(details.querySelector("summary"));
+      act(() => dialog.close());
+      unmount();
+    }
+  });
+
+  it("leaves out the provenance fields that only record an image it does not show, as the page does", async () => {
+    const item = fixtureItem("item");
+    item.provenance.reference = "fixture reference";
+    const dialog = await openView(item);
+    const fields = [...dialog.querySelectorAll("[data-provenance] [data-field]")].map((f) => f.getAttribute("data-field"));
+    expect(fields).toEqual(["creator", "title", "holder", "reference", "rights"]);
+    // The notice gives the reason the image is not shown.
+    expect(dialog.querySelector("[data-image-notice]")).toHaveTextContent("Image not shown");
+  });
+
+  it("offers no source information when every field only records an image it does not show", async () => {
+    const dialog = await openView(fixtureItem("item"));
+    expect(dialog.querySelector("[data-viewer-source]")).toBeNull();
+    expect(within(dialog).queryByRole("button", { name: "See source information" })).toBeNull();
+    expect(dialog).not.toHaveTextContent("Source information");
+  });
+
+  it("puts a sourced item's original source link in its reading view, with the gap note once", async () => {
+    const item = fixtureItem("item");
+    item.status = "sourced";
+    item.gapNote = "Not reproduced here. Read it at https://example.org/doc";
+    const dialog = await openView(item);
+    expect(within(dialog).getByRole("link", { name: /original source/i })).toHaveAttribute("href", "https://example.org/doc");
+    expect(dialog.textContent?.split("Not reproduced here.").length).toBe(2);
   });
 });

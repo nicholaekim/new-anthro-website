@@ -6,6 +6,7 @@ import { BeatTicks } from "./BeatTicks";
 import { PlaceDateTag } from "./PlaceDateTag";
 import { StartAtTop } from "./StartAtTop";
 import { StoryProgressProvider } from "./StoryProgress";
+import { chapterBeats } from "./story";
 import { BasisBeat } from "./beats/BasisBeat";
 import { ChangeOfDate } from "./beats/ChangeOfDate";
 import { ChapterCard } from "./beats/ChapterCard";
@@ -32,9 +33,7 @@ export function ChapterPage({
   const historical = chapter.changeOfDate && chapter.items.find((i) => i.id === chapter.changeOfDate?.historicalItemId);
   const instrument = chapter.present.instrument;
   const present = instrument && instrument.id === chapter.changeOfDate?.presentItemId ? instrument : null;
-  const beats = [1, 2, 3, chapter.basis && 4, chapter.outcome && 5, historical && present && 6, 7, 8].filter(
-    (n): n is number => typeof n === "number",
-  );
+  const beats = chapterBeats(chapter);
 
   return (
     // The bottom padding (7rem) keeps the last content clear of the fixed story bar, one row of

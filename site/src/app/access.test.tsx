@@ -93,7 +93,9 @@ describe("chapter pages", () => {
 
   it.each(chapters.map((c) => c.slug))("%s: no style attribute in still mode", async (slug) => {
     const { container } = await renderChapterRoute(slug);
-    expect(screen.getByRole("button", { name: "Motion" })).toHaveAttribute("aria-pressed", "false");
+    const motion = screen.getByRole("button", { name: "Motion" });
+    expect(motion).toHaveAttribute("aria-pressed", "false");
+    expect(motion).toHaveTextContent("Motion off");
     expectNoInlineStyles(container);
   });
 
@@ -132,6 +134,32 @@ describe("chapter pages", () => {
     expect(screen.getByRole("button", { name: "Motion" })).toHaveAttribute("aria-pressed", "false");
     expect(container.querySelectorAll("img").length).toBeGreaterThan(0);
     expectNoInlineStyles(container);
+  });
+});
+
+describe("the journey", () => {
+  it.each(chapters.map((c) => c.slug))("%s: is in the menu and closes beat 8, with this chapter marked in each", async (slug) => {
+    const { container } = await renderChapterRoute(slug);
+    const menu = container.querySelector("[data-nav-menu]");
+    const close = container.querySelector("#beat-8");
+    expect(menu?.querySelectorAll("[data-journey]")).toHaveLength(1);
+    expect(close?.querySelectorAll("[data-journey]")).toHaveLength(1);
+    // Nowhere else on the page.
+    expect(container.querySelectorAll("[data-journey]")).toHaveLength(2);
+    for (const root of [menu, close]) {
+      const current = root?.querySelectorAll('[data-journey] a[aria-current="page"]');
+      expect(current).toHaveLength(1);
+      // The header's path is mocked as chapter 1's.
+      expect(current?.[0]).toHaveAttribute("href", "/chapters/fixture-1");
+    }
+  });
+
+  it("is under Begin on the opening, and the ending has none of its own", () => {
+    const opening = render(<OpeningPage />);
+    expect(opening.container.querySelectorAll("[data-journey]")).toHaveLength(1);
+    opening.unmount();
+    const end = render(<EndingPage />);
+    expect(end.container.querySelectorAll("[data-journey]")).toHaveLength(0);
   });
 });
 

@@ -1,0 +1,95 @@
+/* Close view: document viewer, passages, zoom controls, transcription. Colours and type come from the theme in ../globals.css. */
+
+/* The stage on phones and tablets, where the viewer is one scrolling column: the image area is
+   as tall as the page drawn across the column's width (100cqw over the page's width to height),
+   so a wide page leaves no empty band and the passage controls stay near it; never more than
+   the window allows beside the controls, nor less than a usable area. From 1024px the stage
+   fills its column beside the panel. */
+@media (max-width: 1023px) {
+  [data-viewer] [data-viewer-viewport] {
+    flex: none;
+    height: max(12rem, min(calc(100cqw / var(--page-ratio, 0.75)), calc(72svh - 9rem), 44rem));
+  }
+}
+
+/* A control that cannot go further (Zoom in at eight times, Previous passage at the first, Clear
+   highlight with nothing chosen): kept in place and focusable, shown without its underline and in
+   the secondary colour, so the state is told by shape as well as tone. */
+[data-viewer] .quiet[aria-disabled="true"] {
+  color: var(--soft);
+  text-decoration-line: none;
+  cursor: default;
+}
+[data-viewer] .quiet[aria-disabled="true"]:hover {
+  color: var(--soft);
+}
+
+/* The chosen highlight's annotations: on top of the bar and label set in globals.css, a deeper
+   paper behind the text and a heavier bar, so the marked ones stand apart from the rest by
+   shape, label and tone together. */
+[data-viewer] .viewer-annotation[aria-current="true"] {
+  border-left-width: 4px;
+  margin-left: -4px;
+  padding-block: 0.5rem;
+  padding-right: 0.5rem;
+  background: var(--color-paper-deep);
+}
+[data-viewer] .viewer-annotation [data-chosen-label] {
+  --caps-track: 0.08em;
+  margin-bottom: 0.25rem;
+  color: var(--color-ink);
+}
+[data-viewer] .viewer-chosen-name {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* The chosen name in the list under the page: besides its outline, its number is drawn solid,
+   as the chosen outline's number is on the page. */
+[data-highlight-list] button[aria-current="true"] [data-highlight-number] {
+  background: var(--color-interface-deep);
+  color: var(--color-paper);
+}
+[data-highlight-list] [data-highlight-number] {
+  min-width: 1.125rem;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+/* The passage position and zoom level are plain text; they never wrap mid-phrase. */
+[data-passage-position],
+[data-zoom-level] {
+  white-space: nowrap;
+}
+@media (max-width: 359px) {
+  [data-passage-position] {
+    white-space: normal;
+  }
+}
+
+/* The side panel and the reading view: long lines wrap inside the column at every width, so
+   nothing scrolls sideways on a phone (a long reference, a URL, an unbroken word). */
+[data-viewer-panel] {
+  overflow-wrap: anywhere;
+}
+
+/* Transcription on phones (320 to 430 pixels): the original and translation already stack
+   (Bilingual's container query); here their boxes give the text more of the width, and the
+   source voice is a little larger and more open for reading at arm's length. */
+@media (max-width: 639px) {
+  [data-viewer-transcription] [data-language-part] > div,
+  [data-viewer-transcription] > div:not([class*="@container"]) {
+    padding-inline: 0.875rem;
+  }
+  [data-viewer-transcription] .type-source {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+/* The reading view of an item without an image: the gap note sits as a short note above the
+   text rather than as an empty frame the size of a page. */
+[data-viewer-reading] [data-empty-mount] {
+  min-height: 0;
+  padding-block: 1.25rem;
+}

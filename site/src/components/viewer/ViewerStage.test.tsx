@@ -194,3 +194,82 @@ describe("scrolling past the page", () => {
     expect(area.style.touchAction).toBe("none");
   });
 });
+
+describe("the zoom controls", () => {
+  it("shows the current zoom as text, beside the controls, not hidden from anyone", async () => {
+    const { dialog, user } = await openViewer();
+    const level = dialog.querySelector("[data-zoom-level]") as HTMLElement;
+    expect(level).toHaveTextContent("Zoom 100%, whole page");
+    expect(level.closest("[aria-hidden]")).toBeNull();
+    await user.click(within(dialog).getByRole("button", { name: "Zoom in" }));
+    expect(level).toHaveTextContent("Zoom 125%");
+    expect(level).not.toHaveTextContent("whole page");
+    await user.click(within(dialog).getByRole("button", { name: "Fit width" }));
+    expect(level).toHaveTextContent("Zoom 133%");
+  });
+
+  it("names every zoom control and shows when one can go no further", async () => {
+    const { dialog, area, user } = await openViewer();
+    const group = within(dialog).getByRole("group", { name: "Zoom" });
+    const buttons = within(group).getAllByRole("button");
+    expect(buttons.map((b) => b.textContent)).toEqual(["Zoom in", "Zoom out", "Fit width", "Reset to the whole page"]);
+    expect(within(group).getByRole("button", { name: "Reset to the whole page" })).toBeInTheDocument();
+    for (const b of buttons) expect(b.textContent?.trim()).not.toBe("");
+    const zoomIn = within(group).getByRole("button", { name: "Zoom in" });
+    const zoomOut = within(group).getByRole("button", { name: "Zoom out" });
+    // At the whole page there is no further out.
+    expect(zoomOut).toHaveAttribute("aria-disabled", "true");
+    expect(zoomIn).not.toHaveAttribute("aria-disabled");
+    for (let i = 0; i < 12; i++) fireEvent.keyDown(area, { key: "+" });
+    expect(zoomIn).toHaveAttribute("aria-disabled", "true");
+    expect(zoomOut).not.toHaveAttribute("aria-disabled");
+    expect(dialog.querySelector("[data-zoom-level]")).toHaveTextContent("800%");
+    await user.click(zoomIn);
+    expect(dialog.querySelector("[data-zoom-level]")).toHaveTextContent("800%");
+    // The image area itself and its instructions are named too.
+    expect(area).toHaveAccessibleName("Page image");
+    expect(area).toHaveAccessibleDescription(/plus and minus zoom/i);
+  });
+
+  it("keeps the image's aspect ratio at every zoom: one scale for both axes, the page box in the image's proportions", async () => {
+    const { area, user, dialog } = await openViewer();
+    const box = area.querySelector("[data-viewer-page]") as HTMLElement;
+    const check = () => {
+      expect(parseFloat(box.style.width) / parseFloat(box.style.height)).toBeCloseTo(10 / 10, 6);
+      // translate(...) scale(s): a single scale factor, never scale(x, y).
+      expect(box.style.transform).toMatch(/scale\([\d.]+\)$/);
+      const img = box.querySelector("img") as HTMLImageElement;
+      expect(img.getAttribute("width")).toBe("10");
+      expect(img.getAttribute("height")).toBe("10");
+    };
+    check();
+    for (let i = 0; i < 5; i++) {
+      fireEvent.keyDown(area, { key: "+" });
+      check();
+    }
+    await user.click(within(dialog).getByRole("button", { name: "Fit width" }));
+    check();
+    await user.click(within(area).getByRole("button", { name: "Paragraph 2" }));
+    check();
+  });
+});
+
+describe("stepping through passages", () => {
+  it("moves at once with motion off, never starting a tween", async () => {
+    const { dialog, page, user, gsap } = await openViewer("still");
+    const to = vi.spyOn(gsap, "to");
+    await user.click(within(dialog).getByRole("button", { name: "Next passage" }));
+    const first = page();
+    expect(first).not.toBe(WHOLE);
+    await user.click(within(dialog).getByRole("button", { name: "Next passage" }));
+    expect(page()).not.toBe(first);
+    expect(to).not.toHaveBeenCalled();
+  });
+
+  it("glides with motion on, as choosing a highlight does", async () => {
+    const { dialog, user, gsap } = await openViewer("full");
+    const to = vi.spyOn(gsap, "to");
+    await user.click(within(dialog).getByRole("button", { name: "Next passage" }));
+    expect(to).toHaveBeenCalled();
+  });
+});

@@ -1,5 +1,5 @@
 import type { Provenance } from "@/content/types";
-import { SlotText } from "./SlotText";
+import { LinkedText } from "./sources/LinkedText";
 
 const PROVENANCE_FIELDS = [
   ["creator", "Creator"],
@@ -10,14 +10,25 @@ const PROVENANCE_FIELDS = [
   ["alterations", "Alterations"],
 ] as const;
 
-// An item's source information, in the page and in the close view.
-export function ProvenanceList({ provenance }: { provenance: Provenance }) {
+// An item's source information, in the page and in the close view: one row a field, its name
+// above the value on a phone and beside it from the small breakpoint, each address a link.
+// omit: fields the item display leaves out because they only describe an image it does not show
+// (see sources/itemFields.ts); every other field is listed, filled or not.
+export function ProvenanceList({
+  provenance,
+  omit,
+}: {
+  provenance: Provenance;
+  omit?: ReadonlySet<keyof Provenance>;
+}) {
   return (
-    <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-      {PROVENANCE_FIELDS.map(([key, label]) => (
-        <div key={key} className="contents">
-          <dt className="caps soft pt-0.5">{label}</dt>
-          <dd className="mb-2 sm:mb-0"><SlotText value={provenance[key]} /></dd>
+    <dl data-provenance className="provenance-list">
+      {PROVENANCE_FIELDS.filter(([key]) => !omit?.has(key)).map(([key, label]) => (
+        <div key={key} data-field={key} className="provenance-list__row">
+          <dt className="caps soft">{label}</dt>
+          <dd className="provenance-list__value">
+            <LinkedText value={provenance[key]} />
+          </dd>
         </div>
       ))}
     </dl>

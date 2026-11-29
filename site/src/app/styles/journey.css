@@ -1,0 +1,88 @@
+/* Chapter journey, menu, header, motion toggle. Colours and type come from the theme in ../globals.css. */
+
+/* The journey (components/journey/ChapterJourney.tsx): its stops on a thin rail, like the stations
+   of a route. Each stop's mark is centred on the rail; the rail runs from the first mark to the
+   last. Chapters have round marks, the opening and the ending square ones. The current page's
+   mark is filled in brass and its name is set in brass, semibold: a change of shape and weight,
+   not of colour alone. --journey-ground is the surface under the marks, so the rail does not show
+   through a hollow mark (the menu panel sets it to its raised colour). */
+.journey {
+  --journey-mark: 0.5625rem;
+  --journey-ground: var(--color-surround);
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journey > li {
+  position: relative;
+}
+
+/* The rail: a hairline through this stop's mark, cut at the first and last marks. */
+.journey > li::before {
+  content: "";
+  position: absolute;
+  left: calc(0.5rem + var(--journey-mark) / 2 - 0.5px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hair);
+}
+.journey > li:first-child::before {
+  top: 50%;
+}
+.journey > li:last-child::before {
+  bottom: 50%;
+}
+
+.journey-link {
+  position: relative;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+}
+
+.journey-mark {
+  flex: none;
+  width: var(--journey-mark);
+  height: var(--journey-mark);
+  border: 1px solid var(--soft);
+  border-radius: 9999px;
+  background: var(--journey-ground);
+}
+[data-journey-stop="end"] .journey-mark {
+  border-radius: 0;
+}
+
+.journey-link[aria-current="page"] {
+  color: var(--color-interface);
+  font-weight: 600;
+}
+.journey-link[aria-current="page"] .journey-mark {
+  border-color: var(--color-interface);
+  background: var(--color-interface);
+  box-shadow: 0 0 0 3px var(--journey-ground);
+}
+
+/* While the menu is open, the header (and so its panel) is lifted above a chapter's fixed
+   controls under it: the person card button and the story bar (z-20), and the place-and-date tag
+   with the chapter's position (z-30), which below the breakpoint sit on the panel's first stops.
+   The skip link (z-40) is only shown while it has focus, never with the menu open. */
+body > header:has(> [data-nav-menu][open]) {
+  z-index: 35;
+}
+
+/* In the menu panel the ground is the panel's raised colour. */
+[data-nav-menu] .journey {
+  --journey-ground: var(--color-raised);
+}
+
+/* The Motion button's state word ("on", "off") keeps one width, so the button does not change
+   size when it is pressed. */
+.motion-state {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: left;
+}

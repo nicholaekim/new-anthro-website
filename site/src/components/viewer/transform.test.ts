@@ -214,3 +214,43 @@ describe("resizeView", () => {
     );
   });
 });
+
+describe("the image's proportions", () => {
+  it("keeps the image's aspect ratio at every zoom and in every viewport", () => {
+    const images: Size[] = [
+      { width: 1600, height: 1223 },
+      { width: 1600, height: 2216 },
+      { width: 3000, height: 800 },
+      { width: 10, height: 10 },
+    ];
+    const viewports: Size[] = [
+      { width: 288, height: 400 },
+      { width: 343, height: 560 },
+      { width: 900, height: 600 },
+      { width: 1400, height: 700 },
+    ];
+    for (const img of images) {
+      const ratio = img.width / img.height;
+      for (const vp of viewports) {
+        const fitted = fitSize(img, vp);
+        close(fitted.width / fitted.height, ratio);
+        // Contained: never cropped by the fit.
+        expect(fitted.width).toBeLessThanOrEqual(vp.width + 1e-9);
+        expect(fitted.height).toBeLessThanOrEqual(vp.height + 1e-9);
+        // Every view has one scale for both axes, so the drawn page keeps the ratio.
+        let view = wholePage(fitted, vp);
+        const views: View[] = [view, fitWidthView(fitted, vp), viewForRegion({ x: 0.2, y: 0.3, w: 0.2, h: 0.05 }, fitted, vp)];
+        for (let i = 0; i < 12; i++) {
+          view = zoomAt(view, 1.25, { x: vp.width / 3, y: vp.height / 4 }, fitted, vp);
+          views.push(view, panBy(view, -40, 25, fitted, vp));
+        }
+        for (const v of views) {
+          expect(v.scale).toBeGreaterThanOrEqual(MIN_SCALE);
+          expect(v.scale).toBeLessThanOrEqual(MAX_SCALE);
+          const whole = regionRect({ x: 0, y: 0, w: 1, h: 1 }, v, fitted);
+          close(whole.width / whole.height, ratio);
+        }
+      }
+    }
+  });
+});

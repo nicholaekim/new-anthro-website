@@ -3,14 +3,17 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { slot } from "@/content/slot";
 import type { Chapter } from "@/content/types";
-import { countSlots, fixtureChapter, fixturePerson } from "@/test/fixtures";
+import { countSlots, fixtureChapter, fixtureChapters, fixturePerson } from "@/test/fixtures";
 import { ChapterPage } from "./ChapterPage";
+import { chapterImageOnlySlots, imageOnlySlots } from "./sources/itemFields";
+import { SECTION_DESCRIPTORS, SECTION_LABELS } from "./story";
 
 const next = { href: "/chapters/fixture-2", label: "Next chapter" };
 const person = fixturePerson();
 
 // Beat 6 repeats, for each era, the instrument's title and the rule with its citation, so it can
-// compare them side by side; every other slot is shown once.
+// compare them side by side, and its then-and-now repeats each era's summary and quotation once
+// more; every other slot is shown once.
 function beat6Repeats(c: Chapter): number {
   const historical = c.items.find((i) => i.id === c.changeOfDate?.historicalItemId);
   return countSlots([
@@ -20,7 +23,19 @@ function beat6Repeats(c: Chapter): number {
     c.basis?.citation,
     c.present.basis?.quote,
     c.present.basis?.citation,
+    // The then-and-now.
+    c.summary,
+    c.basis?.quote,
+    c.present.basis?.quote,
   ]);
+}
+
+// An item display leaves out the slots that only describe an image it does not show
+// (sources/itemFields.ts): the place photograph, the items and the present-day instrument, and
+// the photograph's unfilled context while it has no image.
+function imageOnly(c: Chapter): number {
+  const items = [c.photograph, ...c.items, ...(c.present.instrument ? [c.present.instrument] : [])];
+  return items.reduce((n, item) => n + imageOnlySlots(item).length, chapterImageOnlySlots(c).length);
 }
 
 function renderChapter(chapter: Chapter) {
@@ -69,10 +84,10 @@ describe("ChapterPage", () => {
     expect(mount).not.toHaveTextContent("No image");
   });
 
-  it('shows "No image" in the empty mount of an item without an image or a gap note', () => {
+  it('says "Image not shown" in the mount of an item without an image or a gap note', () => {
     const c = fixtureChapter();
     const { container } = renderChapter(c);
-    expect(container.querySelector(`#${c.items[0].id} [data-empty-mount]`)).toHaveTextContent("No image");
+    expect(container.querySelector(`#${c.items[0].id} [data-empty-mount]`)).toHaveTextContent("Image not shown");
   });
 
   it("shows a sensitive item closed, with its content note as the summary", () => {
@@ -87,12 +102,12 @@ describe("ChapterPage", () => {
     expect(details).toHaveTextContent("fixture transcription");
   });
 
-  it("server-renders both eras and one marked slot per slot in the content, plus beat 6's repeats", () => {
+  it("server-renders both eras and one marked slot per slot in the content, plus beat 6's repeats, less the image-only ones", () => {
     const c = fixtureChapter();
     const html = renderToString(<ChapterPage chapter={c} person={person} next={next} />);
     expect(html).toContain('data-era="historical"');
     expect(html).toContain('data-era="present"');
-    expect(html.match(/data-slot=/g)?.length ?? 0).toBe(countSlots(c) + countSlots(person) + beat6Repeats(c));
+    expect(html.match(/data-slot=/g)?.length ?? 0).toBe(countSlots(c) + countSlots(person) + beat6Repeats(c) - imageOnly(c));
   });
 
   it("gives every details summary an accessible name", () => {
@@ -136,7 +151,7 @@ describe("ChapterPage", () => {
     expect(container.querySelector('[data-beat="4"]')).not.toHaveTextContent("Person-card facts used:");
     // Every slot shown is the chapter's own.
     const html = renderToString(<ChapterPage chapter={c} person={person} next={next} />);
-    expect(html.match(/data-slot=/g)?.length ?? 0).toBe(countSlots(c) + beat6Repeats(c));
+    expect(html.match(/data-slot=/g)?.length ?? 0).toBe(countSlots(c) + beat6Repeats(c) - imageOnly(c));
   });
 
   it("shows a translated quotation and transcription as labelled original and translation in beats 3, 4, 6 and 7", () => {
@@ -146,8 +161,12 @@ describe("ChapterPage", () => {
     if (c.basis) c.basis.quoteTranslation = slot("fixture quote translation");
     if (c.present.basis) c.present.basis.quoteTranslation = slot("fixture present quote translation");
     const { container } = renderChapter(c);
+    // Each slot here reads "Not yet written: [note]"; the label is checked in ItemView.test.tsx.
     const pairsIn = (selector: string) =>
-      [...container.querySelectorAll(selector)].map((p) => [p.getAttribute("data-language-part"), p.textContent]);
+      [...container.querySelectorAll(selector)].map((p) => [
+        p.getAttribute("data-language-part"),
+        p.textContent?.replaceAll("Not yet written: ", ""),
+      ]);
     const beat = (n: number) => `section[data-beat="${n}"] [data-language-part]`;
     expect(pairsIn(beat(3))).toEqual([
       ["original", "Original[fixture transcription]"],
@@ -157,8 +176,14 @@ describe("ChapterPage", () => {
       ["original", "Original[fixture quote]"],
       ["translation", "English translation[fixture quote translation]"],
     ]);
-    // Beat 6: each era’s rule, original and translation.
-    expect(pairsIn(beat(6)).map(([, t]) => t)).toEqual([
+    // Beat 6: each era’s rule, original and translation, in its panel and again in the then-and-now.
+    expect(pairsIn('section[data-beat="6"] [data-compare] [data-language-part]').map(([, t]) => t)).toEqual([
+      "Original[fixture quote]",
+      "English translation[fixture quote translation]",
+      "Original[fixture quote]",
+      "English translation[fixture present quote translation]",
+    ]);
+    expect(pairsIn('section[data-beat="6"] [data-era] [data-language-part]').map(([, t]) => t)).toEqual([
       "Original[fixture quote]",
       "English translation[fixture quote translation]",
       "Original[fixture quote]",
@@ -170,5 +195,24 @@ describe("ChapterPage", () => {
       "Original[fixture quote]",
       "English translation[fixture present quote translation]",
     ]);
+  });
+
+  it("gives each section a short descriptor beside its number, the same in every chapter", () => {
+    // The four fixture chapters; the last, like Tobique, has no outcome and places no person.
+    for (const c of fixtureChapters()) {
+      const { container, unmount } = renderChapter(c);
+      const sections = [...container.querySelectorAll<HTMLElement>("section[data-beat]:not([data-beat='1'])")];
+      const expected = c.outcome ? [2, 3, 4, 5, 6, 7, 8] : [2, 3, 4, 6, 7, 8];
+      expect(sections.map((s) => Number(s.dataset.beat))).toEqual(expected);
+      for (const section of sections) {
+        const beat = Number(section.dataset.beat) as keyof typeof SECTION_DESCRIPTORS;
+        const opening = section.querySelector("[data-beat-opening]");
+        const line = opening?.querySelector("[data-beat-descriptor]");
+        expect(line).toHaveTextContent(`${String(beat).padStart(2, "0")}${SECTION_DESCRIPTORS[beat]}`);
+        // The heading is still the section's label alone (beat 7 adds its year).
+        expect(opening?.querySelector("h2")?.textContent).toMatch(new RegExp(`^${SECTION_LABELS[beat]}`));
+      }
+      unmount();
+    }
   });
 });
