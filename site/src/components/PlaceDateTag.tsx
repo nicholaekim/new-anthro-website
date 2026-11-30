@@ -26,7 +26,8 @@ export function PlaceDateTag({
   const { activeBeat, eraInView } = useActiveBeat();
   const present = activeBeat !== null && (activeBeat >= 7 || (activeBeat === 6 && eraInView === "present"));
   return (
-    <div className="pointer-events-none fixed right-2 top-0 z-30 flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:gap-3">
+    // A named landmark, so its text is not loose outside every landmark (axe: region).
+    <aside aria-label="Where you are" className="pointer-events-none fixed right-2 top-0 z-30 flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:gap-3">
       {position && (
         // Below 360px wide "Chapter" is read but not shown, so the row keeps clear of the header's controls.
         <p data-chapter-position className="caps soft flex h-10 items-center whitespace-nowrap [--caps-track:0.06em] pointer-coarse:h-15 lg:h-auto">
@@ -46,6 +47,6 @@ export function PlaceDateTag({
       >
         {place}, {present ? presentYear : historicalYear}
       </p>
-    </div>
+    </aside>
   );
 }
