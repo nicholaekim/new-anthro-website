@@ -134,7 +134,7 @@ export const louisiana: Chapter = {
       "A person of mixed white and Negro blood should be returned as a Negro, no matter how small the percentage of Negro blood.",
     citation: ipumsCitation,
     explanation:
-      "The 1930 instructions speak to the enumerator, who wrote the race entry. These paragraphs give no weight to what the person being counted says. Paragraph 151 made ancestry the test for a person “of mixed white and Negro blood” and fixed the answer in advance: any share at all led to “Neg.” Paragraphs 151 and 152 show that the instructions could give weight to how a community regarded someone, but only where the category they call “Indian” was involved, and never for this mixture. Louisiana’s Supreme Court read the state’s word “colored” in the same way as paragraph 151, as covering anyone whose African ancestry was “traceable.” The paragraphs do not say how the enumerator was to learn a person’s ancestry.",
+      "The 1930 instructions speak to the enumerator, who wrote the race entry. These paragraphs give no weight to what the person being counted says. Paragraph 151 made ancestry the test for a person “of mixed white and Negro blood” and fixed the answer in advance: any share at all led to “Neg.” Paragraphs 151 and 152 show that the instructions could give weight to how a community regarded someone, but only where the category they call “Indian” was involved, and never for this mixture. Louisiana’s Supreme Court read the state’s word “colored” the same way, as covering anyone whose African ancestry was “traceable.” The paragraphs do not say how the enumerator was to learn a person’s ancestry.",
     quoteTranslation: null,
     cardFactsUsed: ["fact-1"],
   },

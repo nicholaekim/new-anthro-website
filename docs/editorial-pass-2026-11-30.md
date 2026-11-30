@@ -44,7 +44,7 @@ The Tobique paragraph of the method note is not a language edit. It replaces fou
 
 **Before**
 
-> One statute, the Group Areas Further Amendment Act, No. 68 of 1955, was first read on 29 November 2026, and the Group Areas Amendment Acts, No. 65 of 1952 and No. 6 of 1955, on 30 November 2026. The sources added after that carry their own access dates in the bibliography.
+> One statute, the Group Areas Further Amendment Act, No. 68 of 1955, was first read on 29 November 2026, and the Group Areas Amendment Acts, No. 65 of 1952 and No. 6 of 1955, on 30 November 2026. The sources added after that carry their own access dates in the bibliography. … It was then compared with the source again in separate checks on 27, 28, 29 and 30 November 2026.
 >
 > … did not amend it, and each of the three Acts was read in its gazette text.
 >
@@ -52,7 +52,7 @@ The Tobique paragraph of the method note is not a language edit. It replaces fou
 
 **After**
 
-> The Group Areas Further Amendment Act, No. 68 of 1955, was first read on 29 November 2026, and the Group Areas Amendment Acts, No. 65 of 1952 and No. 6 of 1955, on 30 November 2026. Sources added later carry their own access dates in the bibliography.
+> The Group Areas Further Amendment Act, No. 68 of 1955, was first read on 29 November 2026, and the Group Areas Amendment Acts, No. 65 of 1952 and No. 6 of 1955, on 30 November 2026. Sources added later carry their own access dates in the bibliography. … It was then compared with the source again in separate checks on 27, 28, 29 and 30 November 2026, or, for a quotation added on one of those days, from that day on.
 >
 > … did not amend it. Each of the three Acts was read in its gazette text.
 >
@@ -68,7 +68,7 @@ The Tobique paragraph of the method note is not a language edit. It replaces fou
 
 **After**
 
-> The chapter was drafted before any guidance on First Nations information was read. On 30 November 2026 two guides were read as background. One was the First Nations Information Governance Centre’s page “The First Nations Principles of OCAP®”, in the Internet Archive copy of 24 November 2026. The other was chapter 9 of the Tri-Council Policy Statement (TCPS 2, 2022), with Article 2.2 of chapter 2. FNIGC’s course, The Fundamentals of OCAP®, was not taken. FNIGC says that each First Nations community or region may interpret the principles in its own way. No research or information protocol of Tobique First Nation (Neqotkuk) was found on its website. TCPS 2 says that research relying only on publicly available information does not require community engagement. Its guidance on that rule adds that researchers should seek culturally informed advice before using such information. No such advice has been sought. The chapter does not claim to meet the OCAP® principles or to have anyone’s approval. OCAP® is a registered trademark of the First Nations Information Governance Centre (FNIGC), https://fnigc.ca/ocap-training/.
+> The chapter was drafted before any guidance on First Nations information was read. On 30 November 2026 two guides were read as background. One was the First Nations Information Governance Centre’s page “The First Nations Principles of OCAP®”, in the Internet Archive copy of 24 November 2026. The other was chapter 9 of the Tri-Council Policy Statement (TCPS 2, 2022), with Article 2.2 of chapter 2. FNIGC’s course, The Fundamentals of OCAP®, was not taken. FNIGC says that each First Nations community or region may interpret the principles in its own way. No research or information protocol of Tobique First Nation (Neqotkuk) was found among the laws and policies listed on its website. TCPS 2 Article 9.21 says that community engagement is not required where research relies only on publicly available information that is protected by law, or on information in the public domain with no expectation of privacy as defined in Article 2.2. Its Application adds that researchers should seek culturally informed advice before using such data, to determine if harms may result. No such advice has been sought. The chapter does not claim to meet the OCAP® principles or to have anyone’s approval. OCAP® is a registered trademark of the First Nations Information Governance Centre (FNIGC), https://fnigc.ca/ocap-training/.
 
 ### Louisiana: historical document 2, note 2
 
@@ -81,18 +81,6 @@ The Tobique paragraph of the method note is not a language edit. It replaces fou
 **After**
 
 > … “negro or black race”. The court affirmed an acquittal, …
-
-### Louisiana: explanation of the historical rule
-
-`basis.explanation` (`site/src/content/chapters/louisiana.ts`)
-
-**Before**
-
-> Louisiana’s Supreme Court read the state’s word “colored” the same way, as covering anyone whose African ancestry was “traceable.”
-
-**After**
-
-> Louisiana’s Supreme Court read the state’s word “colored” in the same way as paragraph 151, as covering anyone whose African ancestry was “traceable.”
 
 ### Louisiana: reflection
 
@@ -128,7 +116,7 @@ The Tobique paragraph of the method note is not a language edit. It replaces fou
 
 **After**
 
-> In 1950 a coder matched the written word (for instance 'Mestiço') against a numbered list after the interview.
+> In 1950 a coder matched the written word (it could be, for instance, 'Mestiço') against a numbered list after the interview.
 
 ### Johannesburg: historical document 1, notes 1 and 3
 
@@ -146,7 +134,7 @@ The sentence “The numeral printed after each definition, such as "(iv)", is ke
 
 **After**
 
-> Section 2 of the Group Areas Amendment Act, No. 65 of 1952, amended this section before 1955.
+> Section 2 of the Group Areas Amendment Act, No. 65 of 1952, amended section 2 of the 1950 Act before 1955.
 
 ### Johannesburg: 2020 outcome, confidence
 
@@ -236,7 +224,7 @@ Source: the Internet Archive's capture list for doc5609.pdf, whose first capture
 
 **After**
 
-> Under those instructions, to be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'.
+> Under the manuals' instructions, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena' for the answer to be recorded.
 
 Source: the outcome's own scope, "Under IBGE's 2016 and 2018 manuals".
 
@@ -266,25 +254,122 @@ Source: the outcome's own scope, "Under IBGE's 2016 and 2018 manuals".
 
 The bibliography gained entries for the two questionnaires, the quarterly survey page, the microdata dictionary and the notes of 31 August 2020 and on the work of children and adolescents. The entry for doc5676 now gives its first archive date.
 
+## Image credits and rights records
+
+These were changed on 30 November 2026 after the rights of the image files were compared with their holders' records. They are not language edits.
+
+### Johannesburg: place photograph, reference
+
+`photograph.provenance.reference` (`site/src/content/chapters/johannesburg.ts`)
+
+**Before**
+
+> Touring Club Italiano BBs 232; Wikimedia Commons file …
+
+**After**
+
+> Touring Club Italiano BBs 232 (accession number on Wikimedia Commons: "BBs_232.jpg"); Wikimedia Commons file …
+
+### Johannesburg: place photograph, alterations
+
+`photograph.provenance.alterations` (`site/src/content/chapters/johannesburg.ts`)
+
+**Before**
+
+> Scan of 3298 by 2440 pixels resized to 2000 by 1480 pixels and saved as JPEG; not cropped, colourised or retouched.
+
+**After**
+
+> Scan of 3298 by 2440 pixels resized to 2000 by 1480 pixels and saved as JPEG; on the page, served by the site in a web image format; not cropped, colourised or retouched.
+
+### Johannesburg: context of the place photograph
+
+`photographContext` (`site/src/content/chapters/johannesburg.ts`)
+
+**Before**
+
+> … credited to Touring Club Italiano, and has only been resized.
+
+**After**
+
+> … credited to Touring Club Italiano, and has only been resized. On the page the site serves it in a web image format.
+
+### Louisiana: place photograph, rights
+
+`photograph.provenance.rights` (`site/src/content/chapters/louisiana.ts`)
+
+**Before**
+
+> The National Archives catalogue gives the use restriction status as “Unrestricted” (https://catalog.archives.gov/id/23940497).
+
+**After**
+
+> The National Archives catalogue gives both the access restriction status and the use restriction status as “Unrestricted” (https://catalog.archives.gov/id/23940497).
+
+### São Paulo: place photograph, rights
+
+`photograph.provenance.rights` (`site/src/content/chapters/sao-paulo.ts`)
+
+**Before**
+
+> … The Arquivo Nacional's own Flickr page for the same photograph shows the licence "All rights reserved."
+
+**After**
+
+> … The Arquivo Nacional's own Flickr page for the same photograph shows the licence "All rights reserved." The Arquivo Nacional's page on the Correio da Manhã collection says: "Reproduções podem ser solicitadas conforme as normas vigentes, que incluem a assinatura, em duas vias, de termo de responsabilidade pelo uso da imagem, no qual está explícita a proibição de repasse das reproduções a terceiros." (English: "Reproductions may be requested under the rules in force, which include signing, in two copies, a statement of responsibility for the use of the image, in which the ban on passing the reproductions on to third parties is explicit.") (https://www.gov.br/arquivonacional/pt-br/servicos/acervos/copy_of_acervos-mais-consultados/correio-da-manha, accessed 30 November 2026).
+
+### Ending: image credits
+
+`ending.imageCredits` (`site/src/content/pages.ts`)
+
+**Before**
+
+> Louisiana: … Use restriction status: “Unrestricted”. Resized only.
+>
+> Johannesburg: … from the copy on Wikimedia Commons. Credit: Touring Club Italiano. Licensed under Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Changes: reduced in size; this copy is offered under the same licence.
+>
+> No image on this site is generated, colourised or retouched.
+
+**After**
+
+> Louisiana: … Access restriction and use restriction status: “Unrestricted”. Resized only.
+>
+> Johannesburg: … from the copy on Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Photo_Aerial_view_of_Joannesburg_1954_-_Touring_Club_Italiano_BBs_232.jpg). Credit: Touring Club Italiano. Licensed under Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Changes: reduced in size, and on the page served in a web image format; this copy is offered under the same licence.
+>
+> No image on this site is generated, colourised or retouched.
+> On the page each image is a resized copy served by the site in a web image format chosen for the browser. The close view loads the stored file, and there highlight outlines can be drawn over document pages and switched off.
+
+## Bibliography
+
+Entries added on 30 November 2026:
+
+- São Paulo: Arquivo Nacional (Brazil), “Correio da Manhã”; IBGE, Dicionário das variáveis da PNAD contínua – 5ª visita … – 2020; IBGE, “Pesquisa Nacional por Amostra de Domicílios Contínua - PNAD Contínua”, quarterly survey page, copy of 10 November 2020; IBGE, Nota técnica – Informações referentes à divulgação dos dados do 2o trimestre de 2020 (31 August 2020); IBGE, Diretoria de Pesquisas, Nota técnica – Divulgação de informações sobre trabalho das crianças e adolescentes no Brasil; IBGE, Questionário Básico para à Internet - 21 03 2018; IBGE, Questionário Completo 13/02/2017.
+- Tobique: TCPS 2 (2022), Chapter 2, “Scope and Approach”; TCPS 2 (2022), Chapter 9, “Research Involving the First Nations, Inuit, and Métis Peoples of Canada”; First Nations Information Governance Centre, “The First Nations Principles of OCAP®”; Tobique First Nation, “Policies”.
+
+Entries changed: IBGE, Núcleo Básico 2018 (1 Trimestre) – ATUAL (title now as printed, “ATUAL”, and “First archived by the Internet Archive on 31 July 2023” added); IBGE, Nota técnica – Informações referentes à coleta do mês de abril de 2020 (“Accessed 27 November 2026” became “Accessed 27 and 30 November 2026”, because a sentence was added from it on 30 November).
+
 ## Not made
 
 - **Tobique, explanation of the 1960 rule.** “A person was one in law if registered or entitled to be registered.” was to become “A person had that status in law …”. The sentence before speaks of how the Act defined an "Indian", not of a status, so “that status” would have no clear referent. The sentence is unchanged.
+- **Louisiana, explanation of the historical rule.** “Louisiana’s Supreme Court read the state’s word “colored” the same way, …” was first changed to “… in the same way as paragraph 151, …” and then put back, because naming the referent states that a 1910 court's reading matches a 1930 federal instruction. The sentence is as it was.
 
 ## Left for the author
 
 1. Ending reflection: its first paragraph describes how the site works. What should a visitor make of the unfinished answers: where do the outcomes stop, and what does that show? Its second paragraph names two limits. Do they answer the difficulty of classifying an invented person, or only reduce it?
-2. Ending comparison, first paragraph: "The four cases" is followed by five kinds of instrument. Say how the five relate to the four places.
-3. Ending comparison, 2020 sentence: "in the first instance" signals a fallback the paragraph never names (the Census Bureau's coding; the employer's "reliable historical and existing data"; none is named for São Paulo). Name it for each place or drop the phrase.
+2. Ending comparison, first paragraph: "The four cases" is followed by five kinds of instrument. How do the five relate to the four places?
+3. Ending comparison, 2020 sentence: "in the first instance" signals a fallback that the paragraph never names. Should each place's fallback be named, or the phrase dropped?
 4. Johannesburg reflection, first sentence: "the first step" is not explained until near the end. Decide where to explain it.
 5. Tobique: the 1960 explanation and the summary label say entitlement ran "through men"; a note and the reflection say "largely through men". Check against section 11 (paragraph (f) covers wives) and decide which the site says.
 6. Tobique reflection: it quotes "order of enfranchisement", a phrase not in any passage transcribed on the page (section 108(2) as transcribed says "may by order declare"), and says "a person's status" where the note on section 108(2) speaks of a woman and her children. Decide whether to change either.
-7. Tobique, note on section 108(2): "end such a woman's legal status by order" relies on the note before it for who "such a woman" is. Make the note stand on its own.
+7. Tobique, note on section 108(2): "end such a woman's legal status by order" relies on the note before it for who "such a woman" is. Should the note say who she is, so that it stands on its own?
 8. São Paulo 2020: two different things are both called a "note" on 'Amarela' (the definition in the table, in both editions; the boxed warning, in the 2018 edition only). Decide how to tell them apart.
 9. Louisiana 2020 outcome: its first and last sentences state the same conclusion. Decide whether the last adds anything.
 10. São Paulo 1950: the coding document is called the coders' manual, the manual, the Code and the code. Choose one name.
 11. Punctuation at closing quotation marks, and the mix of curly and straight quotation marks across the content files (point 13 of the earlier record). Choose one style.
-12. Method of the Tobique chapter: does this coursework count as research under TCPS 2? Are the Indian Act and the Lovelace decision "publicly available information" in its sense? Should culturally informed advice be sought, and from whom (the instructor, the university's Indigenous office)? Does OCAP® reach a reading of published statutes? FNIGC's texts do not address this, and it is for First Nations to interpret.
+12. Method of the Tobique chapter: does this coursework count as research under TCPS 2? Are the Indian Act and the Lovelace decision "publicly available information" in its sense? Should culturally informed advice be sought, and from whom (the instructor, the university's Indigenous office)? Whether OCAP® reaches a reading of published statutes is not addressed in FNIGC's texts, and it is for First Nations to interpret: whom should the author ask?
 13. Image rights still unresolved: IBGE's terms of use for its library documents (the page refuses automated fetches; read it in a browser or ask IBGE's library); whether any copyright subsists in the typeset gazette page from gov.za beyond its stated non-commercial terms; the São Paulo photograph stays out unless the Arquivo Nacional gives permission.
 14. São Paulo 2020: what does the "Ignorado" value in the 2020 microdata mean for the outcome's statement that the answer is one of five options?
 15. São Paulo 2020: should the chapter say that the published 2020 figures come from fifth visits, most by telephone?
 16. São Paulo 2020: the outcome and its confidence line still speak of "the person" choosing, although another informant may answer (point 5 of the earlier record). Decide how to word them.
+17. Louisiana, explanation of the historical rule: what does "the same way" refer to in "Louisiana’s Supreme Court read the state’s word “colored” the same way"?
+18. Ending reflection: the sentence now begins "In those cases", which ties it to the outcomes that stop where the card is silent. Is that the meaning intended, or should the earlier sentence ("The visitor is asked to accept an unfinished answer.") be restored?
