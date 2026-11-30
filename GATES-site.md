@@ -1,6 +1,6 @@
 # Gates: One Person, Many Boxes site build
 
-OWNS: site/**, docs/**, README.md, GATES-site.md, .unlazy/verify-site.mjs
+OWNS: site/**, docs/**, README.md, GATES-site.md, .unlazy/verify-site.mjs, .unlazy/prose-guard.mjs
 
 Scope: the default design in design-plan.md built as a working Next.js site in site/, with every research slot a visible placeholder and no invented content
 
@@ -119,3 +119,17 @@ Scope: the default design in design-plan.md built as a working Next.js site in s
 
 - [x] G33: the São Paulo place photograph is not served, its page says why, no text describes a picture the reader cannot see, and every count and credit agrees
   EVIDENCE: manual, 2026-11-29. The site owner was asked "Keep the São Paulo photograph despite its two conflicting rights statements?" and answered "Remove it". Implementer (a91594a): the file site/public/images/sao-paulo/sao-paulo-photograph.jpg deleted; the photograph has image null and the gap note "No photograph is shown here. It was removed on 29 November 2026 because its rights are unclear: Wikimedia Commons marks it public domain, while the Arquivo Nacional's own Flickr page for it shows "All rights reserved"."; its alternative text, longer description, alteration note and context are placeholders again, which the page leaves out; creator, title, holder, reference and rights are kept, as for Johannesburg's removed scan; the two bibliography entries stay because the note rests on them; a test in slots.test.tsx, seen to fail before the change, asserts the notice and both rights statements from the real content. Controller, production build of a91594a: /chapters/sao-paulo loaded in a frame at 320, 375, 768, 1024, 1280 and 1440 wide: no sideways scroll, 5 images and none broken, no image in section 2, "Image not shown" with the removal note present, "Not yet written" 0 times, two pin spacers at 1024 and wider; the ending page credits read "São Paulo: no photograph is shown. The one shown before was removed on 29 November 2026 because its rights are unclear." with the old reference gone; the opening says "photographs of two of the places"; the removed file's address returns 404. This updates G30: "Image not shown" now also appears on São Paulo, and gate G23 counts 25 unfilled slots, all image-dependent. Limits: the file remains in git history and in earlier commits on GitHub; the context text that was removed held sourced facts about the photograph (its two dates and its fonds), which are no longer on the site.
+
+- [ ] G34: the language edit changes no quotation, transcription, translation, citation, provenance, image description or bibliography entry, and no edited passage gains, loses or alters a quoted phrase, a number or a web address
+  CHECK: node .unlazy/prose-guard.mjs e0806f0
+  EXPECT: PROSE-GUARD-OK
+
+- [ ] G35: an independent reviewer compared every edited passage with its earlier wording and found no fact, argument, interpretation, hedge, limitation or attribution added, dropped or changed in meaning, or each such finding was put right
+
+- [ ] G36: the repeated patterns the brief names are reduced and counted before and after: the shared "what changed, what did not change" frame, the "Fact 1, Fact 2" pointers in prose, sentences joined by semicolons and colons, and the four chapters no longer open and close their sections with the same sentence frames
+
+- [ ] G37: the AI-use statement says that the wording was edited with AI and on what date, keeps every earlier disclosure, and every stated uncertainty and research limitation is still on the site
+
+- [ ] G38: a record in docs shows the earlier and the edited wording of every edited passage, explains each change that could bear on historical meaning, and lists the passages left for the student to revise in their own words
+
+- [ ] G39: in a real browser all six pages show the edited text with no layout break, no sideways scroll and no console error
