@@ -39,6 +39,14 @@ describe("the person card sheet", () => {
     expect(hide).toHaveBeenCalledTimes(1);
   });
 
+  it("closes when focus goes back to its own button (Shift+Tab from its first control)", () => {
+    const hide = openSheet();
+    const { first } = renderSheet();
+    const button = screen.getByRole("button", { name: /person card/i });
+    fireEvent.focusOut(first, { relatedTarget: button });
+    expect(hide).toHaveBeenCalledTimes(1);
+  });
+
   it("stays open while focus moves within it, and when focus goes nowhere (a press outside closes it by itself)", () => {
     const hide = openSheet();
     const { first, last } = renderSheet();

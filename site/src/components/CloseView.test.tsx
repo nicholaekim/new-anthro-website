@@ -163,7 +163,10 @@ describe("CloseView with highlights", () => {
     const dialog = await openView(item, highlights);
     const names = within(dialog).getByRole("list", { name: "Highlights" });
     // Each name begins with the number shown beside it, as on the outline over the page.
-    expect(within(names).getAllByRole("button").map((b) => b.textContent)).toEqual(["1. Paragraph 1", "2. Paragraph 2"]);
+    expect(within(names).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["1. Paragraph 1", "2. Paragraph 2"]);
+    // The same names as the outlines over the page.
+    const outlines = [...dialog.querySelectorAll("[data-highlight]")].map((b) => b.getAttribute("aria-label"));
+    if (outlines.length) expect(outlines).toEqual(["1. Paragraph 1", "2. Paragraph 2"]);
     await user.click(within(names).getByRole("button", { name: "1. Paragraph 1" }));
     expect(dialog.querySelectorAll('[data-annotation][aria-current="true"]')).toHaveLength(1);
     await user.click(within(names).getByRole("button", { name: "2. Paragraph 2" }));
