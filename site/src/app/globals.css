@@ -561,6 +561,13 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     min-height: 44px;
   }
 }
+/* Under the pointer the range turns paper, as the story bar's ticks do (14.8:1 on the surround;
+   the brass it leaves is 7.35:1): the one control that had no hover state. */
+@media (hover: hover) {
+  .era-range:hover {
+    accent-color: var(--color-paper);
+  }
+}
 
 /* Pinned (full motion at the breakpoint; the script adds data-pinned before the pin is made):
    the wrapper is exactly the height of the view between the header (2.5rem, 3.75rem on touch)

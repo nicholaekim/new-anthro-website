@@ -234,6 +234,10 @@ describe("ChapterPage", () => {
     }
     const { container } = renderChapter(fixtureChapter());
     expect(container.querySelectorAll("[data-mark-label]").length).toBeGreaterThan(0);
+    // The outcome's sheet keeps the items' sheet padding, at every width.
+    const sheets = [...container.querySelectorAll('section[data-beat="3"] [data-item], section[data-beat="5"] .leaf')];
+    expect(sheets.length).toBeGreaterThan(1);
+    for (const sheet of sheets) expect(sheet).toHaveClass("p-5", "sm:p-8");
     // The person card's sheet scrolls without carrying the page behind it.
     expect(container.querySelector("#person-card-panel")).toHaveClass("overscroll-contain");
   });

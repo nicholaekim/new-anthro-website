@@ -8,7 +8,7 @@ import { LinkedText } from "../sources/LinkedText";
 // address is a link.
 export function OutcomeView({ outcome }: { outcome: Outcome }) {
   return (
-    <div className="leaf flex flex-col gap-5 bg-sheet p-6 font-yours sm:p-8">
+    <div className="leaf flex flex-col gap-5 bg-sheet p-5 font-yours sm:p-8">
       <p className="measure"><SlotText value={outcome.text} /></p>
       <p className="measure">
         <span className="caps soft">Confidence: </span>
