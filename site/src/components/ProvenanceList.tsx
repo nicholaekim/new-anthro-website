@@ -26,7 +26,7 @@ export function ProvenanceList({
       {PROVENANCE_FIELDS.filter(([key]) => !omit?.has(key)).map(([key, label]) => (
         <div key={key} data-field={key} className="provenance-list__row">
           <dt className="caps soft">{label}</dt>
-          <dd className="provenance-list__value">
+          <dd className="provenance-list__value" lang={key === "title" ? provenance.titleLang : undefined}>
             <LinkedText value={provenance[key]} />
           </dd>
         </div>

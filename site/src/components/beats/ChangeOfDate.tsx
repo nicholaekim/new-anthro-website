@@ -97,7 +97,7 @@ function EraPanel({
             <p className="caps soft">Instrument</p>
             <CloseView item={item} opener={`Read the ${year} document`} />
           </div>
-          <p data-info-title className="mt-1 font-title text-[1.0625rem] leading-snug"><SlotText value={item.provenance.title} /></p>
+          <p data-info-title lang={item.provenance.titleLang} className="mt-1 font-title text-[1.0625rem] leading-snug"><SlotText value={item.provenance.title} /></p>
         </div>
         <dl data-info-answers className="grid gap-3 border-t border-(--hair) pt-3">
           <div>

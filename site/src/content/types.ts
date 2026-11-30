@@ -22,6 +22,9 @@ export interface ImageRef {
 export interface Provenance {
   creator: Text;
   title: Text;
+  // The language of the title where it is not English (a BCP 47 tag, for example "pt"), so the
+  // title is marked with it wherever it is shown as text.
+  titleLang?: string;
   holder: Text;
   reference: Text;
   rights: Text;

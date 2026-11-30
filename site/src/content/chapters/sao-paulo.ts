@@ -78,6 +78,7 @@ export const saoPaulo: Chapter = {
         creator:
           "Instituto Brasileiro de Geografia e Estatística (IBGE), Conselho Nacional de Estatística, Serviço Nacional de Recenseamento",
         title: "Censo demográfico: Instruções ao recenseador (Recenseamento Geral de 1950)",
+        titleLang: "pt",
         holder: "IBGE Biblioteca (digital library of the Instituto Brasileiro de Geografia e Estatística)",
         reference:
           "Form number C. D. 1.30, printed on the cover; IBGE digital library file doc46.pdf. Passages from printed pages 11 and 28.",
@@ -115,6 +116,7 @@ export const saoPaulo: Chapter = {
       provenance: {
         creator: "Serviço Nacional de Recenseamento, Divisão Técnica (Brazil)",
         title: "Censo demográfico 1950: Código para uso do codificador",
+        titleLang: "pt",
         holder: "IBGE Biblioteca (digital library of the Instituto Brasileiro de Geografia e Estatística)",
         reference:
           "No form number printed on the cover; IBGE digital library file doc48.pdf. Passages from the cover (item 4) and PDF page 8.",
@@ -178,6 +180,7 @@ export const saoPaulo: Chapter = {
         creator:
           "Instituto Brasileiro de Geografia e Estatística (IBGE), Diretoria de Pesquisas, Coordenação de Trabalho e Rendimento",
         title: "Pesquisa Nacional por Amostra de Domicílios Contínua: Manual básico da entrevista (August 2018 edition)",
+        titleLang: "pt",
         holder: "IBGE Biblioteca (digital library of the Instituto Brasileiro de Geografia e Estatística)",
         reference: "IBGE digital library file doc5609.pdf; passage on page 61. No other reference number stated.",
         rights:
@@ -212,7 +215,7 @@ export const saoPaulo: Chapter = {
     outcome: {
       level: "moderate",
       text:
-        "Under IBGE's 2016 and 2018 manuals, the procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. The person's own description is only the starting point. When asked, the person says 'mixed', but this is not one of the five options. Under those instructions, to be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'. Neither manual gives a rule for an answer outside the five options, and neither lets the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. The other three facts on the card play no part. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, standing among neighbours or documents.",
+        "Under IBGE's 2016 and 2018 manuals, the procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. The person's own description is only the starting point. When asked, the person says 'mixed', but this is not one of the five options. Under the manuals' instructions, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena' for the answer to be recorded. Neither manual gives a rule for an answer outside the five options, and neither lets the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. The other three facts on the card play no part. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, standing among neighbours or documents.",
       confidence:
         "Moderate. The procedure is stated plainly, but which of the five options the person would choose cannot be read from the card. Which edition of the manual governed interviews in 2020 was not confirmed, and the card does not say who would answer.",
       citation:
@@ -231,6 +234,6 @@ export const saoPaulo: Chapter = {
         accessed,
     },
     reflection:
-      "In 1950 the official question in São Paulo was answered with a word supplied by a declarant, often the head of the family. By 2020, as IBGE's 2016 and 2018 manuals describe it, the answer was a choice among five read-out options, made by the person or another informant. At both dates the state asked for a declaration rather than evidence. Apart from the rule on 'Amarela', neither instruction asks about ancestry, neighbours or papers, so the other three facts on the card stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word (for instance 'Mestiço') against a numbered list after the interview. As the manuals describe it, in 2020 the sorting happens during the interview itself, because whoever answers is to fit 'mixed' into one of the five listed categories.",
+      "In 1950 the official question in São Paulo was answered with a word supplied by a declarant, often the head of the family. By 2020, as IBGE's 2016 and 2018 manuals describe it, the answer was a choice among five read-out options, made by the person or another informant. At both dates the state asked for a declaration rather than evidence. Apart from the rule on 'Amarela', neither instruction asks about ancestry, neighbours or papers, so the other three facts on the card stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word (it could be, for instance, 'Mestiço') against a numbered list after the interview. As the manuals describe it, in 2020 the sorting happens during the interview itself, because whoever answers is to fit 'mixed' into one of the five listed categories.",
   },
 };
