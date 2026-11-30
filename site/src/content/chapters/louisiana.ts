@@ -6,6 +6,9 @@ const ipumsCitation =
 const censusRaceCitation =
   "U.S. Census Bureau, “About the Topic of Race,” page last revised 2 April 2026, https://www.census.gov/topics/population/race/about.html (accessed 26 November 2026).";
 
+const censusTechDocCitation =
+  "U.S. Census Bureau, 2020 Census State Redistricting Data (Public Law 94-171) Summary File: Technical Documentation (issued June 2021), B-5, https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf (accessed 29 November 2026).";
+
 export const louisiana: Chapter = {
   slug: "louisiana",
   place: "Louisiana",
@@ -52,7 +55,7 @@ export const louisiana: Chapter = {
     gapNote: null,
   },
   photographContext:
-    "An aerial view of Shreveport, Louisiana, looking west across the city from above the river. The National Archives holds the print among the Army Air Forces “Airscapes” of American and Foreign Areas (Record Group 18) under the title “Louisiana - Shreveport.” The catalogue record gives no date for the item. The figures printed on the photograph, “6-1-30,” appear to give 1 June 1930. A typed note on the mount records that the print was received from Maxwell Field, Alabama, on 11 December 1931. The photographer is not named. The National Archives lists the item’s use as “Unrestricted.”",
+    "An aerial view of Shreveport, Louisiana, looking west across the city from above the river. The National Archives holds the print among the Army Air Forces “Airscapes” of American and Foreign Areas (Record Group 18) under the title “Louisiana - Shreveport.” The catalogue record gives no date for the item. The figures printed on the photograph, “6-1-30,” appear to give 1 June 1930. A typed note on the mount records that the print was received from Maxwell Field, Alabama, apparently on 11 December 1931. The photographer is not named. The National Archives lists the item’s use as “Unrestricted.”",
   items: [
     {
       id: "louisiana-item-1",
@@ -131,13 +134,13 @@ export const louisiana: Chapter = {
       "A person of mixed white and Negro blood should be returned as a Negro, no matter how small the percentage of Negro blood.",
     citation: ipumsCitation,
     explanation:
-      "The 1930 instructions speak to the enumerator, who wrote the race entry. These paragraphs give the person being counted no part in it. Paragraph 151 made ancestry the test for a person “of mixed white and Negro blood” and fixed the answer in advance: any share at all led to “Neg.” Paragraphs 151 and 152 show that the instructions could give weight to how a community regarded someone, but only where the category they call “Indian” was involved, and never for this mixture. Louisiana’s Supreme Court read the state’s word “colored” the same way, as covering anyone whose African ancestry was “traceable.” The paragraphs do not say how the enumerator was to learn a person’s ancestry.",
+      "The 1930 instructions speak to the enumerator, who wrote the race entry. These paragraphs do not mention the person being counted. Paragraph 151 made ancestry the test for a person “of mixed white and Negro blood” and fixed the answer in advance: any share at all led to “Neg.” Paragraphs 151 and 152 show that the instructions could give weight to how a community regarded someone, but only where the category they call “Indian” was involved, and never for this mixture. Louisiana’s Supreme Court read the state’s word “colored” the same way, as covering anyone whose African ancestry was “traceable.” The paragraphs do not say how the enumerator was to learn a person’s ancestry.",
     quoteTranslation: null,
     cardFactsUsed: ["fact-1"],
   },
   outcome: {
     level: "high",
-    text: "The ancestry on paper settles the answer. One of four grandparents was recorded as of African descent, so under paragraph 151 the person is “of mixed white and Negro blood,” and such a person “should be returned as a Negro, no matter how small the percentage of Negro blood.” The enumerator would write “Neg” in column 12. The rule has no place for the word “mixed” or for standing among neighbours, so neither counts. The birth certificate offers no race entry to consult. These paragraphs do not say how the enumerator was to learn of the grandparent.",
+    text: "The ancestry on paper settles the answer. One of four grandparents was recorded as of African descent, so under paragraph 151 the person is “of mixed white and Negro blood,” and such a person “should be returned as a Negro, no matter how small the percentage of Negro blood.” The enumerator would write “Neg” in column 12. The rule has no place for how the person describes themself or for their standing among neighbours, so neither counts. The birth certificate offers no race entry to consult. These paragraphs do not say how the enumerator was to learn of the grandparent.",
     confidence:
       "High. Paragraph 151 names this mixture in so many words. The only open point is whether the enumerator knew of the grandparent, and the card cannot settle that.",
     citation: ipumsCitation,
@@ -187,12 +190,12 @@ export const louisiana: Chapter = {
     },
     outcome: {
       level: "moderate",
-      text: "Now the person’s own description settles the answer, as far as the form allows. “Mixed” is not one of the printed boxes, so the person, or the household member filling in the form, would choose how to express it. They might, for example, mark both “White” and “Black or African Am.” and print origins, or mark “Some other race” and print “mixed.” The ancestry on paper matters only if the respondent chooses to draw on it. Standing among neighbours and the birth certificate do not enter into it. Which boxes would be marked cannot be known from the card. What is settled is that the choice of answer belongs to the respondent, though the Census Bureau classifies what is written.",
+      text: "Now the person’s own description settles the answer, as far as the form allows. “Mixed” is not one of the printed boxes, so the person, or the household member filling in the form, would choose how to express it. They might, for example, mark both “White” and “Black or African Am.” and print origins, or mark “Some other race” and print “mixed.” The Census Bureau’s technical documentation for 2020 places a written-in entry such as “mixed” in “Some Other Race.” The ancestry on paper matters only if the respondent chooses to draw on it. Standing among neighbours and the birth certificate do not enter into it. Which boxes would be marked cannot be known from the card. What is settled is that the choice of answer belongs to the respondent, though the Census Bureau classifies what is written.",
       confidence:
         "Moderate. The sources make clear that the answer is self-identified, but the card does not say which of the permitted ways of reporting “mixed” the person would choose.",
-      citation: censusRaceCitation,
+      citation: censusRaceCitation + " " + censusTechDocCitation,
     },
     reflection:
-      "Between 1930 and 2020 the decision moved from the census taker to the respondent. In 1930 paragraph 151 told the enumerator to record a person “of mixed white and Negro blood” as “Neg,” whatever the share, and Louisiana’s Supreme Court read the state’s word “colored” the same way. Only ancestry counted, and the person’s own description and standing among neighbours had no bearing. In 2020 the Census Bureau says the answer rests on self-identification and allows more than one box, so the person can write in the word “mixed” as their answer, though the Bureau then classifies what is written. Yet the state still asks the question and still sorts every answer into a fixed list of categories. The grandparent on paper now matters only if the person chooses to report it.",
+      "Between 1930 and 2020 the decision moved from the census taker to the respondent. In 1930 paragraph 151 told the enumerator to record a person “of mixed white and Negro blood” as “Neg,” whatever the share, and Louisiana’s Supreme Court read the state’s word “colored” the same way. Only ancestry counted, and the person’s own description and standing among neighbours had no bearing. In 2020 the Census Bureau says the answer rests on self-identification. The form allows more than one box and has write-in lines, so the person, or the household member filling in the form, can write in the word “mixed,” though the Bureau then classifies what is written. Yet the state still asks the question and still sorts every answer into a fixed list of categories. The grandparent on paper now matters only if the person chooses to report it.",
   },
 };

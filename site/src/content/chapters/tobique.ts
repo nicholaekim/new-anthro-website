@@ -31,7 +31,7 @@ export const tobique: Chapter = {
       evidence: "Recorded descent through men, band membership and marriage",
     },
     present: {
-      decides: "The Registrar, on application",
+      decides: "The Registrar, on application; appeal to a court",
       evidence: "Descent through either parent; credible evidence where an ancestor is unknown or unstated",
     },
   },
@@ -108,7 +108,7 @@ export const tobique: Chapter = {
         creator: "Parliament of Canada",
         title:
           "An Act to amend the Indian Act, S.C. 1956, c. 40 (assented to 14 August 1956), sections 4 and 26",
-        holder: "Library and Archives Canada, archived web content",
+        holder: "Library and Archives Canada, archived web content (an electronic transcription)",
         reference: "S.C. 1956, c. 40, ss. 4, 26; " + LAC_1956,
         rights:
           "The archived collection pages state \"Copyright Six Nations Geo Systems 1999\"; Library and Archives Canada's archived-content notice links to its terms and conditions. Check before reuse.",
@@ -122,7 +122,7 @@ export const tobique: Chapter = {
         },
         {
           id: "tobique-item-2-annotation-2",
-          text: "Under section 109, as replaced by the same 1956 Act, a person enfranchised by order was \"deemed not to be an Indian within the meaning of this Act or any other statute or law\". Section 26 therefore let the federal Cabinet end such a woman's legal status by order.",
+          text: "Under section 109, as replaced by the same 1956 Act, a person enfranchised by order was \"deemed not to be an Indian within the meaning of this Act or any other statute or law\". Section 108(2) of the Indian Act, as replaced by section 26 of the 1956 Act, therefore let the Governor in Council, on the Minister's report, end such a woman's legal status by order.",
         },
         {
           id: "tobique-item-2-annotation-3",
@@ -206,6 +206,6 @@ export const tobique: Chapter = {
     },
     outcome: null,
     reflection:
-      "Between 1960 and 2020 the decision stayed in the same place: a federal Registrar applying tests written by Parliament and recording the result in one Indian Register. The content of the tests changed. The 1950s provisions traced entitlement through men and made a woman who married a man outside the Act's definition not entitled to be registered. Section 6 in 2020 counts descent through either parent, and it treats removal under that marriage rule as a ground for entitlement. The evidence changed as well. Where an ancestor is unknown or unstated, the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour. What did not change is that the Act, rather than the community, defines who is an \"Indian\" in law, although a band may now set its own membership rules under section 10.",
+      "Between 1960 and 2020 the decision on registration stayed in the same place: a federal Registrar applying tests written by Parliament and recording the result in one Indian Register. In 1960 the Governor in Council could also end a person's status by an order of enfranchisement. The content of the tests changed. The 1950s provisions traced entitlement largely through men and made a woman who married a man outside the Act's definition not entitled to be registered. Section 6 in 2020 counts descent through either parent, and it treats removal under that marriage rule as a ground for entitlement. The evidence changed as well. Where an ancestor is unknown or unstated, the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour. What did not change is that the Act, rather than the community, defines who is an \"Indian\" in law, although a band may now set its own membership rules under section 10.",
   },
 };

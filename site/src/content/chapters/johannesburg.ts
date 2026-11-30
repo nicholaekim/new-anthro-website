@@ -17,11 +17,11 @@ export const johannesburg: Chapter = {
   showPersonCard: true,
   summary: {
     historical: {
-      decides: "The Director of Census; on objection, a board",
+      decides: "The Director of Census; on objection, a board; on appeal against one's own classification, the Supreme Court",
       evidence: "Appearance, general acceptance and, for one category, membership “in fact”",
     },
     present: {
-      decides: "The employee, on a workplace form; the employer if the employee refuses or gives inaccurate information",
+      decides: "The employee declares on a workplace form; the employer may establish the designation if the employee refuses or gives inaccurate information",
       evidence: "Self-declaration; failing that, “reliable historical and existing data”",
     },
   },
@@ -90,7 +90,7 @@ export const johannesburg: Chapter = {
         },
         {
           id: "johannesburg-item-1-annotation-3",
-          text: "Section 11 allowed any person to object in writing to someone else's classification, on paying a deposit of ten pounds, and sent such objections to a board for decision. The numeral printed after each definition, such as \"(iv)\", is kept as it appears in the source.",
+          text: "Section 11 let a person object in writing to the Director against their own classification, and let anyone object to someone else's on depositing ten pounds. The Director referred objections to a board for decision. The numeral printed after each definition, such as \"(iv)\", is kept as it appears in the source.",
         },
       ],
       gapNote: null,
@@ -148,7 +148,7 @@ export const johannesburg: Chapter = {
   outcome: {
     level: "undetermined",
     text:
-      "Under section 5(1) the Director decides. The first limb of the \"white person\" definition, appearance, cannot be applied from the card alone. The second limb, general acceptance, depends on the person's standing among neighbours. No single community claims this person, so the card shows no general acceptance as \"white\", as \"coloured\" or as a member of an \"aboriginal race or tribe of Africa\". The Act does not say whether one grandparent recorded as of African descent makes someone \"in fact\" such a member. How the person describes themself is not a test in the definitions, though the person could object to their own classification under section 11(1). The birth certificate records no race. Because \"coloured person\" is the residual category, the result turns on the Director's judgement of appearance and of whether the person is \"in fact\" such a member.",
+      "Under section 5(1) the Director decides. The first limb of the \"white person\" definition, appearance, cannot be applied from the card alone. The second limb, general acceptance, depends on the person's standing among neighbours. The Act does not say by whom a person must be generally accepted. No single community claims this person, so the card shows no general acceptance as \"white\", as \"coloured\" or as a member of an \"aboriginal race or tribe of Africa\". The Act does not say whether one grandparent recorded as of African descent makes someone \"in fact\" such a member. How the person describes themself is not a test in the definitions, though the person could object to their own classification under section 11(1). The birth certificate records no race. Because \"coloured person\" is the residual category, the result turns on the Director's judgement of appearance and of whether the person is \"in fact\" such a member.",
     confidence:
       "Cannot be determined. The definitions turn on appearance, on general acceptance and, for \"native\", on whether a person \"in fact\" is a member of an \"aboriginal race or tribe of Africa\", a phrase the Act does not define. The card records no physical description and no community's acceptance, so the outcome rests on an official's assessment the card cannot predict.",
     citation:
@@ -208,15 +208,15 @@ export const johannesburg: Chapter = {
     outcome: {
       level: "low",
       text:
-        "This applies only if the person works for a designated employer, which the card does not state. The form asks the person to mark with an \"X\" the \"categories\" they belong to, and it lists \"African\", \"Coloured\", \"Indian\" and \"White\". The answer starts from how the person describes themself, but \"mixed\" is not offered. The form does not limit the person to one box or say what to do if more than one applies, and regulation 8(2) allows the person to add information. The form does not ask about appearance, standing among neighbours or ancestry. If the answer were inaccurate, the employer could use \"reliable historical and existing data\", but the birth certificate the person holds has no race entry. Whether the person falls in a \"designated group\" also depends on citizenship, which the card does not state.",
+        "This applies only if the person works for a designated employer, which the card does not state. The form asks the person to mark with an \"X\" the \"categories\" they belong to, and it lists \"African\", \"Coloured\", \"Indian\" and \"White\". The answer starts from how the person describes themself, but \"mixed\" is not offered. The form does not limit the person to one box or say what to do if more than one applies, and regulation 8(2) allows the person to add information. The form does not ask about appearance, standing among neighbours or ancestry. If the person refused to answer or the answer were inaccurate, the employer could use \"reliable historical and existing data\", but the birth certificate the person holds has no race entry. Whether the person falls in a \"designated group\" also depends on citizenship, which the card does not state.",
       confidence:
-        "Low. The form records what the person declares, and the card says only that they describe themself as \"mixed\", a term the form does not offer, so which box or boxes they would mark cannot be known from the card.",
+        "Low. The form records what the person declares, and the card says only that they describe themself as \"mixed\", a term the form does not offer, so which box or boxes they would mark cannot be known from the card. Nor does the card say whether the employer is a designated one or what the person's citizenship is.",
       citation:
         "Department of Labour, Employment Equity Regulations, 2014, Government Notice No. R. 595, Government Gazette No. 37873, 1 August 2014, reg. 8 and Form EEA1, pp. 9 and 13, " +
         REGS_URL +
         ", accessed 26 November 2026.",
     },
     reflection:
-      "In Johannesburg the decision moved from an official to the person between 1955 and 2020. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\". Anyone could object to someone else's classification before a board. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, which is used to count a workforce rather than to enter employees in a national register. The set of named categories did not change. The 2020 form still lists \"Coloured\" and \"White\" among its four boxes and has no place for \"mixed\". Both systems also leave the last word with someone other than the person. In 1955 that was the Director, a board on objection, and the Supreme Court on appeal against one's own classification. In 2020 it is the employer, using \"reliable historical and existing data\", if the employee refuses or gives inaccurate information.",
+      "In Johannesburg the first step moved from an official's decision to the person's own declaration between 1955 and 2020. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\". Anyone could object to someone else's classification before a board. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, which is used to count a workforce rather than to enter employees in a national register. Two of the named categories, \"coloured\" and \"white\" (on the form \"Coloured\" and \"White\"), appear at both dates. The 1950 Act's third, \"native\", is not on the 2020 form, which lists \"African\" and adds \"Indian\". The form has no place for \"mixed\". Neither system leaves the matter entirely to the person. In 1955 the Director classified, a board decided objections, and the Supreme Court heard appeals against one's own classification. In 2020 the regulations let the employer establish the employee's designation from \"reliable historical and existing data\" if the employee refuses or gives inaccurate information.",
   },
 };

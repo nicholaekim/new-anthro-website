@@ -105,16 +105,16 @@ describe("chapters", () => {
         "A declarant, often the head of the family; a coder then matches the word against a list",
         "A declared word; no ancestry, standing or papers asked",
         "moderate",
-        "Whoever is interviewed: the person, another resident or a non-resident informant",
+        "Whoever is interviewed: the person, another resident or a non-resident informant (August 2018 manual)",
         "A declaration among five read-out options",
       ],
       [
         "johannesburg",
         "undetermined",
-        "The Director of Census; on objection, a board",
+        "The Director of Census; on objection, a board; on appeal against one's own classification, the Supreme Court",
         "Appearance, general acceptance and, for one category, membership “in fact”",
         "low",
-        "The employee, on a workplace form; the employer if the employee refuses or gives inaccurate information",
+        "The employee declares on a workplace form; the employer may establish the designation if the employee refuses or gives inaccurate information",
         "Self-declaration; failing that, “reliable historical and existing data”",
       ],
       [
@@ -123,7 +123,7 @@ describe("chapters", () => {
         "The Registrar, a federal officer; one reference to a judge",
         "Recorded descent through men, band membership and marriage",
         null,
-        "The Registrar, on application",
+        "The Registrar, on application; appeal to a court",
         "Descent through either parent; credible evidence where an ancestor is unknown or unstated",
       ],
     ]);
