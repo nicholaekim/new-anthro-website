@@ -120,7 +120,8 @@ const report = [
 ].join("\n");
 
 if (process.argv.includes("--check")) {
-  const onDisk = existsSync(OUT) ? readFileSync(OUT, "utf8") : null;
+  // Line endings are normalised: a checkout with core.autocrlf=true has the file with CRLF.
+  const onDisk = existsSync(OUT) ? readFileSync(OUT, "utf8").replace(/\r\n/g, "\n") : null;
   if (onDisk === report) {
     console.log(`placeholder audit current (${all.length} slots: ${count(all, true)} image not shown, ${count(all, false)} other)`);
   } else {
