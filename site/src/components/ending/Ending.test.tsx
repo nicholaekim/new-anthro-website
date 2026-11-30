@@ -238,12 +238,16 @@ describe("references", () => {
 });
 
 describe("closing panel", () => {
-  it("gives what is fictional, the AI-use disclosure, and links back to the opening and to start again", async () => {
+  it("gives what is fictional and links back to the opening and to start again, with nothing about AI use", async () => {
     const user = userEvent.setup();
-    render(<EndingPage />);
+    const { container } = render(<EndingPage />);
     const panel = screen.getByRole("heading", { level: 2, name: "Closing" }).closest("section") as HTMLElement;
     expect(panel).toHaveTextContent("[fixture fiction statement]");
-    expect(panel).toHaveTextContent("[fixture AI use]");
+    expect(within(panel).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "What is fictional or reconstructed",
+    ]);
+    expect(screen.queryByRole("heading", { name: /\bAI\b|artificial intelligence/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/\bAI\b|artificial intelligence/i);
     expect(within(panel).getByRole("link", { name: "Return to the opening" })).toHaveAttribute("href", "/");
     sessionStorage.setItem("opmb:opening-seen", "1");
     const again = within(panel).getByRole("link", { name: "Start again" });
