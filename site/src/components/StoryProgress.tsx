@@ -9,7 +9,7 @@ import { activeIndex, progressBetween } from "./story";
 // feedback, not decoration. The provider renders the chapter's root ([data-chapter]) and sets
 // data-active-beat on it once a section is known; without scripts neither exists. Beat 6's
 // comparison reports the era it shows (useSetEraInView); the provider passes it to the person
-// card and sets data-era-in-view on the root while that comparison is set up.
+// card and the place-and-date tag and sets data-era-in-view on the root while that comparison is set up.
 
 // The reading line, as a share of the view's height from its top: a section is active once its
 // top has passed it.

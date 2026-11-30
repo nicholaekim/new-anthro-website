@@ -61,6 +61,14 @@ export function fitWidthView(content: Size, viewport: Size): View {
   return clampView({ scale: viewport.width / content.width, x: 0, y: 0 }, content, viewport);
 }
 
+// The view the close view opens at. A document whose whole page would fill under two thirds of
+// the view's width (a tall page beside the panel: 302px of 630 at 1280 by 800) opens at fit
+// width, from its top, so its type is large enough to read; a document that already fills most
+// of the width (on a phone), and a photograph, open whole.
+export function firstView(content: Size, viewport: Size, isDocument: boolean): View {
+  return isDocument && viewport.width / content.width > 1.5 ? fitWidthView(content, viewport) : wholePage(content, viewport);
+}
+
 // Zoom by factor about a point in the viewport: the page point under it stays under it.
 export function zoomAt(view: View, factor: number, point: Point, content: Size, viewport: Size): View {
   const scale = clampScale(view.scale * factor);

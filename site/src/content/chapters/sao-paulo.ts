@@ -1,3 +1,4 @@
+import { slot } from "../slot";
 import type { Chapter } from "../types";
 
 const instructions1950 =
@@ -33,10 +34,9 @@ export const saoPaulo: Chapter = {
     id: "sao-paulo-photograph",
     kind: "photograph",
     status: "sourced",
-    image: { src: "/images/sao-paulo/sao-paulo-photograph.jpg", width: 1456, height: 2000 },
-    alt: "Warm-toned black-and-white photograph from 1958 of the front of the Catedral Metropolitana de São Paulo, its two unfinished towers in scaffolding and board casing, seen across a paved square with people in the foreground.",
-    longDescription:
-      "A tall Gothic-style stone facade fills most of the upright frame, with pointed windows, statues in niches and a large rose window above the arched main doorway. Above it, a dome topped by a lantern and cross rises between two unfinished towers, the left wrapped in timber scaffolding and the right boxed in boards, with more scaffolding over the rose window. In the foreground the paved square holds a close group of five men at lower left: one in a uniform and peaked cap, one in a light jacket and hat with his back to the camera, one in a dark suit, and two in hats, one holding a broom beside a bin. Further back are more pedestrians, among them children in white, people seated at the left edge, a stone plinth in the middle of the square, a street lamp and taller apartment buildings at the edges. Two signboards at lower left name the works on the cathedral's towers. The left one reads \"OBRA TORRES DA CATEDRAL\" and \"COMPANHIA CONSTRUTORA NACIONAL S.A.\"; the right one, partly hidden by the men, reads \"OBRAS DAS TORRES DA CATE…\" above smaller lines that cannot be read at this size. A small red ink mark on the print sits on the board casing of the right tower.",
+    image: null,
+    alt: slot("short alternative text"),
+    longDescription: slot("longer description"),
     transcription: null,
     translation: null,
     provenance: {
@@ -47,16 +47,15 @@ export const saoPaulo: Chapter = {
       reference:
         "Accession number BR_RJANRIO_PH_0_FOT_03819_0004 (Fundo Correio da Manhã); https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_S%C3%A3o_Paulo,_Fundo_Correio_da_Manh%C3%A3.tif; also published by the Arquivo Nacional at https://www.flickr.com/photos/arquivonacionalbrasil/29962135408/, where the reference is written BR_RJANRIO_PH_0_FOT_03819_004 and the date August 1958",
       rights:
-        "Public domain, as stated on the Wikimedia Commons file page: \"This media is a faithful reproduction of public domain multimedia and it was the result of a GLAM partnership between the Arquivo Nacional and the Wikimedia Users Group in Brazil.\" Requested attribution: \"Domínio público / Acervo Arquivo Nacional\" (English: \"Public domain / Arquivo Nacional Collection\").",
-      alterations:
-        "Original 1937 by 2660 pixel TIFF converted to JPEG and reduced to 1456 by 2000 pixels; not cropped, retouched or otherwise altered.",
+        "Public domain, as stated on the Wikimedia Commons file page: \"This media is a faithful reproduction of public domain multimedia and it was the result of a GLAM partnership between the Arquivo Nacional and the Wikimedia Users Group in Brazil.\" Requested attribution: \"Domínio público / Acervo Arquivo Nacional\" (English: \"Public domain / Arquivo Nacional Collection\"). The Arquivo Nacional's own Flickr page for the same photograph shows the licence \"All rights reserved.\"",
+      alterations: slot("any alteration you made"),
     },
     contentNote: null,
     annotations: [],
-    gapNote: null,
+    gapNote:
+      "No photograph is shown here. It was removed on 29 November 2026 because its rights are unclear: Wikimedia Commons marks it public domain, while the Arquivo Nacional's own Flickr page for it shows \"All rights reserved\".",
   },
-  photographContext:
-    "This photograph shows the Catedral Metropolitana de São Paulo from the square in front of it, with scaffolding and board casing on its unfinished towers. The Arquivo Nacional's own Flickr page describes it as works on the cathedral's towers in August 1958, eight years after this chapter's year of 1950; the Wikimedia Commons record, uploaded through the archive's partnership, gives 1957. It belongs to the Correio da Manhã fonds, kept by the Arquivo Nacional, Brazil's national archives, in Rio de Janeiro. Neither record names the photographer or says why the picture was made. It is used here as a public-domain work, as the Wikimedia Commons licence statement for this partnership says, with the attribution that statement asks for.",
+  photographContext: slot("your context"),
   items: [
     {
       id: "sao-paulo-item-1",
@@ -91,7 +90,7 @@ export const saoPaulo: Chapter = {
         },
         {
           id: "sao-paulo-item-1-annotation-2",
-          text: "The instruction for question 8 defines no colour except 'Amarela', which it limits to people of Japanese, Chinese or similar origin and their descendants; a further sentence, cut here, adds that the term does not cover people whose skin is yellowed by illness. Its remaining rule bars the answer 'morena'. It does not tell the enumerator to judge colour by sight.",
+          text: "The instruction for question 8 defines no colour except 'Amarela', which it applies only to people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants); a further sentence, cut here, adds that the term does not cover people whose skin is yellowed by illness. Its remaining rule bars the answer 'morena'. It does not tell the enumerator to judge colour by sight.",
         },
       ],
       gapNote: null,
@@ -138,7 +137,7 @@ export const saoPaulo: Chapter = {
       "\"A responsabilidade das declarações cabe: a) no boletim de família, ao Chefe da família; no impedimento dêste, ao cônjuge, ao filho mais velho ou a outra pessoa residente no domicílio e em condições de responsabilizar-se pelas informações; b) no boletim individual, ao próprio recenseado; [...]\"",
     citation: instructions1950 + ", 11, " + instructions1950Url + ", " + accessed,
     explanation:
-      "The 1950 census did not tell enumerators to judge colour by sight. Its instructions placed responsibility for every answer on a declarant: the head of the family for everyone on the family bulletin, or the person themself on the individual bulletin. The colour question came with limits only on 'Amarela', reserved for people of Japanese, Chinese or similar origin, and a bar on the answer 'morena'. The coders' manual then matched the written word against a numbered list, and its cover notes that the list includes many other words that may occur, according to the declarant's own understanding.",
+      "The 1950 census did not tell enumerators to judge colour by sight. Its instructions placed responsibility for every answer on a declarant: the head of the family for everyone on the family bulletin, or the person themself on the individual bulletin. The colour question came with limits only on 'Amarela', reserved for people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants), and a bar on the answer 'morena'. The coders' manual then matched the written word against a numbered list, and its cover notes that the list includes many other words that may occur, according to the declarant's own understanding.",
     originalLang: "pt",
     quoteTranslation:
       "\"Responsibility for the declarations lies: a) on the family bulletin, with the head of the family; if the head is unable, with the spouse, the eldest child or another person living in the household and able to take responsibility for the information; b) on the individual bulletin, with the person enumerated; [...]\"",
@@ -147,7 +146,7 @@ export const saoPaulo: Chapter = {
   outcome: {
     level: "low",
     text:
-      "First, someone declares a colour. If the person heads their household, or is enumerated on their own in a collective dwelling, they answer for themself; otherwise the head of the family, or a stand-in such as a spouse or eldest child, answers for them. The card does not say which. Second, the word written decides the code. Fact 2 counts only if the declarant reports the person's own description; the instructions list no answers for question 8. The code numbers 'Parda — Mulata' as 4 and 'Mestiço' as 7, so the result depends on the Portuguese word used, and the code gives no rule for a word it does not list. Facts 1, 3 and 4 play no part: apart from defining 'Amarela' by origin, the rule asks for no ancestry, community standing or papers.",
+      "First, someone declares a colour. If the person heads their household, or is enumerated on their own in a collective dwelling, they answer for themself; otherwise the head of the family, or a stand-in such as a spouse or eldest child, answers for them. The card does not say which. Second, the word written decides the code. Fact 2 counts only if the declarant reports the person's own description; the instructions list no answers for question 8. The code numbers 'Parda — Mulata' as 4 and 'Mestiço' as 7, so the result depends on the Portuguese word used, and the code gives no rule for a word it does not list. Facts 1, 3 and 4 play no part: apart from applying 'Amarela' only to people 'de raça amarela' and their descendants, the rule asks for no ancestry, community standing or papers.",
     confidence:
       "Low. The result turns on who answers and which word they give, then on how that word is coded, and the card settles none of these.",
     citation:
@@ -199,7 +198,7 @@ export const saoPaulo: Chapter = {
         "\"A cor ou raça dos moradores deve ser determinada pelo próprio entrevistado, sem qualquer influência do entrevistador, mesmo que este discorde das informações declaradas.\"",
       citation: manual2018 + ", 61, " + manual2018Url + ", " + accessed,
       explanation:
-        "IBGE's continuous household survey asks colour or race by declaration. The interviewer's manual says to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. Each option is defined only as the category a person declares; 'Amarela' alone carries a note on origin. The manual also has the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
+        "IBGE's continuous household survey asks colour or race by declaration. The interviewer's manual says to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. Each option is defined by what the person declares; 'Amarela' alone carries a note on origin, and 'Indígena' a note that it applies on and off indigenous lands. The manual also has the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
       originalLang: "pt",
       quoteTranslation:
         "\"The colour or race of the residents must be determined by the person interviewed, without any influence from the interviewer, even if the interviewer disagrees with the information declared.\"",

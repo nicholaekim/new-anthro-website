@@ -36,7 +36,7 @@ export const tobique: Chapter = {
     },
   },
   contentNote:
-    "This chapter quotes federal legislation and a United Nations decision; the term \"Indian\" is the legal term of the Indian Act and appears here only as the statute's wording, and the 1950s provisions quoted apply rules that differ by sex. No person, fictional or real, is placed in this community: the chapter describes the federal registration system as it applied to Tobique First Nation (Neqotkuk), a Wolastoqiyik community, using only legislation and a published decision.",
+    "This chapter quotes federal legislation and a United Nations decision; the term \"Indian\" is the legal term of the Indian Act and appears here only as the statute's wording, and the 1950s provisions quoted apply rules that differ by sex. No fictional person is placed in this community, and no outcome is given for anyone; the one real person named, Sandra Lovelace, appears only as the published United Nations decision in her case describes her: the chapter describes the federal registration system as it applied to Tobique First Nation (Neqotkuk), a Wolastoqiyik community, using only legislation, a published decision and the name the community gives itself on its website.",
   photograph: {
     id: "tobique-photograph",
     kind: "photograph",
@@ -200,7 +200,7 @@ export const tobique: Chapter = {
         JUSTICE_2019 +
         ", accessed 26 November 2026.",
       explanation:
-        "In 2020 the Registrar, an officer of the Department of Indigenous Services, still decided entitlement, and under section 5(5) a name did not have to be recorded unless an application was made. Entitlement under section 6 often turned on a parent's or ancestor's entitlement (paragraphs 6(1)(a.3) and (f) and subsection 6(2)), so many applications rested on records of descent. Where a parent or ancestor was unknown or not named on a birth certificate, section 5(6) required the Registrar to rely on any credible evidence and draw every reasonable inference in the applicant's favour. Registration remained federal; band membership could be governed separately under section 10.",
+        "In 2020 the Registrar, an officer of the Department of Indigenous Services, still decided entitlement, and under section 5(5) a name did not have to be recorded unless an application was made. Entitlement under paragraphs 6(1)(a.3) and (f) and subsection 6(2) turned on a parent's or ancestor's entitlement, so an application under those provisions rested on evidence of descent. Where a parent or ancestor was unknown or not named on a birth certificate, section 5(6) required the Registrar to rely on any credible evidence and draw every reasonable inference in the applicant's favour. Registration remained federal; band membership could be governed separately under section 10.",
       quoteTranslation: null,
       cardFactsUsed: [],
     },

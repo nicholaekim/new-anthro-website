@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, MOTION_QUERY, pinStart, useGSAP } from "./gsap";
 import { useMotionMode } from "./MotionProvider";
-import { scrollTargetForFocus } from "./pinFocus";
+import { isQuietFocus, scrollTargetForFocus } from "./pinFocus";
 
 // Space left between a control brought into view and the beat bar, in pixels.
 const FOCUS_MARGIN = 16;
@@ -63,6 +63,11 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
             // The close view is a dialog in the top layer: its controls are placed by the view,
             // not by the pin, so focus inside it must not move the page behind it.
             if (focused.closest("dialog")) return;
+            // Nor does focus the close view gives back as it closes: the page stays put. The browser
+            // returns focus to the opener itself before the dialog's close event, unmarked, so
+            // focus that comes from inside a dialog is left alone too.
+            if (isQuietFocus(focused)) return;
+            if (event.relatedTarget instanceof Element && event.relatedTarget.closest("dialog")) return;
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
               const st = tl.scrollTrigger;
@@ -93,7 +98,8 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div ref={wrapper} className="grid gap-8 lg:grid-cols-[1fr_8rem]">
+    // minmax(0, 1fr): the photograph's column gives way before the page widens (at 200% text).
+    <div ref={wrapper} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_8rem]">
       {children}
     </div>
   );

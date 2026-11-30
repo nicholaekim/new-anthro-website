@@ -47,7 +47,10 @@ export function Reveal({ children, className, id, label }: { children: ReactNode
   useGSAP(
     (context) => {
       const el = heading.current;
-      if (mode !== "full" || !el) return;
+      // Already finished (its sequence ended, as when the title took focus on arrival): nothing
+      // to reveal. Splitting anyway would end the reveal inside onSplit, and SplitText goes on
+      // using the split it has just been told to revert (a TypeError that broke the page).
+      if (mode !== "full" || !el || cueNow.current === "finish") return;
       const originals = Array.from(el.childNodes);
       let split: SplitText | null = null;
       let restored = false;

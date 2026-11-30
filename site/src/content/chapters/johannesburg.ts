@@ -120,11 +120,11 @@ export const johannesburg: Chapter = {
       annotations: [
         {
           id: "johannesburg-item-2-annotation-1",
-          text: "The Group Areas Act sets out its own groups using almost the same tests of appearance and general acceptance as the Population Registration Act, rather than referring to the population register. Group membership mattered here because section 1 defines a \"disqualified person\" in a group area as one \"who is not a member of the group specified\" for that area.",
+          text: "The Group Areas Act sets out its own groups using almost the same tests of appearance and general acceptance as the Population Registration Act, rather than referring to the population register. Group membership mattered here because section 1 as enacted defines a \"disqualified person\" in a group area as one \"who is not a member of the group specified\" for that area.",
         },
         {
           id: "johannesburg-item-2-annotation-2",
-          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950; the Act was amended before the end of 1955, and whether section 2 had changed by then has not been checked here.",
+          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950; the Act was amended before the end of 1955, and whether section 2 had changed by then is not established here: the Group Areas Further Amendment Act, No. 68 of 1955, read in its gazette text, does not amend section 2; Act No. 6 of 1955 was read only in a United Nations description, which does not mention section 2; and no text of Act No. 65 of 1952 could be found.",
         },
       ],
       gapNote:
@@ -188,7 +188,7 @@ export const johannesburg: Chapter = {
       annotations: [
         {
           id: "johannesburg-present-instrument-annotation-1",
-          text: "The form defines none of its four categories, and the Employment Equity Act says only that \"black people\" is a \"generic term which means Africans, Coloureds and Indians\" (Employment Equity Act, No. 55 of 1998, section 1; the Employment Equity Amendment Act, No. 47 of 2013, replaced the definition of 'designated groups', whose wording the form repeats, and left this one as enacted; both listed in the bibliography). There is no box for \"mixed\" and no instruction for a person who belongs to more than one category.",
+          text: "The form defines none of its four categories, and the Employment Equity Act says only that \"black people\" is a \"generic term which means Africans, Coloureds and Indians\" (Employment Equity Act, No. 55 of 1998, section 1; the Employment Equity Amendment Act, No. 47 of 2013, replaced the definition of 'designated groups', whose wording the form closely follows, and left this one as enacted; both listed in the bibliography). There is no box for \"mixed\" and no instruction for a person who belongs to more than one category.",
         },
       ],
       gapNote: null,

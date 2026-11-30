@@ -162,7 +162,7 @@ export const CONFIDENCE_WORDS: Record<ConfidenceLevel, string> = {
 };
 
 // Where a chapter places no person (Tobique), in place of its outcome: beat 6 and the ending.
-export const NO_PERSON_PLACED = "No person is placed in this chapter, so no outcome is given.";
+export const NO_PERSON_PLACED = "No fictional person is placed in this chapter, so no outcome is given.";
 
 // How many of the meter's four steps are filled: four for high, three for moderate, two for low,
 // none for cannot be determined (all hollow, beside its word), so it never reads as a low level.

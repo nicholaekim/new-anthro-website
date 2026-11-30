@@ -169,6 +169,115 @@ describe("story navigation", () => {
   });
 });
 
+describe("place-and-date tag", () => {
+  const tag = () => document.querySelector("[data-place-date-tag]");
+  const beat6 = () => document.querySelector<HTMLElement>('section[data-beat="6"]') as HTMLElement;
+  const range = () => within(beat6()).getByRole("slider");
+  // The year the stage shows: the era panel not hidden.
+  const stageEra = () => beat6().querySelector('[data-era]:not([aria-hidden="true"])')?.getAttribute("data-era");
+  function expectTag(c: Chapter, era: "historical" | "present") {
+    expect(tag()).toHaveTextContent(`${c.place}, ${era === "present" ? c.presentYear : c.historicalYear}`);
+    expect(tag()).toHaveAttribute("data-tag-era", era);
+  }
+
+  it("follows the era beat 6 shows, both ways, by the range and by the year buttons", async () => {
+    const c = chapterUsing();
+    renderChapter(c);
+    await scrollTo(5);
+    expectTag(c, "historical");
+    await scrollTo(6);
+    expectTag(c, "historical");
+    fireEvent.change(range(), { target: { value: "2020" } });
+    expect(stageEra()).toBe("present");
+    expectTag(c, "present");
+    fireEvent.change(range(), { target: { value: String(c.historicalYear) } });
+    expectTag(c, "historical");
+    fireEvent.click(within(beat6()).getByRole("button", { name: "Show 2020" }));
+    expectTag(c, "present");
+    fireEvent.click(within(beat6()).getByRole("button", { name: `Show ${c.historicalYear}` }));
+    expectTag(c, "historical");
+  });
+
+  it("shows the historical year again above beat 6, whatever the range was left at, and 2020 from beat 7", async () => {
+    const c = chapterUsing();
+    renderChapter(c);
+    await scrollTo(6);
+    fireEvent.change(range(), { target: { value: "2020" } });
+    expectTag(c, "present");
+    await scrollTo(5);
+    expectTag(c, "historical");
+    await scrollTo(2);
+    expectTag(c, "historical");
+    // Back in beat 6 the stage (unpinned) still shows 2020, and so does the tag.
+    await scrollTo(6);
+    expect(stageEra()).toBe("present");
+    expectTag(c, "present");
+    fireEvent.change(range(), { target: { value: String(c.historicalYear) } });
+    await scrollTo(7);
+    expectTag(c, "present");
+    await scrollTo(8);
+    expectTag(c, "present");
+  });
+
+  it("starts another chapter at its own historical year", async () => {
+    const first = chapterUsing();
+    const { rerender } = renderChapter(first);
+    await scrollTo(6);
+    fireEvent.change(range(), { target: { value: "2020" } });
+    expectTag(first, "present");
+    // Client navigation to another chapter: the same page component with another chapter.
+    const second = fixtureChapter(31);
+    rerender(
+      <MotionProvider>
+        <ChapterPage chapter={second} person={fixturePerson()} next={{ href: "/ending", label: "Ending" }} position={{ number: 2, count: 4 }} />
+      </MotionProvider>,
+    );
+    await scrollTo(6);
+    expect(stageEra()).toBe("historical");
+    expectTag(second, "historical");
+  });
+
+  it("agrees with the stage when Motion is switched on in a wide window, which pins beat 6 at its start", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (media: string) =>
+        ({
+          media,
+          matches: media.includes("min-width: 1024px"),
+          onchange: null,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          addListener: () => {},
+          removeListener: () => {},
+          dispatchEvent: () => false,
+        }) as MediaQueryList,
+    );
+    // The motion override lives in module memory: fresh modules, so switching it here leaks into no other test.
+    vi.resetModules();
+    const [{ MotionProvider: Fresh }, { ChapterPage: Page }, { MotionSwitch }] = await Promise.all([
+      import("@/motion/MotionProvider"),
+      import("./ChapterPage"),
+      import("./MotionSwitch"),
+    ]);
+    const c = chapterUsing();
+    render(
+      <Fresh>
+        <MotionSwitch />
+        <Page chapter={c} person={fixturePerson()} next={{ href: "/ending", label: "Ending" }} />
+      </Fresh>,
+    );
+    await scrollTo(6);
+    fireEvent.change(range(), { target: { value: "2020" } });
+    expectTag(c, "present");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Motion" }));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    expect(beat6().querySelector("[data-change-of-date]")).toHaveAttribute("data-pinned");
+    expect(stageEra()).toBe("historical");
+    expectTag(c, "historical");
+  });
+});
+
 describe("person card in a chapter", () => {
   // The card is in a closed popover below the breakpoint, so it is queried with hidden: true.
   const card = () => screen.getByRole("complementary", { name: "Person card", hidden: true });

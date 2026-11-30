@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { chapters, person } from "@/content";
@@ -126,5 +126,28 @@ describe("motion clean-up on the real chapter pages", () => {
     // No pin spacer is left around a section, and nothing a tween wrote is left inline.
     for (const section of container.querySelectorAll("section[data-beat]")) expect(section.parentElement?.tagName).toBe("MAIN");
     expect(leftoverStyles(container)).toEqual([]);
+  });
+
+  it("leaves no style attribute on the person card's bars once their emphasis has drawn, nor after Motion is turned off", async () => {
+    const { container } = await renderFull("louisiana");
+    // Scroll to beat 4: sections up to it are at the top of the view, the rest far below.
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const beat = Number(this.closest<HTMLElement>("section[data-beat]")?.dataset.beat ?? 0);
+      const top = beat > 4 ? 5000 : 0;
+      return { top, bottom: top + 100, left: 0, right: 100, width: 100, height: 100, x: 0, y: top, toJSON: () => ({}) };
+    });
+    await act(async () => {
+      window.dispatchEvent(new Event("scroll"));
+      await twoFrames();
+    });
+    expect(container.querySelector("[data-emphasis]")).toHaveAttribute("data-emphasis", "historical");
+    // The bars' tween (0.35s) has run to its end.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 600)));
+    const styledBars = () => [...container.querySelectorAll("[data-fact-bar][style]")].map((b) => b.getAttribute("style"));
+    expect(styledBars()).toEqual([]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Motion" }));
+    await twoFrames();
+    expect(styledBars()).toEqual([]);
   });
 });

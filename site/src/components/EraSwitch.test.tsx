@@ -246,7 +246,7 @@ describe("beat 6 comparison", () => {
     expect(frames.map((f) => f.textContent)).toEqual(["fixture historical gap note", "No image"]);
     expect(within(beat6).queryByRole("link", { name: /see the outcome/i })).toBeNull();
     for (const era of ["historical", "present"]) {
-      expect(panel(beat6, era)).toHaveTextContent("No person is placed in this chapter, so no outcome is given.");
+      expect(panel(beat6, era)).toHaveTextContent("No fictional person is placed in this chapter, so no outcome is given.");
     }
     fireEvent.change(within(beat6).getByRole("slider"), { target: { value: "2020" } });
     expect(panel(beat6, "present")).not.toHaveAttribute("aria-hidden");

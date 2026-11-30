@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ChangeOfDateMotion } from "@/motion/ChangeOfDateMotion";
 import { BeatHeading } from "../BeatHeading";
 import { Bilingual } from "../Bilingual";
+import { CloseView } from "../CloseView";
 import { ConfidenceMeter } from "../ConfidenceMeter";
 import { Disclosure } from "../Disclosure";
 import { Mount } from "../Mount";
@@ -89,7 +90,13 @@ function EraPanel({
       </div>
       <div data-info className="flex flex-col gap-4 font-interface text-sm">
         <div>
-          <p className="caps soft">Instrument</p>
+          {/* The way to read this era's document: the close view, offered as items offer it (an
+              item with nothing more to show close up has none). Only the era in view's is
+              reachable: the other panel is hidden and inert (ChangeOfDateMotion). */}
+          <div data-info-instrument className="flex flex-wrap items-center justify-between gap-x-3">
+            <p className="caps soft">Instrument</p>
+            <CloseView item={item} opener={`Read the ${year} document`} />
+          </div>
           <p data-info-title className="mt-1 font-title text-[1.0625rem] leading-snug"><SlotText value={item.provenance.title} /></p>
         </div>
         <dl data-info-answers className="grid gap-3 border-t border-(--hair) pt-3">
@@ -103,7 +110,7 @@ function EraPanel({
           </div>
         </dl>
         {basis && (
-          <div className="flex flex-col gap-3 border-t border-(--hair) pt-3">
+          <div data-info-rule className="flex flex-col gap-3 border-t border-(--hair) pt-3">
             <p className="caps soft">The rule, as quoted</p>
             <Bilingual
               original={basis.quote}
@@ -131,7 +138,7 @@ function EraPanel({
           </div>
         )}
         {outcome ? (
-          <div className="border-t border-(--hair) pt-3">
+          <div data-info-outcome className="border-t border-(--hair) pt-3">
             <p className="caps soft">Outcome confidence</p>
             <p className="mt-1 flex items-center gap-2">
               <ConfidenceMeter level={outcome.level} />

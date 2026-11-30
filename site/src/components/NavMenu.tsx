@@ -23,10 +23,13 @@ export function NavMenu({ links }: { links: readonly NavLink[] }) {
     <details ref={ref} data-nav-menu className="relative" onKeyDown={onKeyDown} onBlur={onBlur} onClick={onClick}>
       <summary className="target quiet px-2 hover:text-interface">Menu</summary>
       {/* The shadow is the sheets' low shadow, deeper, so the panel reads as lifted above the page.
-          At most the viewport's width less the header's gutters, so it never overflows at 320px. */}
+          At most the viewport's width less the header's gutters, so it never overflows at 320px (its
+          least width gives way too: at 200% text, 16rem was 512px); and at most the view's height
+          below the header, scrolling inside, since the sticky header carries it along with the page
+          (100% is the disclosure's own height, which grows when large text wraps the header). */}
       <nav
         aria-label="Site"
-        className="absolute left-0 top-full z-30 mt-2 w-max min-w-64 max-w-[calc(100vw-1rem)] border border-rule bg-raised p-2 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.8)]"
+        className="absolute left-0 top-full z-30 mt-2 max-h-[calc(100svh-100%-3rem)] w-max min-w-[min(16rem,calc(100vw-1rem))] max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain border border-rule bg-raised p-2 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.8)]"
       >
         <ChapterJourney links={links} current={pathname} />
       </nav>

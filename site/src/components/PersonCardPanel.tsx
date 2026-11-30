@@ -43,7 +43,7 @@ export function PersonCardPanel({ uses, children }: { uses: Pick<FactUses, "basi
         popover="auto"
         data-person-card
         onClick={onClick}
-        className="inset-x-0 top-auto bottom-0 m-0 max-h-[85svh] w-full max-w-none overflow-y-auto border-0 border-t border-rule bg-raised px-3 pb-4 text-paper max-lg:backdrop:bg-surround/80"
+        className="inset-x-0 top-auto bottom-0 m-0 max-h-[85svh] w-full max-w-none overflow-y-auto overscroll-contain border-0 border-t border-rule bg-raised px-3 pb-4 text-paper max-lg:backdrop:bg-surround/80"
       >
         <div className="sticky top-0 z-10 -mx-3 mb-1 flex justify-end bg-raised px-3 py-1 lg:hidden">
           <button

@@ -215,4 +215,30 @@ describe("ChapterPage", () => {
       unmount();
     }
   });
+
+  // Layout guards found in the responsive sweep (measured in Chrome; jsdom only sees the classes).
+  it("keeps the reading column, the year tag and the card's marks from widening or moving the page", () => {
+    for (const c of [fixtureChapter(), fixtureChapter(1, { withOutcome: false })]) {
+      const { container, unmount } = renderChapter(c);
+      // The column may be narrower than a pin's whole-pixel spacer: no sideways scroll at 1280.
+      expect(container.querySelector("main")).toHaveClass("min-w-0");
+      // Beat 2's photograph column gives way before the page widens.
+      expect(container.querySelector('section[data-beat="2"] .grid')).toHaveClass("lg:grid-cols-[minmax(0,1fr)_8rem]");
+      // The year changes in place.
+      expect(container.querySelector("[data-place-date-tag]")).toHaveClass("tabular-nums");
+      // Each mark's words are kept for the width of their bold form.
+      for (const label of container.querySelectorAll<HTMLElement>("[data-mark-label]")) {
+        expect(label.dataset.markLabel).toBe(label.textContent);
+      }
+      unmount();
+    }
+    const { container } = renderChapter(fixtureChapter());
+    expect(container.querySelectorAll("[data-mark-label]").length).toBeGreaterThan(0);
+    // The outcome's sheet keeps the items' sheet padding, at every width.
+    const sheets = [...container.querySelectorAll('section[data-beat="3"] [data-item], section[data-beat="5"] .leaf')];
+    expect(sheets.length).toBeGreaterThan(1);
+    for (const sheet of sheets) expect(sheet).toHaveClass("p-5", "sm:p-8");
+    // The person card's sheet scrolls without carrying the page behind it.
+    expect(container.querySelector("#person-card-panel")).toHaveClass("overscroll-contain");
+  });
 });

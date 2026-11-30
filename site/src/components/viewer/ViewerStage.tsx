@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { Highlight } from "@/content/regions";
 import type { ImageRef } from "@/content/types";
 import { DURATION, gsap, HOUSE_EASE, useGSAP } from "@/motion/gsap";
 import { useMotionMode } from "@/motion/MotionProvider";
+import { SourceLink } from "../sources/SourceLink";
 import {
+  firstView,
   fitSize,
   MAX_SCALE,
   MIN_SCALE,
@@ -40,6 +42,8 @@ interface Layout {
 const ZOOM_STEP = 1.25;
 const PAN_STEP = 0.1;
 const DRAG_THRESHOLD = 4;
+// A double-click zooms in this much about the point, and back to the whole page at the largest zoom.
+const DOUBLE_CLICK_ZOOM = 2;
 
 // A request from the panel to show a highlight; seq makes choosing the same one again count.
 export interface ZoomRequest {
@@ -51,11 +55,15 @@ export interface ZoomRequest {
 // drawn with translate and scale (transform.ts). The outlines are not inside that transform: each
 // is placed from the same view by regionRect, so it sits on its region at every scale and keeps a
 // thin, even line. Gestures and keys move the view at once; in full motion Reset, Fit width and a
-// chosen highlight glide there.
+// chosen highlight glide there. A document opens at fit width where its whole page would be
+// small (firstView). Until the file has loaded and decoded, the image area says so (visibly and
+// through a live region); if it fails, it says that, with the link to the original source.
 export function ViewerStage({
   image,
   src,
   alt,
+  isDocument,
+  source,
   highlights,
   selectedId,
   request,
@@ -65,6 +73,8 @@ export function ViewerStage({
   image: ImageRef;
   src: string;
   alt: string;
+  isDocument: boolean;
+  source: string | null;
   highlights: Highlight[];
   selectedId: string | null;
   request: ZoomRequest | null;
@@ -77,6 +87,13 @@ export function ViewerStage({
   const layoutRef = useRef<Layout | null>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const [zoomMessage, setZoomMessage] = useState("");
+  const [file, setFile] = useState<"loading" | "loaded" | "failed">("loading");
+  // The live region is in the page empty first, then says "Loading", so that it is announced.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const instructionsId = useId();
 
   useEffect(() => {
@@ -94,7 +111,14 @@ export function ViewerStage({
       const content = fitSize(image, viewport);
       setLayout((prev) => {
         if (prev && prev.viewport.width === viewport.width && prev.viewport.height === viewport.height) return prev;
-        const view = prev ? resizeView(prev.view, prev.content, prev.viewport, content, viewport) : wholePage(content, viewport);
+        // A glide under way was planned for the old size; the view for the new size replaces it.
+        if (prev) {
+          tweenRef.current?.kill();
+          tweenRef.current = null;
+        }
+        const view = prev
+          ? resizeView(prev.view, prev.content, prev.viewport, content, viewport)
+          : firstView(content, viewport, isDocument);
         return { viewport, content, view };
       });
     };
@@ -102,6 +126,8 @@ export function ViewerStage({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
+    // Once per image: isDocument is fixed for an item.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [image]);
 
   const stopTween = () => {
@@ -195,9 +221,12 @@ export function ViewerStage({
   // that follows a drag lands on the viewport, not on an outline.
   const pointers = useRef(new Map<number, Point>());
   const dragging = useRef(false);
+  // Presses on the image area since the close view opened (the stage is new each time it opens).
+  const presses = useRef(0);
   const local = (e: PointerEvent<HTMLDivElement>) => inside(e.currentTarget, e);
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    presses.current += 1;
     stopTween();
     pointers.current.set(e.pointerId, local(e));
     if (pointers.current.size === 1) dragging.current = false;
@@ -240,6 +269,21 @@ export function ViewerStage({
     if (!l) return;
     const centre = { x: l.viewport.width / 2, y: l.viewport.height / 2 };
     const view = zoomAt(l.view, factor, centre, l.content, l.viewport);
+    update(() => view);
+    announceZoom(view);
+  };
+
+  // A double-click (not on an outline: that chooses it) zooms in about the point; at the
+  // largest zoom it goes back to the whole page. Only after two presses here: a double-click on a
+  // page image opens the close view with its first click, and the browser fires the dblclick on
+  // the image area that its second lands on; the page must still open at its first view.
+  const onDoubleClick = (e: MouseEvent<HTMLDivElement>) => {
+    const l = layoutRef.current;
+    if (!l || presses.current < 2 || (e.target as Element).closest("[data-highlight]")) return;
+    const view =
+      l.view.scale >= MAX_SCALE - 1e-6
+        ? wholePage(l.content, l.viewport)
+        : zoomAt(l.view, DOUBLE_CLICK_ZOOM, inside(e.currentTarget, e), l.content, l.viewport);
     update(() => view);
     announceZoom(view);
   };
@@ -325,6 +369,8 @@ export function ViewerStage({
         aria-describedby={instructionsId}
         tabIndex={0}
         onKeyDown={onKeyDown}
+        onDoubleClick={onDoubleClick}
+        aria-busy={file === "loading" || undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
@@ -361,6 +407,9 @@ export function ViewerStage({
             unoptimized
             loading="eager"
             draggable={false}
+            // Next calls onLoad once the image has also decoded.
+            onLoad={() => setFile("loaded")}
+            onError={() => setFile("failed")}
             className="block h-full w-full"
           />
         </div>
@@ -409,10 +458,17 @@ export function ViewerStage({
               </button>
             );
           })}
+        {file !== "loaded" && (
+          // Over the image area while the page is not drawn yet (or could not be): it covers nothing.
+          <div data-page-status className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center font-interface text-sm [&_a]:pointer-events-auto">
+            <p role="status">{!mounted ? "" : file === "failed" ? "The page could not be loaded." : "Loading the page…"}</p>
+            {file === "failed" && source !== null && <SourceLink href={source} />}
+          </div>
+        )}
       </div>
       <p id={instructionsId} className="soft font-interface text-xs leading-snug">
-        Drag to move the page; scroll, pinch or use the buttons to zoom. With the image selected, the
-        arrow keys move it and plus and minus zoom.
+        Drag to move the page; scroll, pinch, double-click or use the buttons to zoom. With the image
+        area selected, the arrow keys move the page and plus and minus zoom.
       </p>
     </div>
   );

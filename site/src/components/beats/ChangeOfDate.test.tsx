@@ -230,3 +230,48 @@ describe("beat 2: the photograph's context", () => {
     expect(beat2(withPhoto)).toHaveTextContent("[fixture context]");
   });
 });
+
+describe("beat 6: reading the document in view", () => {
+  // The two documents beat 6 compares.
+  const documents = (c: Chapter) => [
+    c.items.find((i) => i.id === c.changeOfDate?.historicalItemId),
+    c.present.instrument,
+  ];
+
+  it("offers the era in view's document in the close view, by one labelled control; the hidden era's cannot be reached", async () => {
+    const c = fixtureChapter();
+    const { beat6 } = await renderStaged(c);
+    const readers = () => within(beat6).getAllByRole("button", { name: /^Read the \d+ document/ });
+    expect(readers()).toHaveLength(1);
+    expect(readers()[0]).toHaveAccessibleName(new RegExp(`^Read the ${c.historicalYear} document`));
+    // The other era's control is in the page but hidden and inert.
+    const hidden = beat6.querySelector('[data-era="present"]') as HTMLElement;
+    expect(hidden).toHaveAttribute("inert");
+    expect(hidden.querySelector("[data-close-view-open]")).not.toBeNull();
+
+    fireEvent.change(within(beat6).getByRole("slider"), { target: { value: String(c.presentYear) } });
+    expect(readers()).toHaveLength(1);
+    const opener = readers()[0];
+    expect(opener).toHaveAccessibleName(new RegExp(`^Read the ${c.presentYear} document`));
+
+    await userEvent.click(opener);
+    const dialog = document.querySelector("dialog[open]") as HTMLDialogElement;
+    expect(dialog).not.toBeNull();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    await userEvent.keyboard("{Enter}"); // focus starts on Close
+    expect(dialog).not.toHaveAttribute("open");
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it("offers no such control for a document with nothing more to show close up, as items do", async () => {
+    const c = fixtureChapter();
+    for (const item of documents(c)) {
+      if (!item) throw new Error("fixture needs both documents");
+      item.image = null;
+      item.transcription = null;
+      item.annotations = [];
+    }
+    const { beat6 } = await renderStaged(c);
+    expect(beat6.querySelector("[data-close-view-open]")).toBeNull();
+  });
+});

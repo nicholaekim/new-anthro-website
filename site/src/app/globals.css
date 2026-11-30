@@ -325,7 +325,17 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     font-weight: 600;
   }
 }
-:is([data-emphasis="historical"] [data-era-mark="historical"], [data-emphasis="present"] [data-era-mark="present"]) {
+:is([data-emphasis="historical"] [data-era-mark="historical"], [data-emphasis="present"] [data-era-mark="present"]) [data-mark-label] {
+  font-weight: 600;
+}
+/* Each mark's words keep the width of their bold form, so emphasis never rewraps a fact (with
+   touch at 1024px it pushed "See the rule" to a new line and moved the facts below by 16px). */
+[data-mark-label]::after {
+  content: attr(data-mark-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
   font-weight: 600;
 }
 
@@ -551,28 +561,91 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     min-height: 44px;
   }
 }
+/* Under the pointer the range turns paper, as the story bar's ticks do (14.8:1 on the surround;
+   the brass it leaves is 7.35:1): the one control that had no hover state. */
+@media (hover: hover) {
+  .era-range:hover {
+    accent-color: var(--color-paper);
+  }
+}
 
 /* Pinned (full motion at the breakpoint; the script adds data-pinned before the pin is made):
    the wrapper is exactly the height of the view between the header (2.5rem, 3.75rem on touch)
-   and the story bar (2rem, 3.25rem on touch). The stage takes what the heading, rule and control
-   leave; a tall document is scaled down to fit, never cropped. Nothing scrolls inside the pin:
-   the panel is shortened to fit instead, its quotation clamped to a few lines (the whole of it
-   stays in the markup, and is read in full) with a link to the section that quotes it in full,
-   which holds its citation too. Measured at 1280 by 800 for all four chapters, both eras.
-   Layout only: no starting state. */
+   and the story bar (2rem, 3.25rem on touch). It is one grid: the stage's documents and panels
+   (the stage itself is display: contents) sit in it beside the heading and the control, so the
+   document gets every row the heading and control do not need. A tall document is scaled down
+   to fit, never cropped. Nothing scrolls inside the pin: the panel is shortened to fit instead,
+   its quotation clamped to a few lines (the whole of it stays in the markup, and is read in
+   full) with a link to the section that quotes it in full, which holds its citation too; and
+   each era's document is one action away in the close view ("Read the 1930 document").
+   - 1024 to 1279px: the panel takes the whole height of the right column; the heading, the rule
+     and the control are stacked above the document in the left one (beside the person card the
+     document is limited by its width there, so it loses nothing).
+   - 1280px and wider: the document takes the whole height of the left column; the heading, the
+     rule, the control and the panel are stacked in the right one.
+   - The section's reading column widens to 66rem while pinned where the window has room (the
+     then-and-now after it keeps 50rem).
+   Measured at 1024 by 768, 1280 by 800, 1440 by 900 and 1920 by 1080, all four chapters, both
+   eras. Layout only: no starting state. */
 [data-change-of-date][data-pinned] {
   height: calc(100svh - 4.5rem);
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas: "head info" "line info" "control info" "doc info";
+  column-gap: 1.5rem;
+}
+[data-pinned] [data-stage-head] {
+  grid-area: head;
+  gap: 0.5rem;
+}
+/* The counting date never breaks between its digits (the body lets long words break anywhere). */
+[data-pinned] [data-date-indicator] {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+[data-pinned] [data-date-line] {
+  grid-area: line;
+}
+[data-pinned] [data-era-control] {
+  grid-area: control;
+}
+/* The outcome's link sits on the line of its meter, not on a line of its own. */
+[data-pinned] [data-info-outcome] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+}
+[data-pinned] [data-info-outcome] > :first-child {
+  flex-basis: 100%;
+}
+[data-pinned] [data-info-outcome] > * {
+  margin-top: 0;
+}
+[data-enhanced][data-pinned] [data-stage] {
+  display: contents;
+}
+@media (min-width: 1280px) {
+  [data-change-of-date][data-pinned] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas: "doc head" "doc line" "doc control" "doc info";
+  }
+}
+@media (min-width: 1024px) {
+  [data-beat="6"]:has([data-pinned]) {
+    padding-inline: max(2rem, calc((100% - 66rem) / 2));
+  }
+  [data-beat="6"]:has([data-pinned]) [data-compare-host] {
+    max-width: 50rem;
+    margin-inline: auto;
+  }
 }
 @media (pointer: coarse) {
   [data-change-of-date][data-pinned] {
     height: calc(100svh - 7rem);
   }
-}
-[data-pinned] [data-stage] {
-  flex: 1 1 0;
-  min-height: 0;
-  grid-template-rows: minmax(0, 1fr);
 }
 [data-pinned] [data-document] {
   min-height: 0;
@@ -592,20 +665,14 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
   object-fit: contain;
   outline: none;
 }
-/* The document takes the wide column and nearly all of its height: the heading row, the date
-   and the gaps are tighter, and the sheet and mat have thin margins, so the scan is as large as
-   the view allows (at 1280 by 800 a portrait page is drawn about 360 to 410px wide and 577px
-   tall: the height is what limits it). The panel takes the narrow column, tighter too. */
+/* The heading row, the date and the gaps are tight, and the sheet and mat have thin margins, so
+   the scan is as large as the view allows. The panel is tighter too. */
 [data-change-of-date][data-pinned] {
-  gap: 0.5rem;
+  row-gap: 0.5rem;
   padding-top: 0.5rem;
 }
 [data-pinned] [data-date-indicator] {
   font-size: 2.75rem;
-}
-[data-pinned] [data-stage] {
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.5rem;
 }
 [data-pinned] [data-document] {
   padding: 0.5rem;
@@ -633,15 +700,29 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
 [data-pinned] [data-language-part] [data-rule-quote] {
   -webkit-line-clamp: 2;
 }
-/* From 1024 to 1279px wide the pin's columns share the width equally and the panel's type is a
-   step smaller, its quotation clamped to three lines (two on touch, where the bars and targets
-   are taller): the longest panels (Sao Paulo's translated rule, Johannesburg's 2020 instrument)
-   ran up to 93px past the stage at 1024 by 768. Measured whole in all four chapters, both eras,
-   at 1024 by 768 and 1280 by 800; the scan is drawn about 272px wide at 1024. */
+/* From 1024 to 1279px wide the panel's type is a step smaller, its quotation clamped to
+   three lines (two on touch, where the bars and targets are taller): the longest panels (Sao
+   Paulo's translated rule, Johannesburg's 2020 instrument) ran up to 93px past the stage at 1024
+   by 768. The date is a step smaller so the heading and date fit their half. On touch the
+   panel's smaller type applies at every width. */
 @media (max-width: 1279.98px) {
-  [data-pinned] [data-stage] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  [data-pinned] [data-date-indicator] {
+    font-size: 2.5rem;
   }
+  /* With a mouse, the panel (the whole height of its column) fits in two fifths of the width, so
+     the document, limited by its width here, gets three fifths: about 326px wide at 1024 by 768
+     rather than 267, the longest panel (Sao Paulo, 1950) still 30px clear of the story bar. On
+     touch the panel keeps its half. */
+  @media (pointer: fine) {
+    [data-change-of-date][data-pinned] {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+  }
+  [data-pinned] [data-rule-quote] {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-width: 1279.98px), (pointer: coarse) {
   [data-pinned] [data-info-title] {
     font-size: 0.9375rem;
   }
@@ -652,13 +733,28 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     font-size: 0.9375rem;
     line-height: 1.45;
   }
-  [data-pinned] [data-rule-quote] {
-    -webkit-line-clamp: 3;
-  }
 }
-@media (max-width: 1279.98px) and (pointer: coarse) {
+/* On touch the bars, the control and every link are taller: the quotation shows two lines at
+   every width, and from 1280px the panel gets half the width (the document, limited by the
+   height there, loses little). Measured with touch emulated at 1024 by 768, 1280 by 800 and
+   1440 by 900. */
+@media (pointer: coarse) {
   [data-pinned] [data-rule-quote] {
     -webkit-line-clamp: 2;
+  }
+  [data-pinned] [data-info] {
+    gap: 0.375rem;
+  }
+  [data-pinned] [data-info] > :not(:first-child) {
+    padding-top: 0.375rem;
+  }
+  [data-pinned] [data-info-rule] {
+    gap: 0.5rem;
+  }
+}
+@media (min-width: 1280px) and (pointer: coarse) {
+  [data-change-of-date][data-pinned] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 [data-full-rule],

@@ -14,7 +14,7 @@ function withImage(): Item {
 }
 
 function dialogOf(container: HTMLElement): HTMLDialogElement {
-  const dialog = container.querySelector("dialog");
+  const dialog = container.ownerDocument.querySelector("dialog");
   if (!dialog) throw new Error("no dialog");
   return dialog;
 }
@@ -75,7 +75,7 @@ describe("CloseView", () => {
   it("offers no close view for an item with no image, no transcription and no annotations", () => {
     const { container } = render(<CloseView item={fixtureItem("photo", "photograph")} />);
     expect(container.querySelector("[data-close-view-open]")).toBeNull();
-    expect(container.querySelector("dialog")).toBeNull();
+    expect(document.querySelector("dialog")).toBeNull();
   });
 
   it("shows the transcription, the annotations and the source information, in that order, without an image", async () => {
@@ -404,5 +404,62 @@ describe("CloseView reading view and caption", () => {
     const dialog = await openView(item);
     expect(within(dialog).getByRole("link", { name: /original source/i })).toHaveAttribute("href", "https://example.org/doc");
     expect(dialog.textContent?.split("Not reproduced here.").length).toBe(2);
+  });
+});
+
+describe("CloseView opened from beat 6's stage", () => {
+  it("is one control with the given words and the item's title, and lists no highlights beside it", async () => {
+    const user = userEvent.setup();
+    const highlights: Highlight[] = [
+      { id: "h-1", label: "Paragraph 1", region: { x: 0.1, y: 0.1, w: 0.3, h: 0.1 }, annotationIds: [] },
+    ];
+    const item = withImage();
+    item.provenance.title = "fixture title text";
+    const { container } = render(<CloseView item={item} highlights={highlights} opener="Read the 1930 document" />);
+    const opener = screen.getByRole("button", { name: "Read the 1930 document: fixture title text" });
+    expect(screen.getAllByRole("button")).toEqual([opener]);
+    expect(screen.queryByText(/highlights on this page/i)).toBeNull();
+    await user.click(opener);
+    const dialog = dialogOf(container);
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    // The page's highlights are still drawn in the close view itself.
+    expect(within(dialog).getByRole("button", { name: "Paragraph 1" })).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: /^close$/i }));
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it("gives two close views of the same item different heading ids", async () => {
+    const user = userEvent.setup();
+    const item = withImage();
+    render(
+      <>
+        <CloseView item={item} />
+        <CloseView item={item} opener="Read the 1930 document" />
+      </>,
+    );
+    const ids = [...document.querySelectorAll("dialog")].map((d) => d.getAttribute("aria-labelledby"));
+    expect(new Set(ids).size).toBe(2);
+    await user.click(screen.getByRole("button", { name: /read the 1930 document/i }));
+    const open = document.querySelector("dialog[open]") as HTMLDialogElement;
+    expect(within(open).getByRole("heading", { level: 2 }).id).toBe(open.getAttribute("aria-labelledby"));
+  });
+});
+
+describe("CloseView inside a pinned section", () => {
+  // A pin takes its section out of the page and puts it back (on a refresh, or when the window
+  // crosses 1024px); a modal dialog moved that way stops being modal. The dialog is kept outside.
+  it("keeps its dialog outside the markup it is opened from, so moving that markup leaves it open where it was", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CloseView item={withImage()} />);
+    await user.click(screen.getByRole("button", { name: /open close view/i }));
+    const dialog = document.querySelector("dialog[open]") as HTMLDialogElement;
+    expect(container).not.toContainElement(dialog);
+    const elsewhere = document.createElement("div");
+    document.body.append(elsewhere);
+    elsewhere.append(container.firstChild as Node);
+    expect(dialog).toHaveAttribute("open");
+    expect(dialog.parentElement).toBe(document.body);
+    container.append(elsewhere.firstChild as Node);
+    elsewhere.remove();
   });
 });

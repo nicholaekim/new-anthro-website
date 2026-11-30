@@ -16,7 +16,7 @@ export type Cell =
   | { kind: "text"; text: Text; beat: Beat }
   // The outcome with its written confidence statement and its citation, as the chapter gives them.
   | { kind: "outcome"; level: ConfidenceLevel; text: Text; confidence: Text; citation: Text; beat: Beat }
-  // No outcome: the change of date says that no person is placed in the chapter.
+  // No outcome: the change of date says that no fictional person is placed in the chapter.
   | { kind: "none"; beat: Beat };
 
 // The sections that give each era's outcome.
