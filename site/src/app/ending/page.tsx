@@ -66,10 +66,6 @@ export default function EndingPage() {
           <h3 className="font-title text-xl">What is fictional or reconstructed</h3>
           <Body value={ending.fictionStatement} />
         </div>
-        <div className="flex flex-col gap-3">
-          <h3 className="font-title text-xl">AI-use disclosure</h3>
-          <Body value={ending.aiUse} />
-        </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-(--hair) pt-5">
           <CoverLink href="/" card={OPENING_CARD} className={CONTROL}>Return to the opening</CoverLink>
           <RestartButton className={CONTROL}>Start again</RestartButton>

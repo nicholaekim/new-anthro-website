@@ -125,7 +125,6 @@ export function fixturePages(): { opening: typeof opening; ending: typeof ending
       bibliography: slot("fixture bibliography"),
       imageCredits: slot("fixture image credits"),
       fictionStatement: slot("fixture fiction statement"),
-      aiUse: slot("fixture AI use"),
     },
   };
 }

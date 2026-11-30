@@ -222,7 +222,6 @@ describe("ending page", () => {
       shown(ending.bibliography),
       shown(ending.imageCredits),
       shown(ending.fictionStatement),
-      shown(ending.aiUse),
     ];
     const positions = order.map((s) => text.indexOf(s));
     for (const p of positions) expect(p).toBeGreaterThanOrEqual(0);
