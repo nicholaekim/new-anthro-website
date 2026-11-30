@@ -11,6 +11,7 @@ import { CoverProvider } from "@/motion/CoverProvider";
 import { MotionProvider } from "@/motion/MotionProvider";
 import { MotionReady } from "@/motion/MotionReady";
 import { pendingScript } from "@/motion/pending";
+import { headerScript, roomScript } from "@/motion/room";
 import "./globals.css";
 import { siteMetadata } from "./title";
 
@@ -35,6 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Runs before first paint: marks the document while title reveals are not set up yet. */}
         <script dangerouslySetInnerHTML={{ __html: pendingScript() }} />
+        {/* Runs before first paint and on every resize: the room the window has in the reader's
+            own text size (data-room), which the CSS and the pins both read (room.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: roomScript() }} />
       </head>
       <body>
         <MotionProvider>
@@ -42,12 +46,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <a href="#content" className="target quiet sr-only px-2 focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-40 focus:bg-raised">
               Skip to content
             </a>
-            {/* The hairline is a shadow, so the header keeps its 2.5rem (3.75rem on touch) height. */}
-            <header className="sticky top-0 z-20 flex items-center gap-2 bg-raised px-2 py-2 text-sm text-paper shadow-[0_1px_0_var(--color-rule)] lg:px-4">
+            {/* The hairline is a shadow, so the header keeps its 2.5rem (3.75rem on touch) height. With
+                large text its controls wrap onto more rows, between controls, never inside one
+                (journey.css); in a short or compact window (room.ts) it scrolls with the page, still
+                positioned, so it stays above the page while its menu is open (journey.css). */}
+            <header className="sticky top-0 z-20 flex flex-wrap items-center gap-x-2 gap-y-1 bg-raised px-2 py-2 text-sm text-paper shadow-[0_1px_0_var(--color-rule)] flow:relative lg:px-4">
               <NavMenu links={navLinks(chapters)} />
               <RestartButton />
               <MotionSwitch />
             </header>
+            {/* Measures the header (--header-h) for the rows fixed under it and the scroll padding. */}
+            <script dangerouslySetInnerHTML={{ __html: headerScript() }} />
             {/* Focused only as the skip link's target, so it shows no outline around the whole page. */}
             <div id="content" tabIndex={-1} className="outline-none">
               {children}

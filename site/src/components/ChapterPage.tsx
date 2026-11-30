@@ -1,8 +1,9 @@
 import type { Chapter, PersonCard } from "@/content/types";
 import type { TitleCard } from "@/motion/cover";
 import { SectionReveals } from "@/motion/SectionReveals";
-import { Backdrop } from "./Backdrop";
+import { Backdrop, cardUses } from "./Backdrop";
 import { BeatTicks } from "./BeatTicks";
+import { PersonCardButton } from "./PersonCardPanel";
 import { PlaceDateTag } from "./PlaceDateTag";
 import { StartAtTop } from "./StartAtTop";
 import { StoryProgressProvider } from "./StoryProgress";
@@ -37,15 +38,28 @@ export function ChapterPage({
 
   return (
     // The bottom padding (7rem) keeps the last content clear of the fixed story bar, one row of
-    // 2rem, 3.25rem on touch (BeatTicks). Keyed by the chapter, so moving to another chapter
+    // 2rem, 3.25rem on touch (BeatTicks); in a short or compact
+    // window the bar follows the content instead. Keyed by the chapter, so moving to another chapter
     // starts its progress afresh and measures it again.
     <StoryProgressProvider
       key={chapter.slug}
       slug={chapter.slug}
       beats={beats}
-      className={`grid pb-28 ${card ? "lg:grid-cols-[21rem_1fr]" : ""}`}
+      className={`grid pb-28 flow:pb-0 ${card ? "lg:grid-cols-[21rem_1fr]" : ""}`}
     >
       <StartAtTop />
+      {/* The person card's button (below the breakpoint) and the place-and-date tag come before the
+          sections in the page, as they are seen: under the header, first by keyboard and to a
+          screen reader. Fixed, they take no place in the grid; in a short or compact window they
+          are in the page above the first section. The card itself (Backdrop) follows the
+          sections, so the h1 stays the page's first heading. */}
+      {card && <PersonCardButton uses={cardUses(chapter)} />}
+      <PlaceDateTag
+        place={chapter.place}
+        historicalYear={chapter.historicalYear}
+        presentYear={chapter.presentYear}
+        position={position}
+      />
       {/* min-w-0: a pin's spacer has a whole-pixel width (870px in an 869.6px column at 1280); as the
           grid item's least width it widened the column past the window, a 0.8px sideways scroll. */}
       <SectionReveals className={card ? "min-w-0 lg:col-start-2" : "min-w-0"}>
@@ -59,12 +73,6 @@ export function ChapterPage({
         <CloseBeat next={next} />
       </SectionReveals>
       <Backdrop person={card} chapter={chapter} />
-      <PlaceDateTag
-        place={chapter.place}
-        historicalYear={chapter.historicalYear}
-        presentYear={chapter.presentYear}
-        position={position}
-      />
       <BeatTicks beats={beats} />
     </StoryProgressProvider>
   );

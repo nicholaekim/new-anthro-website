@@ -4,8 +4,9 @@ import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-// The one place GSAP is set up. Pins only at this width; the same width as Tailwind's lg.
-export const MOTION_QUERY = "(min-width: 1024px)";
+// The one place GSAP is set up. Pins only at the lg width, 64em, and only where the room measured
+// in the reader's own text size allows (usePinsFit in room.ts; the CSS reads the same decision).
+export { MOTION_QUERY } from "./room";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText, useGSAP);
 

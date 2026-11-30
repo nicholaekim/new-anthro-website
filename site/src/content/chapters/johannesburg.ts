@@ -124,7 +124,7 @@ export const johannesburg: Chapter = {
         },
         {
           id: "johannesburg-item-2-annotation-2",
-          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950. The Act was amended before the end of 1955, and whether section 2 had changed by then is not established here. The Group Areas Further Amendment Act, No. 68 of 1955, was read in its gazette text and does not amend section 2. Act No. 6 of 1955 was read only in a United Nations description, which does not mention section 2. No text of Act No. 65 of 1952 could be found.",
+          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950. Section 2 of the Group Areas Amendment Act, No. 65 of 1952, amended it before 1955. It added sub-paragraphs (b)(iii) and (c)(iii), which placed in the \"native group\" or the \"coloured group\" \"any white man\" married to, or cohabiting with, a woman who was a member of that group. It also inserted \"or (iii)\" after \"(ii)\" in paragraph (a), and replaced \"a native group\" with \"the native group\" in sub-paragraph (b)(ii). None of the words shown here was changed in 1952. The Group Areas Amendment Act, No. 6 of 1955, and the Group Areas Further Amendment Act, No. 68 of 1955, did not amend section 2. Each Act was read in its gazette text.",
         },
       ],
       gapNote:

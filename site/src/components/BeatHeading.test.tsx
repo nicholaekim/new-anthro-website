@@ -11,9 +11,14 @@ describe("BeatHeading", () => {
       const { container, unmount } = render(<BeatHeading beat={beat} />);
       const line = container.querySelector("[data-beat-descriptor]");
       expect(line).toHaveTextContent(`0${beat}${SECTION_DESCRIPTORS[beat]}`);
-      // One line, before the heading: the opening keeps its parts and its height.
+      // Before the heading. In the wide layout one line, so the opening keeps its parts and its
+      // height (the pins of beats 2 and 6, which run only there, are measured from it); in the
+      // narrow layout, where nothing pins, it may wrap between its words with large text. (jsdom
+      // has no layout: the classes are the hook here; the browser sweep is the real check.)
       expect(line?.nextElementSibling?.tagName).toBe("H2");
       expect(line?.className).toMatch(/whitespace-nowrap/);
+      expect(line?.className).toMatch(/max-lg:whitespace-normal/);
+      expect(line?.className).toMatch(/max-lg:flex-wrap/);
       unmount();
     }
   });

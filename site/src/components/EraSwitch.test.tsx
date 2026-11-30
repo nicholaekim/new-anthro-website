@@ -2,6 +2,7 @@ import { cleanup as cleanupAll, fireEvent, render, screen, waitFor, within } fro
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MOTION_QUERY } from "@/motion/room";
 import type { Chapter } from "@/content/types";
 import { fixtureChapter, fixturePerson } from "@/test/fixtures";
 
@@ -260,7 +261,7 @@ describe("beat 6 pinned, then motion turned off", () => {
       (media: string) =>
         ({
           media,
-          matches: media.includes("min-width: 1024px"),
+          matches: media === MOTION_QUERY,
           onchange: null,
           addEventListener: () => {},
           removeEventListener: () => {},

@@ -1,5 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MOTION_QUERY } from "@/motion/room";
 
 // Beat 2's pin brings a control focused below the visible slot into view by scrolling. Focus the
 // browser itself gives back to the opener as a modal dialog closes must not move the page.
@@ -11,7 +12,7 @@ beforeEach(() => {
     (media: string) =>
       ({
         media,
-        matches: media.includes("min-width: 1024px"),
+        matches: media === MOTION_QUERY,
         onchange: null,
         addEventListener: () => {},
         removeEventListener: () => {},

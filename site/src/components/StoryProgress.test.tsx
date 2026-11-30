@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MOTION_QUERY } from "@/motion/room";
 import type { Chapter } from "@/content/types";
 import { MotionProvider } from "@/motion/MotionProvider";
 import { fixtureChapter, fixturePerson } from "@/test/fixtures";
@@ -242,7 +243,7 @@ describe("place-and-date tag", () => {
       (media: string) =>
         ({
           media,
-          matches: media.includes("min-width: 1024px"),
+          matches: media === MOTION_QUERY,
           onchange: null,
           addEventListener: () => {},
           removeEventListener: () => {},

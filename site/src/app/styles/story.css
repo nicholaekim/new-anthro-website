@@ -2,7 +2,8 @@
 
 /* The section's opening line (BeatHeading): number, a short rule, the section's descriptor. The
    short rule is the quiet mark where each section starts, the same motif as the title page's
-   "Chapter 01" rule; it is one line, as tall as the number was alone. */
+   "Chapter 01" rule; in the wide layout the opening is one line, as tall as the number was alone
+   (in the narrow layout it may wrap with large text: BeatHeading). */
 [data-beat-tick] {
   display: block;
   flex: none;

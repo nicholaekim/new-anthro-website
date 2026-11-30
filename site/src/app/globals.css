@@ -23,9 +23,69 @@
   --color-reserved: #c2410c; /* only the outcome mark in beat 5 */
   --color-interface: #b8a47a; /* navigation, ticks, focus ring: old brass; never the reserved colour */
   --color-interface-deep: #6b5a32; /* the same neutral, deep enough for a focus ring on paper */
-  /* The one breakpoint, in pixels like MOTION_QUERY in src/motion/gsap.ts and the media queries
-     below, so lg and the pins switch at the same width whatever the browser's font size. */
-  --breakpoint-lg: 1024px;
+  /* The one breakpoint, 64em, as MOTION_QUERY in src/motion/room.ts (rem and em are the same
+     length in a media query). The lg variant below replaces Tailwind's own; the value here is in
+     rem like sm and md so Tailwind can order them: in em, every lg rule came before the sm and md
+     rules and lost to them at 1024px and wider (the close view's height, its heading's size). */
+  --breakpoint-lg: 64rem;
+}
+
+/* The room the window has in the reader's own text size (src/motion/room.ts). The inline script
+   in the root layout writes it to data-room on <html> before first paint and on every resize:
+   "wide" or "narrow", "xl", "short" or "tall", "compact" (see room.ts). Every rule below that depends on the
+   window's size reads that attribute, as the pins do, so the two never disagree; a root font
+   size forced by a user stylesheet, which no media query sees, is measured too. Without scripts
+   the attribute is never set and the em media queries decide, as the script would. */
+@custom-variant lg {
+  &:where(:root[data-room~="wide"] *) {
+    @slot;
+  }
+  @media (min-width: 64em) {
+    &:where(:root:not([data-room]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant max-lg {
+  &:where(:root[data-room~="narrow"] *) {
+    @slot;
+  }
+  @media not all and (min-width: 64em) {
+    &:where(:root:not([data-room]) *) {
+      @slot;
+    }
+  }
+}
+/* Flow: the header, the place-and-date tag and the story bar scroll with the page instead of
+   staying fixed, so the whole window is for reading. In a short window (under 20em tall) they
+   took a third of it or more; in a compact one (under 18em wide) they wrap onto several rows and
+   took up to half (430 of 812 pixels at 375 by 812 with 200% text). */
+@custom-variant flow {
+  &:where(:root[data-room~="short"] *, :root[data-room~="compact"] *) {
+    @slot;
+  }
+  @media not all and (min-height: 20em) {
+    &:where(:root:not([data-room]) *) {
+      @slot;
+    }
+  }
+  @media not all and (min-width: 18em) {
+    &:where(:root:not([data-room]) *) {
+      @slot;
+    }
+  }
+}
+/* Compact (under 18em wide, reached only with large text): the header's row holds "1 of 4"
+   rather than "Chapter 1 of 4", and the tag takes its own row (PlaceDateTag). */
+@custom-variant compact {
+  &:where(:root[data-room~="compact"] *) {
+    @slot;
+  }
+  @media not all and (min-width: 18em) {
+    &:where(:root:not([data-room]) *) {
+      @slot;
+    }
+  }
 }
 
 /* The four voices; the variables are set by next/font in the root layout. */
@@ -44,26 +104,23 @@
 
 @layer base {
   /* Heights these paddings, the pins below and the chapter's bottom padding (ChapterPage, 7rem)
-     depend on: the header is 2.5rem tall, 3.75rem on touch; the story bar (BeatTicks) is one
-     row, 2rem tall, 3.25rem on touch, at every width. */
+     depend on: the header is 2.5rem tall, 3.75rem on touch, and more where large text wraps its
+     controls onto more rows (--header-h, measured by the script after it in the root layout);
+     the story bar (BeatTicks) is one row, 2rem tall, 3.25rem on touch. */
   html {
     scroll-behavior: auto;
     /* Keeps focused elements and #beat-N targets clear of the sticky header and the story bar. */
-    scroll-padding-top: 4rem;
+    scroll-padding-top: calc(var(--header-h, 2.5rem) + 1.5rem);
     scroll-padding-bottom: 4rem;
   }
 
+  /* On touch the 3.75rem header needs more than 4rem above a target. (Narrower than lg, the
+     rules after the person card's emphasis below allow for its button too.) The person card's
+     column ends above the 3.25rem story bar: see [data-person-card] below. */
   @media (pointer: coarse) {
     html {
+      scroll-padding-top: calc(var(--header-h, 3.75rem) + 0.75rem);
       scroll-padding-bottom: 5.25rem;
-    }
-  }
-  /* A touch screen 1024px and wider: the 3.75rem header needs more than 4rem above a target.
-     (Narrower, the rules after the person card's emphasis below allow for its button too.) The
-     person card's column ends above the 3.25rem story bar: see [data-person-card] below. */
-  @media (min-width: 1024px) and (pointer: coarse) {
-    html {
-      scroll-padding-top: 4.5rem;
     }
   }
 
@@ -202,7 +259,7 @@
   @media (min-width: 640px) {
     padding-inline: max(2rem, calc((100% - 50rem) / 2));
   }
-  @media (min-width: 1024px) {
+  @variant lg {
     padding-block: 6rem;
   }
 }
@@ -297,15 +354,33 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
 }
 
 /* Below the breakpoint the person card's fixed button and the place-and-date tag sit under the
-   header: keep focused elements and #beat-N targets clear of both. */
-@media (max-width: 1023.98px) {
-  html {
-    scroll-padding-top: 4.5rem;
+   header: keep focused elements and #beat-N targets clear of both. (The same rule twice: as the
+   script decided, and as the media query decides without it.) */
+:root[data-room~="narrow"] {
+  scroll-padding-top: calc(var(--header-h, 2.5rem) + 2rem);
+}
+@media not all and (min-width: 64em) {
+  :root:not([data-room]) {
+    scroll-padding-top: calc(var(--header-h, 2.5rem) + 2rem);
   }
 }
-@media (max-width: 1023.98px) and (pointer: coarse) {
-  html {
-    scroll-padding-top: 7rem;
+@media (pointer: coarse) {
+  :root[data-room~="narrow"] {
+    scroll-padding-top: calc(var(--header-h, 3.75rem) + 3.25rem);
+  }
+  @media not all and (min-width: 64em) {
+    :root:not([data-room]) {
+      scroll-padding-top: calc(var(--header-h, 3.75rem) + 3.25rem);
+    }
+  }
+}
+/* Flow: nothing is fixed at the top or the bottom, so a little air is enough. */
+:root:is([data-room~="short"], [data-room~="compact"]) {
+  scroll-padding-block: 1rem;
+}
+@media not all and (min-height: 20em), not all and (min-width: 18em) {
+  :root:not([data-room]) {
+    scroll-padding-block: 1rem;
   }
 }
 
@@ -343,18 +418,20 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
    column, with a fine pointer, the toggle sits at the right of the fact's label row, so a closed
    reason takes no room and the card fits a laptop's screen; opened, the reason follows the
    fact's other lines. On touch its 44px target would cover the value, so it keeps its own row. */
-@media (min-width: 1024px) and (pointer: fine) {
-  [data-reason] > summary {
-    position: absolute;
-    top: 0.125rem;
-    right: 0;
+[data-reason] > summary {
+  @variant lg {
+    @media (pointer: fine) {
+      position: absolute;
+      top: 0.125rem;
+      right: 0;
+    }
   }
 }
 
 /* At the breakpoint the person card is part of the backdrop: shown, fixed in its reserved
    column. This overrides the browser's popover styles; below it the card is a popover. */
-@media (min-width: 1024px) {
-  [data-person-card] {
+[data-person-card] {
+  @variant lg {
     display: block;
     position: fixed;
     /* Between the header (2.5rem) and the story bar (2rem), with 0.5rem to spare at each end. */
@@ -370,13 +447,17 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     background: transparent;
     /* A scrollbar that comes and goes would rewrap the card's text: keep its room. */
     scrollbar-gutter: stable;
-  }
-}
-/* On touch the header is 3.75rem and the story bar 3.25rem tall: the card's column clears both. */
-@media (min-width: 1024px) and (pointer: coarse) {
-  [data-person-card] {
-    top: 4rem;
-    bottom: 3.5rem;
+
+    /* On touch the header is 3.75rem and the story bar 3.25rem tall: the column clears both. */
+    @media (pointer: coarse) {
+      top: 4rem;
+      bottom: 3.5rem;
+    }
+    /* A wide but short window: the header and story bar scroll with the page, and the column
+       does too. */
+    @variant flow {
+      position: absolute;
+    }
   }
 }
 
@@ -438,8 +519,8 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
 }
-@media (min-width: 1024px) {
-  [data-enhanced] [data-stage] {
+[data-enhanced] [data-stage] {
+  @variant lg {
     grid-template-areas: "doc info";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2rem;
@@ -626,21 +707,21 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
 [data-enhanced][data-pinned] [data-stage] {
   display: contents;
 }
-@media (min-width: 1280px) {
-  [data-change-of-date][data-pinned] {
+/* xl (80em of the reader's text, 1280px at the default size) is set by the same script as the
+   pins, which exist only with it, so no media query stands in for it here. */
+:where(:root[data-room~="xl"]) {
+  & [data-change-of-date][data-pinned] {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     grid-template-rows: auto auto auto minmax(0, 1fr);
     grid-template-areas: "doc head" "doc line" "doc control" "doc info";
   }
 }
-@media (min-width: 1024px) {
-  [data-beat="6"]:has([data-pinned]) {
-    padding-inline: max(2rem, calc((100% - 66rem) / 2));
-  }
-  [data-beat="6"]:has([data-pinned]) [data-compare-host] {
-    max-width: 50rem;
-    margin-inline: auto;
-  }
+[data-beat="6"]:has([data-pinned]) {
+  padding-inline: max(2rem, calc((100% - 66rem) / 2));
+}
+[data-beat="6"]:has([data-pinned]) [data-compare-host] {
+  max-width: 50rem;
+  margin-inline: auto;
 }
 @media (pointer: coarse) {
   [data-change-of-date][data-pinned] {
@@ -705,8 +786,8 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
    Paulo's translated rule, Johannesburg's 2020 instrument) ran up to 93px past the stage at 1024
    by 768. The date is a step smaller so the heading and date fit their half. On touch the
    panel's smaller type applies at every width. */
-@media (max-width: 1279.98px) {
-  [data-pinned] [data-date-indicator] {
+:where(:root:not([data-room~="xl"])) {
+  & [data-pinned] [data-date-indicator] {
     font-size: 2.5rem;
   }
   /* With a mouse, the panel (the whole height of its column) fits in two fifths of the width, so
@@ -714,15 +795,28 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
      rather than 267, the longest panel (Sao Paulo, 1950) still 30px clear of the story bar. On
      touch the panel keeps its half. */
   @media (pointer: fine) {
-    [data-change-of-date][data-pinned] {
+    & [data-change-of-date][data-pinned] {
       grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     }
   }
-  [data-pinned] [data-rule-quote] {
+  & [data-pinned] [data-rule-quote] {
     -webkit-line-clamp: 3;
   }
 }
-@media (max-width: 1279.98px), (pointer: coarse) {
+/* Narrower than xl, or on touch at any width. */
+:where(:root:not([data-room~="xl"])) [data-pinned] {
+  & [data-info-title] {
+    font-size: 0.9375rem;
+  }
+  & [data-info-answers] {
+    gap: 0.5rem;
+  }
+  & [data-info-answers] dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+}
+@media (pointer: coarse) {
   [data-pinned] [data-info-title] {
     font-size: 0.9375rem;
   }
@@ -752,8 +846,8 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     gap: 0.5rem;
   }
 }
-@media (min-width: 1280px) and (pointer: coarse) {
-  [data-change-of-date][data-pinned] {
+@media (pointer: coarse) {
+  :where(:root[data-room~="xl"]) [data-change-of-date][data-pinned] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
