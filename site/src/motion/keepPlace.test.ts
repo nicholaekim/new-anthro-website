@@ -38,13 +38,49 @@ describe("keeping the reader's place when pins come or go", () => {
   it("brings an element that is now inside a pin to the pin's start", () => {
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     const { earlier, stage, after, spacer } = page();
+    // Unpinned: the stage is not inside a spacer yet.
+    spacer.replaceWith(stage);
     place(earlier, -900);
     place(stage, 60);
     place(after, 400);
     holdPlace(); // the stage, unpinned, at 60px
-    place(spacer, 300); // a pin was made around it, its start 300px down the view
+    stage.replaceWith(spacer); // a pin was made around it, its start 300px down the view
+    spacer.append(stage);
+    place(spacer, 300);
     restorePlace();
     expect(scroll).toHaveBeenCalledWith({ top: window.scrollY + 300 - 40, behavior: "instant" });
+  });
+
+  it("leaves an element in a pin that was already there where it is on screen (beat 2's, while beat 6's pin changes)", () => {
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const { earlier, stage, after, spacer } = page();
+    place(earlier, -900);
+    place(spacer, -400); // the pin is running: its spacer has scrolled up, the pinned part stays
+    place(stage, 60); // halfway through the pin, held under the header
+    place(after, 900);
+    holdPlace();
+    place(after, 1700); // a pin further down came or went; this one did not move
+    restorePlace();
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
+  it("replaces a place held for an element that has left the page, whose restore never came", () => {
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    let { after, earlier, stage, spacer } = page();
+    place(earlier, -900);
+    place(stage, -300);
+    place(spacer, -300);
+    place(after, 120);
+    holdPlace(); // held, then the page changed before any restore
+    ({ after, earlier, stage, spacer } = page()); // the old elements are gone
+    place(earlier, -900);
+    place(stage, -300);
+    place(spacer, -300);
+    place(after, 200);
+    holdPlace(); // the new page's place, not blocked by the stale one
+    place(after, 500);
+    restorePlace();
+    expect(scroll).toHaveBeenCalledWith({ top: window.scrollY + 300, behavior: "instant" });
   });
 
   it("does not scroll when nothing above the place moved", () => {
