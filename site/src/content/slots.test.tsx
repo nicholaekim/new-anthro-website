@@ -55,3 +55,23 @@ describe("unfilled slots in the real content", () => {
     }
   });
 });
+
+describe("São Paulo's place photograph", () => {
+  it("is not shown: section 2 gives the notice with the reason and both rights statements, and no picture", () => {
+    const c = chapters.find((ch) => ch.slug === "sao-paulo");
+    if (!c) throw new Error("São Paulo chapter missing");
+    expect(c.photograph.image).toBeNull();
+    const { container } = render(<ChapterPage chapter={c} person={person} next={{ href: "/ending", label: "Ending" }} />);
+    const beat2 = container.querySelector("#beat-2");
+    const article = beat2?.querySelector(`article[id="${c.photograph.id}"]`);
+    expect(article).not.toBeNull();
+    expect(article?.querySelector("img")).toBeNull();
+    const notice = article?.querySelector("[data-image-notice]");
+    expect(notice).toHaveTextContent("Image not shown");
+    expect(notice).toHaveTextContent("29 November 2026");
+    expect(notice).toHaveTextContent("Wikimedia Commons marks it public domain");
+    expect(notice).toHaveTextContent('"All rights reserved"');
+    // No text describing the picture is left in section 2.
+    expect(beat2?.textContent).not.toContain("scaffolding");
+  });
+});
