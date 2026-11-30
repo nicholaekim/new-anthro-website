@@ -16,7 +16,7 @@ export const person: PersonCard = {
       label: "How they describe themself",
       value: "When asked, says “mixed”.",
       reason:
-        "The 2020 instruments in Louisiana, São Paulo and Johannesburg each record what a person declares (see those chapters).",
+        "São Paulo’s 1950 census recorded a declared word, and the 2020 instruments in Louisiana, São Paulo and Johannesburg each record what a person declares (see those chapters).",
     },
     {
       id: "fact-3",
