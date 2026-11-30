@@ -50,7 +50,7 @@ Each of these was checked against the quotation or transcription in the same cha
 
 The first pass went too far in these places, and the earlier wording was restored:
 
-- **Opening, introduction.** The first pass added a sentence stating the site's purpose ("It asks who decides which box a person is put in, and on what evidence."). The author did not write it and it does not fit the Tobique chapter, so it was removed, and the first two sentences are as they were.
+- **Opening, introduction.** The first pass added a sentence stating the site's purpose ("It asks who decides which box a person is put in, and on what evidence."). It was not in the earlier text and it does not fit the Tobique chapter, so it was removed, and the first two sentences are as they were.
 - **Ending, method note.** The first pass put the limitations in chapter order. That changes structure, not sentences, so the original order is back, and only sentence splits remain.
 - **Louisiana.** "Between 1930 and 2020 the decision moved from the census taker to the respondent." (the first pass had "the census taker wrote the race entry", which turns who decides into who records); the colon in "fixed the answer in advance: any share at all led to…"; two sentences where punctuation had been left outside a closing quotation mark.
 - **São Paulo.** "The card does not say which." as its own sentence; "play no part" (the first pass had narrowed it to the code); "placed responsibility for every answer on a declarant" (the first pass had described what people did, where the instruction says where responsibility lies); "limits only on…" (the first pass had counted "two limits"); "The person's own description is only the starting point." in its earlier place.

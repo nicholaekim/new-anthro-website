@@ -21,11 +21,11 @@ export const saoPaulo: Chapter = {
   summary: {
     historical: {
       decides: "A declarant, often the head of the family; a coder then matches the word against a list",
-      evidence: "A declared word; no ancestry, standing or papers asked",
+      evidence: "A declared word; no ancestry (beyond the 'Amarela' rule), standing or papers asked",
     },
     present: {
       decides: "Whoever is interviewed: the person, another resident or a non-resident informant (August 2018 manual)",
-      evidence: "A declaration among five read-out options",
+      evidence: "A declaration among five read-out options (August 2018 manual)",
     },
   },
   contentNote:
@@ -69,7 +69,7 @@ export const saoPaulo: Chapter = {
         "10.7 — RESPONSABILIDADE DAS DECLARAÇÕES\nA responsabilidade das declarações cabe:\na) no boletim de família, ao Chefe da família; no impedimento dêste, ao cônjuge, ao filho mais velho ou a outra pessoa residente no domicílio e em condições de responsabilizar-se pelas informações;\nb) no boletim individual, ao próprio recenseado; [...]\nQUESITO 8 — Côr.\nA côr Amarela sòmente se aplica a pessoas de raça amarela (japonêses, chineses, etc. e seus descendentes). [...]\nEm caso algum deverá ser usada, como resposta, a expressão \"morena\".",
       originalLang: "pt",
       translation:
-        "10.7 — RESPONSIBILITY FOR THE DECLARATIONS\nResponsibility for the declarations lies:\na) on the family bulletin, with the head of the family; if the head is prevented, with the spouse, the eldest child or another person living in the household and able to take responsibility for the information;\nb) on the individual bulletin, with the person enumerated; [...]\nQUESTION 8 — Colour.\nThe colour Yellow applies only to persons of the yellow race (Japanese, Chinese, etc. and their descendants). [...]\nIn no case is the expression \"morena\" to be used as an answer.",
+        "10.7 — RESPONSIBILITY FOR THE DECLARATIONS\nResponsibility for the declarations lies:\na) on the family bulletin, with the head of the family; if the head is prevented from doing so, with the spouse, the eldest child or another person living in the household and able to take responsibility for the information;\nb) on the individual bulletin, with the person enumerated; [...]\nQUESTION 8 — Colour.\nThe colour Yellow applies only to persons of the yellow race (Japanese, Chinese, etc. and their descendants). [...]\nIn no case is the expression \"morena\" to be used as an answer.",
       provenance: {
         creator:
           "Instituto Brasileiro de Geografia e Estatística (IBGE), Conselho Nacional de Estatística, Serviço Nacional de Recenseamento",
@@ -86,7 +86,7 @@ export const saoPaulo: Chapter = {
       annotations: [
         {
           id: "sao-paulo-item-1-annotation-1",
-          text: "Section 10.7 makes the head of the family answer for everyone on the family bulletin. If the head is prevented, a spouse, the eldest child or another able resident answers instead. A head of family, including a person living alone, therefore answers for themself. So does a person enumerated on their own in a collective dwelling, who answers on the individual bulletin.",
+          text: "Section 10.7 makes the head of the family answer for everyone on the family bulletin. If the head is prevented from doing so, a spouse, the eldest child or another able resident answers instead. A head of family, including a person living alone, therefore answers for themself. So does a person enumerated on their own in a collective dwelling, who answers on the individual bulletin.",
         },
         {
           id: "sao-paulo-item-1-annotation-2",
@@ -140,7 +140,7 @@ export const saoPaulo: Chapter = {
       "The 1950 census did not tell enumerators to judge colour by sight. Its instructions placed responsibility for every answer on a declarant: the head of the family for everyone on the family bulletin, or the person themself on the individual bulletin. The colour question came with limits only on 'Amarela', reserved for people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants), and a bar on the answer 'morena'. Coders then matched the written word against the numbered list in their manual. The manual's cover notes that the Code includes many other words that may occur, according to the declarant's own understanding.",
     originalLang: "pt",
     quoteTranslation:
-      "\"Responsibility for the declarations lies: a) on the family bulletin, with the head of the family; if the head is prevented, with the spouse, the eldest child or another person living in the household and able to take responsibility for the information; b) on the individual bulletin, with the person enumerated; [...]\"",
+      "\"Responsibility for the declarations lies: a) on the family bulletin, with the head of the family; if the head is prevented from doing so, with the spouse, the eldest child or another person living in the household and able to take responsibility for the information; b) on the individual bulletin, with the person enumerated; [...]\"",
     cardFactsUsed: ["fact-2"],
   },
   outcome: {
