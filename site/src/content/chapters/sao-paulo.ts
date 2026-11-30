@@ -24,8 +24,8 @@ export const saoPaulo: Chapter = {
       evidence: "A declared word; no ancestry (beyond the 'Amarela' rule), standing or papers asked",
     },
     present: {
-      decides: "Whoever is interviewed: the person, another resident or a non-resident informant (August 2018 manual)",
-      evidence: "A declaration among five read-out options (August 2018 manual)",
+      decides: "Whoever is interviewed: the person, another resident or a non-resident informant (2016 and 2018 manuals)",
+      evidence: "A declaration among five read-out options (2016 and 2018 manuals)",
     },
   },
   contentNote:
@@ -184,11 +184,11 @@ export const saoPaulo: Chapter = {
       annotations: [
         {
           id: "sao-paulo-present-instrument-annotation-1",
-          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone. IBGE's core questionnaire, headed as current from the first quarter of 2018, asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020.",
+          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone from 17 March 2020, according to IBGE's note of 6 August 2020. IBGE's core questionnaire headed '2018 (1 Trimestre) – Atual' ('2018 (first quarter) – current') asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020.",
         },
         {
           id: "sao-paulo-present-instrument-annotation-2",
-          text: "This August 2018 edition is the latest edition from before 2020 found in IBGE's library. No edition dated between August 2018 and June 2022, and no separate instructions for telephone interviews, were found there, so which instructions interviewers used in 2020 is not confirmed. In the transcription, a vertical bar marks the break between the option and description columns of the manual's table.",
+          text: "This August 2018 edition is the latest edition from before 2020 found in IBGE's library. No edition dated between August 2018 and June 2022 was found there. IBGE's survey page, as archived through 2020, listed the October 2016 edition as the interview manual, and it linked this August 2018 edition by May 2021. The two editions give the same instruction on colour or race, except that only the 2018 edition adds the note on 'Amarela'. No IBGE instructions for telephone interviews were found, so the edition interviewers used in 2020 is not confirmed. In the transcription, a vertical bar marks the break between the option and description columns of the manual's table.",
         },
       ],
       gapNote: null,
@@ -198,7 +198,7 @@ export const saoPaulo: Chapter = {
         "\"A cor ou raça dos moradores deve ser determinada pelo próprio entrevistado, sem qualquer influência do entrevistador, mesmo que este discorde das informações declaradas.\"",
       citation: manual2018 + ", 61, " + manual2018Url + ", " + accessed,
       explanation:
-        "IBGE's continuous household survey asks for colour or race as a declaration. The August 2018 edition of the interviewer's manual says to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. In that edition each option is defined by what the person declares. Only 'Amarela' carries a note on origin, and 'Indígena' has a note that it applies on and off indigenous lands. The same edition also has the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
+        "IBGE's continuous household survey asks for colour or race as a declaration. IBGE's 2016 and 2018 manuals for interviewers say to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. In both editions each option is defined by what the person declares. Only 'Amarela' carries a note on origin, and 'Indígena' has a note that it applies on and off indigenous lands. Both editions also have the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
       originalLang: "pt",
       quoteTranslation:
         "\"The colour or race of the residents must be determined by the person interviewed, without any influence from the interviewer, even if the interviewer disagrees with the information declared.\"",
@@ -207,7 +207,7 @@ export const saoPaulo: Chapter = {
     outcome: {
       level: "moderate",
       text:
-        "Under the August 2018 manual, the procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. The person's own description is only the starting point. When asked, the person says 'mixed', but this is not one of the five options. To be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'. The August 2018 manual gives no rule for an answer outside the five options, and it does not let the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. The other three facts on the card play no part. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, standing among neighbours or documents.",
+        "Under IBGE's 2016 and 2018 manuals, the procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. The person's own description is only the starting point. When asked, the person says 'mixed', but this is not one of the five options. To be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'. Neither manual gives a rule for an answer outside the five options, and neither lets the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. The other three facts on the card play no part. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, standing among neighbours or documents.",
       confidence:
         "Moderate. The procedure is stated plainly, but which of the five options the person would choose cannot be read from the card. Which edition of the manual governed interviews in 2020 was not confirmed, and the card does not say who would answer.",
       citation:
@@ -220,6 +220,6 @@ export const saoPaulo: Chapter = {
         accessed,
     },
     reflection:
-      "In 1950 the official question in São Paulo was answered with a word supplied by a declarant, often the head of the family. By 2020, under the August 2018 manual, the answer was a choice among five read-out options, made by the person or another informant. At both dates the state asked for a declaration rather than evidence. Apart from the rule on 'Amarela', neither instruction asks about ancestry, neighbours or papers, so the other three facts on the card stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word, which could be one such as 'Mestiço', against a numbered list after the interview. In 2020 the sorting happens during the interview itself, because whoever answers must fit 'mixed' into one of the five listed categories.",
+      "In 1950 the official question in São Paulo was answered with a word supplied by a declarant, often the head of the family. By 2020, as IBGE's 2016 and 2018 manuals describe it, the answer was a choice among five read-out options, made by the person or another informant. At both dates the state asked for a declaration rather than evidence. Apart from the rule on 'Amarela', neither instruction asks about ancestry, neighbours or papers, so the other three facts on the card stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word, which could be one such as 'Mestiço', against a numbered list after the interview. In 2020 the sorting happens during the interview itself, because whoever answers must fit 'mixed' into one of the five listed categories.",
   },
 };

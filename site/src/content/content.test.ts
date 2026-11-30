@@ -105,8 +105,8 @@ describe("chapters", () => {
         "A declarant, often the head of the family; a coder then matches the word against a list",
         "A declared word; no ancestry (beyond the 'Amarela' rule), standing or papers asked",
         "moderate",
-        "Whoever is interviewed: the person, another resident or a non-resident informant (August 2018 manual)",
-        "A declaration among five read-out options (August 2018 manual)",
+        "Whoever is interviewed: the person, another resident or a non-resident informant (2016 and 2018 manuals)",
+        "A declaration among five read-out options (2016 and 2018 manuals)",
       ],
       [
         "johannesburg",
