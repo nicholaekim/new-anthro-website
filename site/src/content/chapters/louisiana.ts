@@ -120,7 +120,7 @@ export const louisiana: Chapter = {
         },
         {
           id: "louisiana-item-2-annotation-2",
-          text: "The case was a prosecution under Act No. 87 of 1908, which used the words “negro or black race”. The court affirmed an acquittal, setting those words apart from “colored,” which it read as reaching any traceable African ancestry.",
+          text: "The case was a prosecution under Act No. 87 of 1908, which used the words “negro or black race”; the court affirmed an acquittal, setting those words apart from “colored,” which it read as reaching any traceable African ancestry.",
         },
       ],
       gapNote: null,
@@ -131,13 +131,13 @@ export const louisiana: Chapter = {
       "A person of mixed white and Negro blood should be returned as a Negro, no matter how small the percentage of Negro blood.",
     citation: ipumsCitation,
     explanation:
-      "The 1930 instructions speak to the enumerator, who wrote the race entry. These paragraphs give the person being counted no part in it. Paragraph 151 made ancestry the test for a person “of mixed white and Negro blood” and fixed the answer in advance, so that any share at all led to “Neg.” Paragraphs 151 and 152 show that the instructions could give weight to how a community regarded someone, but only where the category they call “Indian” was involved, and never for this mixture. Louisiana’s Supreme Court read the state’s word “colored” the same way, as covering anyone whose African ancestry was “traceable.” The paragraphs do not say how the enumerator was to learn a person’s ancestry.",
+      "The 1930 instructions speak to the enumerator, who wrote the race entry. These paragraphs give the person being counted no part in it. Paragraph 151 made ancestry the test for a person “of mixed white and Negro blood” and fixed the answer in advance: any share at all led to “Neg.” Paragraphs 151 and 152 show that the instructions could give weight to how a community regarded someone, but only where the category they call “Indian” was involved, and never for this mixture. Louisiana’s Supreme Court read the state’s word “colored” the same way, as covering anyone whose African ancestry was “traceable.” The paragraphs do not say how the enumerator was to learn a person’s ancestry.",
     quoteTranslation: null,
     cardFactsUsed: ["fact-1"],
   },
   outcome: {
     level: "high",
-    text: "The ancestry on paper settles the answer. One of four grandparents was recorded as of African descent, so under paragraph 151 the person is “of mixed white and Negro blood,” and such a person “should be returned as a Negro, no matter how small the percentage of Negro blood.” The enumerator would write “Neg” in column 12. The rule has no place for the person’s own word, “mixed”, or for their standing among neighbours, so neither counts. The birth certificate offers no race entry to consult. These paragraphs do not say how the enumerator was to learn of the grandparent.",
+    text: "The ancestry on paper settles the answer. One of four grandparents was recorded as of African descent, so under paragraph 151 the person is “of mixed white and Negro blood,” and such a person “should be returned as a Negro, no matter how small the percentage of Negro blood.” The enumerator would write “Neg” in column 12. The rule has no place for the word “mixed” or for standing among neighbours, so neither counts. The birth certificate offers no race entry to consult. These paragraphs do not say how the enumerator was to learn of the grandparent.",
     confidence:
       "High. Paragraph 151 names this mixture in so many words. The only open point is whether the enumerator knew of the grandparent, and the card cannot settle that.",
     citation: ipumsCitation,
@@ -193,6 +193,6 @@ export const louisiana: Chapter = {
       citation: censusRaceCitation,
     },
     reflection:
-      "In 1930 the census taker wrote the race entry. By 2020 the respondent did. Paragraph 151 told the enumerator to record a person “of mixed white and Negro blood” as “Neg,” whatever the share, and Louisiana’s Supreme Court read the state’s word “colored” the same way. Only ancestry counted, and the person’s own description and standing among neighbours had no bearing. In 2020 the Census Bureau says the answer rests on self-identification and allows more than one box, so the person can write in the word “mixed” as their answer, though the Bureau then classifies what is written. Yet the state still asks the question and still sorts every answer into a fixed list of categories. The grandparent on paper now matters only if the person chooses to report it.",
+      "Between 1930 and 2020 the decision moved from the census taker to the respondent. In 1930 paragraph 151 told the enumerator to record a person “of mixed white and Negro blood” as “Neg,” whatever the share, and Louisiana’s Supreme Court read the state’s word “colored” the same way. Only ancestry counted, and the person’s own description and standing among neighbours had no bearing. In 2020 the Census Bureau says the answer rests on self-identification and allows more than one box, so the person can write in the word “mixed” as their answer, though the Bureau then classifies what is written. Yet the state still asks the question and still sorts every answer into a fixed list of categories. The grandparent on paper now matters only if the person chooses to report it.",
   },
 };

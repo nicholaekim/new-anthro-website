@@ -143,7 +143,7 @@ export const tobique: Chapter = {
       LAC_1952 +
       ", accessed 26 November 2026.",
     explanation:
-      "In 1960 the Act defined an \"Indian\" by registration itself. A person was one in law if registered or entitled to be registered. The decision lay with the Registrar, an officer of the federal Department, who added or deleted names using the tests in sections 11 and 12. Those tests turned on recorded descent through men, band membership and marriage, not on how a person or a community described them. Under section 9 a protest against an addition or deletion went first to the Registrar. The Registrar's decision could then be referred to a judge for review, and the 1956 amendment allowed only one such reference. Parliament set the criteria themselves.",
+      "In 1960 the Act defined an \"Indian\" by registration itself. A person was one in law if registered or entitled to be registered. The decision lay with the Registrar, an officer of the federal Department, who added or deleted names using the tests in sections 11 and 12. Those tests turned on recorded descent through men, band membership and marriage, not on how a person or a community described them. Under section 9 a protest against an addition or deletion went first to the Registrar. The Registrar's decision could then be referred to a judge for review, and the 1956 amendment allowed only one such reference. The criteria themselves were set by Parliament.",
     quoteTranslation: null,
     cardFactsUsed: [],
   },
@@ -206,6 +206,6 @@ export const tobique: Chapter = {
     },
     outcome: null,
     reflection:
-      "In both 1960 and 2020 a federal Registrar made the decision, applying tests written by Parliament and recording the result in one Indian Register. The content of the tests changed. The 1950s provisions traced entitlement through men. They also made a woman who married a man outside the Act's definition not entitled to be registered. Section 6 in 2020 counts descent through either parent, and it treats removal under that marriage rule as a ground for entitlement. The evidence changed as well. Where an ancestor is unknown or unstated, the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour. At both dates the Act, rather than the community, defines who is an \"Indian\" in law, although a band may now set its own membership rules under section 10.",
+      "Between 1960 and 2020 the decision stayed in the same place: a federal Registrar applying tests written by Parliament and recording the result in one Indian Register. The content of the tests changed. The 1950s provisions traced entitlement through men and made a woman who married a man outside the Act's definition not entitled to be registered. Section 6 in 2020 counts descent through either parent, and it treats removal under that marriage rule as a ground for entitlement. The evidence changed as well. Where an ancestor is unknown or unstated, the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour. What did not change is that the Act, rather than the community, defines who is an \"Indian\" in law, although a band may now set its own membership rules under section 10.",
   },
 };
