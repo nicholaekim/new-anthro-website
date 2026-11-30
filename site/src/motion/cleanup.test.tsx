@@ -1,6 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MOTION_QUERY } from "@/motion/room";
 import { chapters, person } from "@/content";
 
 // The real chapter pages, in full motion at the breakpoint: every pin, scrub and section reveal is
@@ -27,7 +28,7 @@ function wideWindow() {
     (media: string) =>
       ({
         media,
-        matches: media.includes("min-width: 1024px"),
+        matches: media === MOTION_QUERY,
         onchange: null,
         addEventListener: () => {},
         removeEventListener: () => {},

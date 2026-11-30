@@ -7,6 +7,7 @@ import type { Era } from "@/content/types";
 import { eraFromProgress, progressFromYear, scrollForProgress, scrollTargetForEra, yearFromProgress } from "./era";
 import { gsap, HOUSE_EASE, MOTION_QUERY, pinStart, ScrollTrigger, useGSAP } from "./gsap";
 import { useMotionMode } from "./MotionProvider";
+import { usePinsFit } from "./usePinsFit";
 
 const ERAS: readonly Era[] = ["historical", "present"];
 
@@ -72,6 +73,8 @@ export function ChangeOfDateMotion({
 }) {
   const { mode, ready } = useMotionMode();
   const enhanced = ready;
+  // The room for the pin, in the reader's text size (room.ts): with large text the stage stays unpinned.
+  const fits = usePinsFit();
   const wrapper = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const date = useRef<HTMLParagraphElement>(null);
@@ -128,7 +131,7 @@ export function ChangeOfDateMotion({
       const mm = gsap.matchMedia(el);
       context.ignore(() =>
         mm.add({ all: "all", wide: MOTION_QUERY }, (media) => {
-          const pinned = mode === "full" && !!media.conditions?.wide;
+          const pinned = mode === "full" && !!media.conditions?.wide && fits;
           if (pinned) {
             // The scroll position sets the value from here on; it starts from the historical date.
             apply(0);
@@ -174,7 +177,7 @@ export function ChangeOfDateMotion({
         }),
       );
     },
-    { scope: wrapper, dependencies: [mode, enhanced], revertOnUpdate: true },
+    { scope: wrapper, dependencies: [mode, enhanced, fits], revertOnUpdate: true },
   );
 
   // In full motion the panel coming into view rises a little and fades in; the other is hidden at once.
