@@ -368,13 +368,34 @@ describe("loading the page", () => {
 });
 
 describe("double-click", () => {
+  // A real double-click on the image area: two presses there, then the dblclick.
+  const doubleClick = (area: Element) => {
+    for (let i = 0; i < 2; i++) {
+      fireEvent.pointerDown(area, { pointerId: 1, pointerType: "mouse", button: 0, clientX: 200, clientY: 150 });
+      fireEvent.pointerUp(area, { pointerId: 1, pointerType: "mouse", button: 0, clientX: 200, clientY: 150 });
+    }
+    fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
+  };
+
   it("zooms in about the point clicked, and back to the whole page at the largest zoom", async () => {
     const { area, page } = await openViewer();
-    fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
+    doubleClick(area);
     expect(numbers(page()).scale).toBe(2);
-    for (let i = 0; i < 2; i++) fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
+    for (let i = 0; i < 2; i++) doubleClick(area);
     expect(numbers(page()).scale).toBe(8);
+    doubleClick(area);
+    expect(page()).toBe(WHOLE);
+  });
+
+  it("does not zoom for a dblclick whose first click opened the close view (one press on the image area)", async () => {
+    const { area, page, dialog } = await openViewer();
+    fireEvent.pointerDown(area, { pointerId: 1, pointerType: "mouse", button: 0, clientX: 200, clientY: 150 });
+    fireEvent.pointerUp(area, { pointerId: 1, pointerType: "mouse", button: 0, clientX: 200, clientY: 150 });
     fireEvent.doubleClick(area, { clientX: 200, clientY: 150 });
     expect(page()).toBe(WHOLE);
+    expect(within(dialog).getByRole("group", { name: "Zoom" })).not.toHaveTextContent(/Zoom \d+ percent/);
+    // A real double-click after it still zooms.
+    doubleClick(area);
+    expect(numbers(page()).scale).toBe(2);
   });
 });

@@ -35,6 +35,8 @@ describe("NavMenu", () => {
 
   // At 320 by 568 with 200% text the panel ran 200px past the window, sideways and below, with
   // nothing to scroll: its least width now gives way to the window's, and it scrolls inside.
+  // jsdom has no layout, so this only guards that the limits are present; the real check, that the
+  // panel stays on screen at 320 by 568 with 200% text, is the browser sweep recorded in the README.
   it("keeps its panel within the window, scrolling inside it", () => {
     const { container } = render(<NavMenu links={menuLinks} />);
     const panel = container.querySelector('nav[aria-label="Site"]');

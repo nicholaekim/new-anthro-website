@@ -221,9 +221,12 @@ export function ViewerStage({
   // that follows a drag lands on the viewport, not on an outline.
   const pointers = useRef(new Map<number, Point>());
   const dragging = useRef(false);
+  // Presses on the image area since the close view opened (the stage is new each time it opens).
+  const presses = useRef(0);
   const local = (e: PointerEvent<HTMLDivElement>) => inside(e.currentTarget, e);
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    presses.current += 1;
     stopTween();
     pointers.current.set(e.pointerId, local(e));
     if (pointers.current.size === 1) dragging.current = false;
@@ -271,10 +274,12 @@ export function ViewerStage({
   };
 
   // A double-click (not on an outline: that chooses it) zooms in about the point; at the
-  // largest zoom it goes back to the whole page.
+  // largest zoom it goes back to the whole page. Only after two presses here: a double-click on a
+  // page image opens the close view with its first click, and the browser fires the dblclick on
+  // the image area that its second lands on; the page must still open at its first view.
   const onDoubleClick = (e: MouseEvent<HTMLDivElement>) => {
     const l = layoutRef.current;
-    if (!l || (e.target as Element).closest("[data-highlight]")) return;
+    if (!l || presses.current < 2 || (e.target as Element).closest("[data-highlight]")) return;
     const view =
       l.view.scale >= MAX_SCALE - 1e-6
         ? wholePage(l.content, l.viewport)

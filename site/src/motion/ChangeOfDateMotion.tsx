@@ -289,7 +289,10 @@ export function ChangeOfDateMotion({
         {enhanced && (
           <EraSwitch from={from} to={to} year={year} eraInView={eraInView} onYear={onYear} onEra={onEra} />
         )}
-        {/* data-enter: the stage rises in as the section enters, in full motion (SectionReveals). */}
+        {/* data-enter: in full motion below 1024px the stage enters with the section (SectionReveals:
+            it fades in, and rises too where it holds no scan). From 1024px the section is pinned and
+            the stage is display: contents (globals.css), with no box of its own, so its entrance is
+            dropped: nothing of it shows and nothing is left hidden. */}
         <div ref={stage} data-stage data-swap={swap ? "" : undefined} data-enter className="flex flex-col gap-14">
           {ERAS.map((era) => {
             const hidden = enhanced && era !== eraInView;

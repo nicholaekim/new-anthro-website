@@ -63,8 +63,11 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
             // The close view is a dialog in the top layer: its controls are placed by the view,
             // not by the pin, so focus inside it must not move the page behind it.
             if (focused.closest("dialog")) return;
-            // Nor does focus the close view gives back as it closes: the page stays put.
+            // Nor does focus the close view gives back as it closes: the page stays put. The browser
+            // returns focus to the opener itself before the dialog's close event, unmarked, so
+            // focus that comes from inside a dialog is left alone too.
             if (isQuietFocus(focused)) return;
+            if (event.relatedTarget instanceof Element && event.relatedTarget.closest("dialog")) return;
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
               const st = tl.scrollTrigger;
