@@ -3,9 +3,12 @@ import { COMPACT_QUERY, MOTION_QUERY, pinsFit, ROOM_ATTR, roomFor, SHORT_QUERY, 
 
 // The motion layer's side of room.ts (kept apart from it: the root layout, a server component,
 // imports room.ts for its inline scripts).
-function measure(): string {
-  const media = (query: string) => typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+// The room measured here, as the head script measures it: where matchMedia is missing the media
+// queries set no limit (the script's catch), so the measure alone decides.
+export function measureRoom(): string {
   const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  if (typeof window.matchMedia !== "function") return roomFor(window.innerWidth, window.innerHeight, root);
+  const media = (query: string) => window.matchMedia(query).matches;
   return roomFor(window.innerWidth, window.innerHeight, root, {
     wide: media(MOTION_QUERY),
     xl: media(XL_QUERY),
@@ -14,6 +17,8 @@ function measure(): string {
   });
 }
 
+// The attribute's observer is enough wherever the head script runs (it measures on resize); the
+// resize listener is for the page without the attribute, where the hook measures for itself.
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: [ROOM_ATTR] });
@@ -25,7 +30,7 @@ function subscribe(onChange: () => void) {
 }
 
 // The attribute the inline script keeps; measured here only where it is missing (the tests).
-const snapshot = () => document.documentElement.getAttribute(ROOM_ATTR) ?? measure();
+const snapshot = () => document.documentElement.getAttribute(ROOM_ATTR) ?? measureRoom();
 
 // Whether the pinned layouts fit, from the same attribute the CSS reads. On the server, and in
 // the first render, nothing pins.

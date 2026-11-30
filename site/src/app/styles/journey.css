@@ -95,16 +95,20 @@ body > header > details > summary {
 }
 /* On a chapter page narrower than lg, the chapter's position ("Chapter 1 of 4", PlaceDateTag)
    sits at the right end of the header's rows: the controls keep clear of it, and wrap before
-   they reach it. Its width is about 6.8rem (2.7rem for "1 of 4", under 360px or compact) and
+   they reach it. Its width is about 6.8rem (2.7rem for "1 of 4", under 370px) and
    0.5rem from the edge; rem follows every way text is enlarged, so the room grows with it. */
 body:has([data-chapter-position]) > header {
   @variant max-lg {
     padding-right: 7.3rem;
   }
-  @media (max-width: 359.98px) {
+  @media (max-width: 369.98px) {
     padding-right: 3.25rem;
   }
-  @variant compact {
-    padding-right: 3.25rem;
+  /* In flow (short or compact, room.ts) the position is in the page under the header, so the
+     header keeps no room for it. */
+  @variant max-lg {
+    @variant flow {
+      padding-right: 0.5rem;
+    }
   }
 }

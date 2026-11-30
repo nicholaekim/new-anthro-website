@@ -23,9 +23,11 @@
   --color-reserved: #c2410c; /* only the outcome mark in beat 5 */
   --color-interface: #b8a47a; /* navigation, ticks, focus ring: old brass; never the reserved colour */
   --color-interface-deep: #6b5a32; /* the same neutral, deep enough for a focus ring on paper */
-  /* The one breakpoint, 64em, as MOTION_QUERY in src/motion/room.ts. The lg variant below
-     replaces Tailwind's own. */
-  --breakpoint-lg: 64em;
+  /* The one breakpoint, 64em, as MOTION_QUERY in src/motion/room.ts (rem and em are the same
+     length in a media query). The lg variant below replaces Tailwind's own; the value here is in
+     rem like sm and md so Tailwind can order them: in em, every lg rule came before the sm and md
+     rules and lost to them at 1024px and wider (the close view's height, its heading's size). */
+  --breakpoint-lg: 64rem;
 }
 
 /* The room the window has in the reader's own text size (src/motion/room.ts). The inline script
@@ -369,16 +371,6 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
   @media not all and (min-width: 64em) {
     :root:not([data-room]) {
       scroll-padding-top: calc(var(--header-h, 3.75rem) + 3.25rem);
-    }
-  }
-}
-/* Compact: the tag (PlaceDateTag) moves down a row, below the person card button (a 24px
-   target, 44px on touch, or a line of its text where that is taller), so the two never overlap. */
-body:has(button[popovertarget="person-card-panel"]) [data-place-date-tag] {
-  @variant compact {
-    margin-top: calc(max(24px, 1rem) + 0.25rem);
-    @media (pointer: coarse) {
-      margin-top: calc(44px + 0.25rem);
     }
   }
 }

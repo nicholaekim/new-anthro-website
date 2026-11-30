@@ -12,9 +12,10 @@ import { useActiveBeat } from "./StoryProgress";
 // header's controls are at the left), so below the breakpoint the position is as tall as the header
 // (--header-h, measured in the root layout: 2.5rem, 3.75rem on touch, more where large text wraps
 // the header's controls, which keep clear of it: journey.css) and the tag follows 0.25rem below.
-// With large text in a narrow window (compact, room.ts) the tag takes a row of its own under the
-// person card button, which would otherwise share its row; in a short or compact window both scroll with the
-// page (absolute, at the top of the page, rather than fixed).
+// In a short or compact window (flow, room.ts) it is not fixed: it is placed in the page, first
+// (order), on its own row under the header and the person card button, so it never depends on the
+// header's measured height and cannot cover the header, its open menu or the button, scripts or
+// not.
 
 export function PlaceDateTag({
   place,
@@ -31,13 +32,13 @@ export function PlaceDateTag({
   const present = activeBeat !== null && (activeBeat >= 7 || (activeBeat === 6 && eraInView === "present"));
   return (
     // A named landmark, so its text is not loose outside every landmark (axe: region).
-    <aside aria-label="Where you are" className="pointer-events-none fixed right-2 top-0 z-30 flow:absolute flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:gap-3">
+    <aside aria-label="Where you are" className="pointer-events-none fixed right-2 top-0 z-30 flow:static flow:-order-1 flow:col-span-full flow:px-2 flow:pt-1 flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:gap-3">
       {position && (
-        // Below 360px wide, or with large text in a narrow window (compact), "Chapter" is read but not
+        // Below 370px wide (a 360px phone has no room for "Chapter" beside the header's controls), or with large text in a narrow window (compact), "Chapter" is read but not
         // shown, so the row keeps room for the header's controls.
-        <p data-chapter-position className="caps soft flex h-[var(--header-h,2.5rem)] items-center whitespace-nowrap [--caps-track:0.06em] pointer-coarse:h-[var(--header-h,3.75rem)] lg:h-auto">
+        <p data-chapter-position className="caps soft flex h-[var(--header-h,2.5rem)] items-center whitespace-nowrap [--caps-track:0.06em] pointer-coarse:h-[var(--header-h,3.75rem)] flow:h-auto lg:h-auto">
           <span>
-            <span className="max-[359.98px]:sr-only compact:sr-only">Chapter </span>
+            <span className="max-[369.98px]:sr-only compact:sr-only">Chapter </span>
             {position.number} of {position.count}
           </span>
         </p>

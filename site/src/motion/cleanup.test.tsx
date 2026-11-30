@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MOTION_QUERY } from "@/motion/room";
@@ -19,7 +19,10 @@ vi.mock("gsap/SplitText", () => {
 });
 
 beforeEach(() => sessionStorage.clear());
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  document.documentElement.removeAttribute("data-room");
+});
 
 // jsdom matches no media query; here the window is wide (the motion query) and nothing asks for
 // reduced motion, as in EraSwitch.test.tsx.
@@ -127,6 +130,41 @@ describe("motion clean-up on the real chapter pages", () => {
     // No pin spacer is left around a section, and nothing a tween wrote is left inline.
     for (const section of container.querySelectorAll("section[data-beat]")) expect(section.parentElement?.tagName).toBe("MAIN");
     expect(leftoverStyles(container)).toEqual([]);
+  });
+
+  // The room changes without Motion changing: data-room on <html> (room.ts) loses "pins", as when
+  // large text or a short window leaves no room for them. Both pins must be taken down at once.
+  it.each(chapters.map((c) => c.slug))("%s: takes the pins down when data-room loses its room for them", async (slug) => {
+    const { container, ScrollTrigger, chapter } = await renderFull(slug);
+    expectPins(container, ScrollTrigger.getAll());
+    const pinTriggers = () =>
+      ScrollTrigger.getAll().filter((t) => t.vars.pin && ["2", "6"].some((b) => container.querySelector(`section[data-beat="${b}"]`)?.contains(t.trigger ?? null)));
+    expect(pinTriggers().length).toBeGreaterThan(0);
+    const range = container.querySelector<HTMLInputElement>('section[data-beat="6"] [data-era-control] input');
+    // Beat 6 moved on to 2020 before the room changes.
+    if (range) fireEvent.change(range, { target: { value: String(chapter.presentYear) } });
+
+    await act(async () => {
+      document.documentElement.setAttribute("data-room", "wide tall");
+      await twoFrames();
+    });
+
+    expect(pinTriggers()).toEqual([]);
+    expect(container.querySelectorAll("[data-pinned], .pin-spacer")).toHaveLength(0);
+    // Nothing the pins wrote is left inline on the wrappers they held or the drifting type (the
+    // stage's own entrance, a section reveal, is not a pin's).
+    const pinned = [
+      container.querySelector('section[data-beat="2"] [data-place-figures]')?.parentElement,
+      ...container.querySelectorAll('section[data-beat="2"] [data-depth]'),
+      container.querySelector("[data-change-of-date]"),
+    ].filter((el): el is Element => !!el);
+    expect(pinned.length).toBeGreaterThan(0);
+    for (const el of pinned) expect(el.getAttribute("style"), el.outerHTML.slice(0, 60)).toBeNull();
+    if (range) {
+      // Leaving the pin returns beat 6 to the historical date.
+      expect(range.value).toBe(String(chapter.historicalYear));
+      expect(container.querySelector("[data-date-indicator]")).toHaveTextContent(String(chapter.historicalYear));
+    }
   });
 
   it("leaves no style attribute on the person card's bars once their emphasis has drawn, nor after Motion is turned off", async () => {

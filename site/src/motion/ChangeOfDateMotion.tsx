@@ -145,6 +145,8 @@ export function ChangeOfDateMotion({
                 start: pinStart,
                 end: "+=150%",
                 scrub: 0.6,
+                // Measured before the section entrances below, as beat 2's pin (PlacePhotographMotion).
+                refreshPriority: 1,
                 onUpdate: follow,
                 onRefresh: follow,
               },

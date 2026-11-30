@@ -13,7 +13,7 @@ import {
   XL_QUERY,
   type RoomMedia,
 } from "./room";
-import { usePinsFit } from "./usePinsFit";
+import { measureRoom, usePinsFit } from "./usePinsFit";
 
 afterEach(() => document.documentElement.removeAttribute(ROOM_ATTR));
 
@@ -63,6 +63,20 @@ describe("roomFor: the room measured in the reader's text size", () => {
   it("treats a root font size it cannot read as the default 16px", () => {
     expect(roomFor(1024, 768, Number.NaN)).toBe("wide pins tall");
     expect(roomFor(1024, 768, 0)).toBe("wide pins tall");
+  });
+});
+
+describe("roomFor: a short window's memory", () => {
+  it("becomes short under 20em but is tall again only from 24em, so an address bar cannot toggle it", () => {
+    const short = roomFor(568, 300, 16);
+    expect(short).toBe("narrow short");
+    // 340px (21.25em) after the bar hides: still short, as it was.
+    expect(roomFor(568, 340, 16, undefined, short)).toBe("narrow short");
+    expect(roomFor(568, 383, 16, undefined, short)).toBe("narrow short");
+    expect(roomFor(568, 384, 16, undefined, short)).toBe("narrow tall");
+    // Tall stays tall down to 20em.
+    expect(roomFor(568, 324, 16, undefined, "narrow tall")).toBe("narrow tall");
+    expect(roomFor(568, 319, 16, undefined, "narrow tall")).toBe("narrow short");
   });
 });
 
@@ -155,22 +169,44 @@ describe("roomScript, the inline script that keeps data-room on <html>", () => {
     page.set({ width: 320, height: 256 });
     page.fire("DOMContentLoaded");
     expect(page.room()).toBe("narrow short");
+    // Remembers being short as roomFor does: 340px is still short, 384px tall again.
+    page.set({ width: 568, height: 340 });
+    page.fire("resize");
+    expect(page.room()).toBe(roomFor(568, 340, 16, undefined, "narrow short"));
+    expect(page.room()).toBe("narrow short");
+    page.set({ height: 384 });
+    page.fire("resize");
+    expect(page.room()).toBe("narrow tall");
+    page.set({ height: 340 });
+    page.fire("resize");
+    expect(page.room()).toBe("narrow tall");
   });
 });
 
 describe("headerScript", () => {
+  afterEach(() => {
+    document.body.replaceChildren();
+    document.documentElement.style.removeProperty("--header-h");
+  });
+
+  // Runs the script against the real document: a header with something else after it, as when
+  // another element is ever placed between the header and the script.
+  function runAfterHeader(between: boolean) {
+    const header = document.createElement("header");
+    header.getBoundingClientRect = () => ({ height: 72 }) as DOMRect;
+    document.body.append(header);
+    if (between) document.body.append(document.createElement("div"));
+    new Function(headerScript())();
+  }
+
   it("writes the header's height to --header-h on <html>", () => {
-    const props = new Map<string, string>();
-    const header = { getBoundingClientRect: () => ({ height: 72 }) };
-    const win = {
-      document: {
-        currentScript: { previousElementSibling: header },
-        documentElement: { style: { setProperty: (name: string, value: string) => props.set(name, value) } },
-      },
-      ResizeObserver: undefined,
-    };
-    new Function("win", `with (win) { ${headerScript()} }`)(win);
-    expect(props.get("--header-h")).toBe("72px");
+    runAfterHeader(false);
+    expect(document.documentElement.style.getPropertyValue("--header-h")).toBe("72px");
+  });
+
+  it("finds the header as body > header even when another element sits between it and the script", () => {
+    runAfterHeader(true);
+    expect(document.documentElement.style.getPropertyValue("--header-h")).toBe("72px");
   });
 });
 
@@ -190,5 +226,20 @@ describe("usePinsFit", () => {
   it("without the attribute, measures the window as the script would (jsdom matches no media query: nothing pins)", () => {
     const { result } = renderHook(() => usePinsFit());
     expect(result.current).toBe(false);
+  });
+
+  it("without matchMedia, sets no limit from the media queries, as the head script does", () => {
+    const original = window.matchMedia;
+    // @ts-expect-error: a browser without matchMedia
+    delete window.matchMedia;
+    try {
+      // jsdom's window is 1024 by 768 at a 16px root: the measure alone says wide, with room for pins.
+      expect(measureRoom()).toBe(roomFor(window.innerWidth, window.innerHeight, 16));
+      const { result } = renderHook(() => usePinsFit());
+      expect(result.current).toBe(pinsFit(roomFor(window.innerWidth, window.innerHeight, 16)));
+      expect(result.current).toBe(true);
+    } finally {
+      window.matchMedia = original;
+    }
   });
 });

@@ -48,8 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
             {/* The hairline is a shadow, so the header keeps its 2.5rem (3.75rem on touch) height. With
                 large text its controls wrap onto more rows, between controls, never inside one
-                (journey.css); in a short or compact window (room.ts) it scrolls with the page. */}
-            <header className="sticky top-0 z-20 flex flex-wrap items-center gap-x-2 gap-y-1 bg-raised px-2 py-2 text-sm text-paper shadow-[0_1px_0_var(--color-rule)] flow:static lg:px-4">
+                (journey.css); in a short or compact window (room.ts) it scrolls with the page, still
+                positioned, so it stays above the page while its menu is open (journey.css). */}
+            <header className="sticky top-0 z-20 flex flex-wrap items-center gap-x-2 gap-y-1 bg-raised px-2 py-2 text-sm text-paper shadow-[0_1px_0_var(--color-rule)] flow:relative lg:px-4">
               <NavMenu links={navLinks(chapters)} />
               <RestartButton />
               <MotionSwitch />

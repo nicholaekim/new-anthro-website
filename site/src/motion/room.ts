@@ -24,6 +24,11 @@
 export const WIDE_EM = 64;
 export const XL_EM = 80;
 export const SHORT_EM = 20;
+// Once short, the window is tall again only from this height: a phone's address bar showing and
+// hiding (about 56px, 3.5em at the default size) changes the height by less than the gap, so
+// scrolling never toggles the fixed parts on and off (at 568 by 316 and 324 that moved the text
+// 77px each time). Without scripts the media query has no such memory.
+export const TALL_AGAIN_EM = 24;
 export const COMPACT_EM = 18;
 export const PIN_EM = 46;
 export const PIN_XL_EM = 49;
@@ -42,14 +47,16 @@ const OPEN: RoomMedia = { wide: true, xl: true, short: false, compact: false };
 
 // The room as space-separated words: "wide" or "narrow", "xl" and "pins" when they apply,
 // "short" or "tall", "compact" when it applies. Wide needs the media query and the measure both.
-export function roomFor(width: number, height: number, rootFontSize: number, media: RoomMedia = OPEN): string {
+// previous: the room as it was (the attribute), for the short window's memory (TALL_AGAIN_EM).
+export function roomFor(width: number, height: number, rootFontSize: number, media: RoomMedia = OPEN, previous = ""): string {
   const ems = (px: number) => px / (rootFontSize > 0 ? rootFontSize : 16);
   const wide = media.wide && ems(width) >= WIDE_EM;
   const xl = media.xl && ems(width) >= XL_EM;
   const words = [wide ? "wide" : "narrow"];
   if (xl) words.push("xl");
   if (wide && ems(height) >= (xl ? PIN_XL_EM : PIN_EM)) words.push("pins");
-  words.push(media.short || ems(height) < SHORT_EM ? "short" : "tall");
+  const wasShort = previous.split(" ").includes("short");
+  words.push(media.short || ems(height) < (wasShort ? TALL_AGAIN_EM : SHORT_EM) ? "short" : "tall");
   if (media.compact || ems(width) < COMPACT_EM) words.push("compact");
   return words.join(" ");
 }
@@ -65,13 +72,14 @@ export function pinsFit(room: string): boolean {
 // added late).
 export function roomScript(): string {
   const q = JSON.stringify([MOTION_QUERY, XL_QUERY, SHORT_QUERY, COMPACT_QUERY]);
-  return `(function(){try{var d=document.documentElement,q=${q};function m(i){try{return matchMedia(q[i]).matches}catch(e){return i<2}}function u(){var r=parseFloat(getComputedStyle(d).fontSize);if(!(r>0))r=16;var w=innerWidth/r,h=innerHeight/r,W=m(0)&&w>=${WIDE_EM},X=m(1)&&w>=${XL_EM},t=[W?"wide":"narrow"];if(X)t.push("xl");if(W&&h>=(X?${PIN_XL_EM}:${PIN_EM}))t.push("pins");t.push(m(2)||h<${SHORT_EM}?"short":"tall");if(m(3)||w<${COMPACT_EM})t.push("compact");t=t.join(" ");if(d.getAttribute(${JSON.stringify(ROOM_ATTR)})!==t)d.setAttribute(${JSON.stringify(ROOM_ATTR)},t)}u();addEventListener("resize",u);addEventListener("DOMContentLoaded",u);addEventListener("load",u);for(var i=0;i<q.length;i++){try{matchMedia(q[i]).addEventListener("change",u)}catch(e){}}}catch(e){}})()`;
+  return `(function(){try{var d=document.documentElement,q=${q};function m(i){try{return matchMedia(q[i]).matches}catch(e){return i<2}}function u(){var r=parseFloat(getComputedStyle(d).fontSize);if(!(r>0))r=16;var w=innerWidth/r,h=innerHeight/r,W=m(0)&&w>=${WIDE_EM},X=m(1)&&w>=${XL_EM},t=[W?"wide":"narrow"];if(X)t.push("xl");if(W&&h>=(X?${PIN_XL_EM}:${PIN_EM}))t.push("pins");var o=(" "+(d.getAttribute(${JSON.stringify(ROOM_ATTR)})||"")+" ").indexOf(" short ")>=0;t.push(m(2)||h<(o?${TALL_AGAIN_EM}:${SHORT_EM})?"short":"tall");if(m(3)||w<${COMPACT_EM})t.push("compact");t=t.join(" ");if(d.getAttribute(${JSON.stringify(ROOM_ATTR)})!==t)d.setAttribute(${JSON.stringify(ROOM_ATTR)},t)}u();addEventListener("resize",u);addEventListener("DOMContentLoaded",u);addEventListener("load",u);for(var i=0;i<q.length;i++){try{matchMedia(q[i]).addEventListener("change",u)}catch(e){}}}catch(e){}})()`;
 }
 
 // The header's height, for the rows fixed under it (the place-and-date tag, the person card
 // button) and the scroll padding: with large text the header's controls wrap onto more rows.
 // Runs right after the header, before first paint, and again whenever the header changes size.
+// It finds the header as pinStart (gsap.ts) does, as body > header, whatever sits between them.
 export const HEADER_VAR = "--header-h";
 export function headerScript(): string {
-  return `(function(){try{var h=document.currentScript.previousElementSibling,d=document.documentElement;function u(){d.style.setProperty(${JSON.stringify(HEADER_VAR)},h.getBoundingClientRect().height+"px")}u();if(typeof ResizeObserver!=="undefined")new ResizeObserver(u).observe(h)}catch(e){}})()`;
+  return `(function(){try{var h=document.querySelector("body > header"),d=document.documentElement;if(!h)return;function u(){d.style.setProperty(${JSON.stringify(HEADER_VAR)},h.getBoundingClientRect().height+"px")}u();if(typeof ResizeObserver!=="undefined")new ResizeObserver(u).observe(h)}catch(e){}})()`;
 }

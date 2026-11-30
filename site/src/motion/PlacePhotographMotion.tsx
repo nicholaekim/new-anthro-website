@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { gsap, MOTION_QUERY, pinStart, useGSAP } from "./gsap";
+import { useEffect, useRef, type ReactNode } from "react";
+import { gsap, MOTION_QUERY, pinStart, ScrollTrigger, useGSAP } from "./gsap";
 import { useMotionMode } from "./MotionProvider";
 import { isQuietFocus, scrollTargetForFocus } from "./pinFocus";
 import { usePinsFit } from "./usePinsFit";
@@ -45,7 +45,9 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
       context.ignore(() =>
         mm.add(MOTION_QUERY, () => {
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: el, pin: true, start: pinStart, end: "+=100%", scrub: 0.5 },
+            // refreshPriority: measured before the section entrances below it, which may have been
+            // made first (the pins come and go with the room; SectionReveals stays).
+            scrollTrigger: { trigger: el, pin: true, start: pinStart, end: "+=100%", scrub: 0.5, refreshPriority: 1 },
           });
           for (const [depth, y] of DEPTH_TRAVEL) {
             tl.fromTo(`[data-depth="${depth}"]`, { y: 0 }, { y, ease: "none", duration: 1 }, 0);
@@ -99,6 +101,17 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
     },
     { scope: wrapper, dependencies: [mode, fits], revertOnUpdate: true },
   );
+
+  // When the room alone adds or removes the pins (data-room, without a resize, which would refresh
+  // ScrollTrigger itself), every trigger below them is measured again: without it the section
+  // entrances below started a whole pin early, or never (measured at 1024 by 700 and 800).
+  // After both pins' set-ups (layout effects), so beat 6's is in place too.
+  const measured = useRef(fits);
+  useEffect(() => {
+    if (measured.current === fits) return;
+    measured.current = fits;
+    ScrollTrigger.refresh();
+  }, [fits]);
 
   return (
     // minmax(0, 1fr): the photograph's column gives way before the page widens (at 200% text), in
