@@ -21,7 +21,7 @@ No person other than the author has read the result. The author is responsible f
 
 ## Counts
 
-43 passages changed.
+43 passages were edited. One of them, the ending page's statement on AI use, was removed from the site later the same day at the author's instruction, so 42 are shown below.
 
 | Measure, in the edited passages | Before | After |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ No person other than the author has read the result. The author is responsible f
 | Words | 4203 | 3782 |
 | Average words per sentence | 21.9 | 16.4 |
 
-The counts leave out the AI-use statement, which only gained two sentences. The frame "What changed is… / What did not change is…" appeared in all four chapters' reflections; it now appears once, in Tobique, where it was restored because its replacement narrowed the claim. The numbered pointers to the person card ("Fact 1", "facts 1, 3 and 4") were replaced by naming the fact, because the card on the page shows labels and not numbers.
+The frame "What changed is… / What did not change is…" appeared in all four chapters' reflections; it now appears once, in Tobique, where it was restored because its replacement narrowed the claim. The numbered pointers to the person card ("Fact 1", "facts 1, 3 and 4") were replaced by naming the fact, because the card on the page shows labels and not numbers.
 
 ## Changes that could bear on historical meaning
 
@@ -46,7 +46,7 @@ Each of these was checked by a reviewer against the quotation or transcription i
 - **Johannesburg, note on the 2020 form.** "…and left this one as enacted" became "…and left the definition of “black people” as enacted", so that it is clear which definition is meant.
 - **Johannesburg, note on the Group Areas Act.** The statement about section 2 is now one sentence per Act. All four points are kept at the same strength: whether section 2 changed before the end of 1955 is not established; Act No. 68 of 1955, read in its gazette text, does not amend it; Act No. 6 of 1955 was read only in a United Nations description; no text of Act No. 65 of 1952 was found. In the method note the same statement was restored word for word.
 - **Tobique.** The content note keeps every commitment word for word; only its semicolons and colon became full stops. In the notes on the statute, "so section 26 let…" became "Section 26 therefore let…", and "considered Sandra Lovelace" became "considered the case of Sandra Lovelace". Nothing was added about her, the community or the present day.
-- **Ending, AI-use statement.** Two sentences were added and nothing was removed: "On 29 November 2026 the wording of the site's text was also edited with AI for grammar, clarity and tone, at the level of the sentence. Quotations, transcriptions, translations, citations and the bibliography were not changed, and no fact, source or argument was added."
+- **Ending, statement on AI use.** The edit added two sentences to it recording this edit and removed nothing. The whole statement was then removed from the site later the same day at the author's instruction, and nothing was put in its place, so it is not among the passages below.
 
 ## Put back after review
 
@@ -549,18 +549,6 @@ The path under each heading is the field's place in `site/src/content/`.
 **After**
 
 > Between 1960 and 2020 the decision stayed in the same place: a federal Registrar applying tests written by Parliament and recording the result in one Indian Register. The content of the tests changed. The 1950s provisions traced entitlement through men and made a woman who married a man outside the Act's definition not entitled to be registered. Section 6 in 2020 counts descent through either parent, and it treats removal under that marriage rule as a ground for entitlement. The evidence changed as well. Where an ancestor is unknown or unstated, the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour. What did not change is that the Act, rather than the community, defines who is an "Indian" in law, although a band may now set its own membership rules under section 10.
-
-### Ending: AI-use statement
-
-`ending.aiUse`
-
-**Before**
-
-> The text of this site was drafted by an AI model (Claude, made by Anthropic) on 26 and 27 November 2026 at the author’s request, corrected with AI after a further source check dated 28 November (committed 29 November), and checked against the sources again on 29 November 2026, with further corrections made with AI. That covers the fictional person’s four facts, the choice of sources, the quotations and citations, the translations from Portuguese, the explanations, outcomes and reflections, and the notes on this page. The site’s code and interface labels were also produced with AI. Each quotation was copied from a source retrieved on 26 or 27 November (the Flickr licence wording, on 29 November) and compared with it again in separate automated checks on 27, 28 and 29 November 2026. No image, sound or video on this site is AI-generated. The author is responsible for checking the text against the cited sources and for any change made after 29 November 2026.
-
-**After**
-
-> The text of this site was drafted by an AI model (Claude, made by Anthropic) on 26 and 27 November 2026 at the author’s request, corrected with AI after a further source check dated 28 November (committed 29 November), and checked against the sources again on 29 November 2026, with further corrections made with AI. That covers the fictional person’s four facts, the choice of sources, the quotations and citations, the translations from Portuguese, the explanations, outcomes and reflections, and the notes on this page. The site’s code and interface labels were also produced with AI. Each quotation was copied from a source retrieved on 26 or 27 November (the Flickr licence wording, on 29 November) and compared with it again in separate automated checks on 27, 28 and 29 November 2026. On 29 November 2026 the wording of the site’s text was also edited with AI for grammar, clarity and tone, at the level of the sentence. Quotations, transcriptions, translations, citations and the bibliography were not changed, and no fact, source or argument was added. No image, sound or video on this site is AI-generated. The author is responsible for checking the text against the cited sources and for any change made after 29 November 2026.
 
 ### Ending: comparison of the four places
 

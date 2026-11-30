@@ -77,8 +77,10 @@ const EDITABLE = [
   /^opening\.(framing|siteNote)$/,
   /^ending\.(comparability|reflection|methodNote|languageNote|imageCredits|fictionStatement|aiUse)$/,
 ];
-// The AI-use statement may gain words (it has to record this edit) but may lose none of its facts.
+// A statement that may gain words but may lose none of its facts, while it exists.
 const MAY_GAIN = [/^ending\.aiUse$/];
+// Fields the site owner had removed from the site after the edit (29 November 2026).
+const REMOVED_BY_OWNER = [/^ending\.aiUse$/];
 
 const flat = (v, path, out) => {
   if (v !== null && typeof v === 'object' && !('slot' in v && Object.keys(v).length === 1)) {
@@ -110,6 +112,7 @@ for (const path of new Set([...a.keys(), ...b.keys()])) {
   const x = a.get(path);
   const y = b.get(path);
   if (JSON.stringify(x) === JSON.stringify(y)) continue;
+  if (a.has(path) && !b.has(path) && REMOVED_BY_OWNER.some((r) => r.test(path))) continue;
   if (!a.has(path) || !b.has(path)) {
     problems.push(`${path}: field ${a.has(path) ? 'removed' : 'added'}`);
     continue;
