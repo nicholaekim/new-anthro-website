@@ -184,6 +184,88 @@ The sentence “The numeral printed after each definition, such as "(iv)", is ke
 
 > The 1950s provisions traced entitlement largely through men, and under them a woman who married a man outside the Act's definition was not entitled to be registered.
 
+## Corrections from sources, São Paulo 2020 (not language edits)
+
+These passages were changed on 30 November 2026 because sources read that day showed a sentence to be weaker than it looked, or added a fact. Which edition of the manual interviewers used in 2020 is still not established.
+
+### São Paulo: 2020 document, note 1
+
+`present.instrument.annotations[0]` (`site/src/content/chapters/sao-paulo.ts`)
+
+**Before**
+
+> IBGE's core questionnaire headed '2018 (1 Trimestre) – ATUAL' ('2018 (first quarter) – current') asks 'Cor ou raça' with these five options at every interview.
+
+**After**
+
+> IBGE's survey pages as archived in 2020 linked a complete questionnaire headed 'Questionário Completo 13/02/2017' ('Complete questionnaire 13/02/2017') and a basic questionnaire headed 'Questionário Básico para à Internet - 21 03 2018' ('Basic questionnaire for the internet - 21 03 2018'). Both ask 'Cor ou raça' with these five options at each of the five interviews, and the first also records who gave the information. A later IBGE file headed '2018 (1 Trimestre) – ATUAL' ('2018 (first quarter) – current'), first archived in July 2023, shows the same question. IBGE's dictionary of the 2020 fifth-visit microdata lists a sixth value for this question, 'Ignorado' ('unknown'). No document found says how an answer comes to be recorded so.
+
+Sources: doc5360, Internet Archive capture of 17 July 2020 (question 10, "(SE 1 ≤ ENTREVISTA ≤ 5) Cor ou raça", and question 11, "Quem foi o informante da parte 2?"), linked as "Questionário completo" on survey page 17270 (capture of 10 November 2020) and on page 9171 (capture of 29 March 2020); doc5527, capture of 17 July 2020, linked on page 9171 (capture of 5 June 2020); doc5676, whose first Internet Archive capture is of 31 July 2023; the 2020 fifth-visit microdata dictionary, variable V2010, values 1 to 5 and 9, "Ignorado".
+
+**Before**
+
+> IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020.
+
+**After**
+
+> IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020. The same note says the survey was designed to be collected face to face, and that there was even a guideline that it not be done by telephone. IBGE's technical notes on the survey of 28 May, 6 August and 31 August 2020, and its note announcing figures on the work of children and adolescents, do not mention the colour or race question.
+
+Sources: the note of 28 May 2020 ("a PNAD Contínua foi desenhada para ser coletada de forma presencial, existindo, inclusive, uma orientação para que a pesquisa não fosse feita por telefone"); the four notes in IBGE's Nota_Tecnica directory dated in 2020.
+
+### São Paulo: 2020 document, note 2
+
+`present.instrument.annotations[1]` (`site/src/content/chapters/sao-paulo.ts`)
+
+**Before**
+
+> … and it linked this August 2018 edition by May 2021.
+
+**After**
+
+> … and it linked this August 2018 edition by May 2021. The earliest archived copy of the 2018 edition found is from 10 July 2021.
+
+Source: the Internet Archive's capture list for doc5609.pdf, whose first capture is 20210710072534.
+
+### São Paulo: 2020 outcome
+
+`present.outcome.text` (`site/src/content/chapters/sao-paulo.ts`)
+
+**Before**
+
+> To be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'.
+
+**After**
+
+> Under those instructions, to be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'.
+
+Source: the outcome's own scope, "Under IBGE's 2016 and 2018 manuals".
+
+### São Paulo: reflection
+
+`present.reflection` (`site/src/content/chapters/sao-paulo.ts`)
+
+**Before**
+
+> In 2020 the sorting happens during the interview itself, because whoever answers must fit 'mixed' into one of the five listed categories.
+
+**After**
+
+> As the manuals describe it, in 2020 the sorting happens during the interview itself, because whoever answers is to fit 'mixed' into one of the five listed categories.
+
+### Ending: method note, Brazil sentences
+
+`ending.methodNote` (`site/src/content/pages.ts`)
+
+**Before**
+
+> For Brazil in 2020 the instrument is the August 2018 edition of IBGE’s interview manual, … although IBGE’s core questionnaire headed “2018 (1 Trimestre) – ATUAL” asks the same colour or race question.
+
+**After**
+
+> For Brazil in 2020 the page shown is from the August 2018 edition of IBGE’s interview manual, … although the questionnaires IBGE linked from its survey pages in 2020 ask the same colour or race question.
+
+The bibliography gained entries for the two questionnaires, the quarterly survey page, the microdata dictionary and the notes of 31 August 2020 and on the work of children and adolescents. The entry for doc5676 now gives its first archive date.
+
 ## Not made
 
 - **Tobique, explanation of the 1960 rule.** “A person was one in law if registered or entitled to be registered.” was to become “A person had that status in law …”. The sentence before speaks of how the Act defined an "Indian", not of a status, so “that status” would have no clear referent. The sentence is unchanged.
@@ -203,3 +285,6 @@ The sentence “The numeral printed after each definition, such as "(iv)", is ke
 11. Punctuation at closing quotation marks, and the mix of curly and straight quotation marks across the content files (point 13 of the earlier record). Choose one style.
 12. Method of the Tobique chapter: does this coursework count as research under TCPS 2? Are the Indian Act and the Lovelace decision "publicly available information" in its sense? Should culturally informed advice be sought, and from whom (the instructor, the university's Indigenous office)? Does OCAP® reach a reading of published statutes? FNIGC's texts do not address this, and it is for First Nations to interpret.
 13. Image rights still unresolved: IBGE's terms of use for its library documents (the page refuses automated fetches; read it in a browser or ask IBGE's library); whether any copyright subsists in the typeset gazette page from gov.za beyond its stated non-commercial terms; the São Paulo photograph stays out unless the Arquivo Nacional gives permission.
+14. São Paulo 2020: what does the "Ignorado" value in the 2020 microdata mean for the outcome's statement that the answer is one of five options?
+15. São Paulo 2020: should the chapter say that the published 2020 figures come from fifth visits, most by telephone?
+16. São Paulo 2020: the outcome and its confidence line still speak of "the person" choosing, although another informant may answer (point 5 of the earlier record). Decide how to word them.
