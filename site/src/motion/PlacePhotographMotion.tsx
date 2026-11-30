@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { gsap, MOTION_QUERY, pinStart, ScrollTrigger, useGSAP } from "./gsap";
 import { useMotionMode } from "./MotionProvider";
+import { restorePlace } from "./keepPlace";
 import { isQuietFocus, scrollTargetForFocus } from "./pinFocus";
 import { usePinsFit } from "./usePinsFit";
 
@@ -105,12 +106,14 @@ export function PlacePhotographMotion({ children }: { children: ReactNode }) {
   // When the room alone adds or removes the pins (data-room, without a resize, which would refresh
   // ScrollTrigger itself), every trigger below them is measured again: without it the section
   // entrances below started a whole pin early, or never (measured at 1024 by 700 and 800).
-  // After both pins' set-ups (layout effects), so beat 6's is in place too.
+  // After both pins' set-ups (layout effects), so beat 6's is in place too. Then the reader is
+  // put back where they were (keepPlace.ts; usePinsFit held the place before the change).
   const measured = useRef(fits);
   useEffect(() => {
     if (measured.current === fits) return;
     measured.current = fits;
     ScrollTrigger.refresh();
+    restorePlace();
   }, [fits]);
 
   return (

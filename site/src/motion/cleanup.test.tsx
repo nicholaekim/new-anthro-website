@@ -19,6 +19,14 @@ vi.mock("gsap/SplitText", () => {
 });
 
 beforeEach(() => sessionStorage.clear());
+function slotHeight(height: number) {
+  vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(function (this: HTMLElement) {
+    return this.hasAttribute("data-change-of-date") ? height : 0;
+  });
+}
+// A slot beat 6's pinned content fits, unless a test says otherwise.
+beforeEach(() => slotHeight(10000));
+
 afterEach(() => {
   vi.restoreAllMocks();
   document.documentElement.removeAttribute("data-room");
@@ -168,6 +176,142 @@ describe("motion clean-up on the real chapter pages", () => {
       expect(range.value).toBe(String(chapter.historicalYear));
       expect(container.querySelector("[data-date-indicator]")).toHaveTextContent(String(chapter.historicalYear));
     }
+  });
+
+  // Beat 6's pinned content must fit the slot the pin leaves it (nothing scrolls inside the pin).
+  // jsdom has no layout: the slot's height (the pinned wrapper's clientHeight) is stubbed, and the
+  // content's rects are the stub of placeLaterSectionsBelowTheView (100px tall, from the
+  // wrapper's own top). Every other test has a slot it fits (beforeEach). The browser sweep is
+  // the real check.
+
+  it("keeps beat 6 pinned while its content fits the slot", async () => {
+    slotHeight(10000);
+    const { container, ScrollTrigger } = await renderFull("louisiana");
+    await act(async () => {
+      await twoFrames();
+      ScrollTrigger.refresh();
+      await twoFrames();
+    });
+    expectPins(container, ScrollTrigger.getAll());
+  });
+
+  it("never shows beat 6 pinned when its content does not fit from the start, not for one frame", async () => {
+    slotHeight(50);
+    const { container } = await renderFull("louisiana");
+    // Measured in the set-up itself (a layout effect), before any frame is drawn.
+    expect(container.querySelector("[data-change-of-date]")).not.toHaveAttribute("data-pinned");
+    expect(container.querySelector('section[data-beat="6"] .pin-spacer')).toBeNull();
+  });
+
+  it("takes beat 6's pin down when its content stops fitting, and leaves nothing of it behind", async () => {
+    const { container, ScrollTrigger, chapter } = await renderFull("louisiana");
+    const beat6 = () => ScrollTrigger.getAll().filter((t) => t.vars.pin && container.querySelector('section[data-beat="6"]')?.contains(t.trigger ?? null));
+    expect(beat6().length).toBeGreaterThan(0);
+    const range = container.querySelector<HTMLInputElement>('section[data-beat="6"] [data-era-control] input');
+    if (range) fireEvent.change(range, { target: { value: String(chapter.presentYear) } });
+    // The content grows past the slot (a reader's own text spacing applied late); the next
+    // measuring (here a refresh) finds it.
+    slotHeight(50);
+    await act(async () => {
+      ScrollTrigger.refresh();
+      await twoFrames();
+    });
+    expect(beat6()).toEqual([]);
+    expect(container.querySelector("[data-change-of-date]")).not.toHaveAttribute("data-pinned");
+    expect(container.querySelector('section[data-beat="6"] .pin-spacer')).toBeNull();
+    expect(container.querySelector("[data-change-of-date]")?.getAttribute("style")).toBeNull();
+    expect(range?.value).toBe(String(chapter.historicalYear));
+    expect(container.querySelector("[data-date-indicator]")).toHaveTextContent(String(chapter.historicalYear));
+    // Beat 2's pin is not affected.
+    expect(ScrollTrigger.getAll().some((t) => t.vars.pin && container.querySelector('section[data-beat="2"]')?.contains(t.trigger ?? null))).toBe(true);
+  });
+
+  it("holds the reader's place before the room takes the pins away and restores it after measuring again", async () => {
+    const order: string[] = [];
+    vi.doMock("@/motion/keepPlace", () => ({
+      holdPlace: () => order.push("hold"),
+      restorePlace: () => order.push("restore"),
+    }));
+    try {
+      const { ScrollTrigger } = await renderFull("louisiana");
+      vi.spyOn(ScrollTrigger, "refresh").mockImplementation(() => void order.push("refresh"));
+      order.length = 0;
+      await act(async () => {
+        document.documentElement.setAttribute("data-room", "wide tall");
+        await twoFrames();
+      });
+      expect(order[0]).toBe("hold");
+      const refreshed = order.indexOf("refresh");
+      expect(refreshed).toBeGreaterThan(0);
+      expect(order.indexOf("restore", refreshed)).toBeGreaterThan(refreshed);
+    } finally {
+      vi.doUnmock("@/motion/keepPlace");
+    }
+  });
+
+  // Section 6 fell back because it did not fit: it is tried again only once resizing has stopped,
+  // not on every resize event of a drag (each try pins, measures and unpins the section, and
+  // measures every trigger again).
+  describe("trying beat 6's pin again after a resize", () => {
+    const realWidth = window.innerWidth;
+    const setWidth = (w: number) => Object.defineProperty(window, "innerWidth", { configurable: true, value: w });
+    afterEach(() => {
+      setWidth(realWidth);
+      vi.useRealTimers();
+    });
+
+    async function fallenBack() {
+      slotHeight(50);
+      const page = await renderFull("louisiana");
+      await act(async () => {
+        await twoFrames();
+      });
+      expect(page.container.querySelector("[data-change-of-date]")).not.toHaveAttribute("data-pinned");
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const refresh = vi.spyOn(page.ScrollTrigger, "refresh");
+      return { ...page, refresh };
+    }
+
+    it("does not try again on a resize event that leaves the size as it was", async () => {
+      const { refresh } = await fallenBack();
+      await act(async () => {
+        window.dispatchEvent(new Event("resize"));
+        vi.advanceTimersByTime(1000);
+      });
+      expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it("tries once, after the last of a burst of resize events", async () => {
+      const { refresh, container } = await fallenBack();
+      await act(async () => {
+        for (let w = 1030; w < 1040; w++) {
+          setWidth(w);
+          window.dispatchEvent(new Event("resize"));
+          vi.advanceTimersByTime(20);
+        }
+      });
+      expect(refresh).not.toHaveBeenCalled();
+      await act(async () => {
+        vi.advanceTimersByTime(250);
+      });
+      // One try: pinned and measured again (one refresh), found too tall, unpinned (another).
+      expect(refresh).toHaveBeenCalledTimes(2);
+      expect(container.querySelector("[data-change-of-date]")).not.toHaveAttribute("data-pinned");
+    });
+
+    it("does nothing once the page has gone", async () => {
+      const { refresh, unmount } = await fallenBack();
+      await act(async () => {
+        setWidth(1100);
+        window.dispatchEvent(new Event("resize"));
+      });
+      unmount();
+      // The pending try is cancelled with the page.
+      expect(vi.getTimerCount()).toBe(0);
+      refresh.mockClear();
+      vi.advanceTimersByTime(1000);
+      expect(refresh).not.toHaveBeenCalled();
+    });
   });
 
   it("leaves no style attribute on the person card's bars once their emphasis has drawn, nor after Motion is turned off", async () => {

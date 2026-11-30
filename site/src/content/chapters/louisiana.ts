@@ -46,7 +46,7 @@ export const louisiana: Chapter = {
       reference:
         "National Archives Identifier 23940497; local identifier 18-AA-65-80 (Record Group 18, Records of the Army Air Forces; Box 65, Folder 535); https://catalog.archives.gov/id/23940497",
       rights:
-        "The National Archives catalogue gives the use restriction status as “Unrestricted” (https://catalog.archives.gov/id/23940497).",
+        "The National Archives catalogue gives both the access restriction status and the use restriction status as “Unrestricted” (https://catalog.archives.gov/id/23940497).",
       alterations:
         "The National Archives’ digital file 18-AA-65-080.jpg (4385 by 3382 pixels, greyscale) resized to 2000 pixels on its long side and saved as JPEG; not cropped, colourised or retouched.",
     },
@@ -123,7 +123,7 @@ export const louisiana: Chapter = {
         },
         {
           id: "louisiana-item-2-annotation-2",
-          text: "The case was a prosecution under Act No. 87 of 1908, which used the words “negro or black race”; the court affirmed an acquittal, setting those words apart from “colored,” which it read as reaching any traceable African ancestry.",
+          text: "The case was a prosecution under Act No. 87 of 1908, which used the words “negro or black race”. The court affirmed an acquittal, setting those words apart from “colored,” which it read as reaching any traceable African ancestry.",
         },
       ],
       gapNote: null,
@@ -196,6 +196,6 @@ export const louisiana: Chapter = {
       citation: censusRaceCitation + " " + censusTechDocCitation,
     },
     reflection:
-      "Between 1930 and 2020 the decision moved from the census taker to the respondent. In 1930 paragraph 151 told the enumerator to record a person “of mixed white and Negro blood” as “Neg,” whatever the share, and Louisiana’s Supreme Court read the state’s word “colored” the same way. Only ancestry counted, and the person’s own description and standing among neighbours had no bearing. In 2020 the Census Bureau says the answer rests on self-identification. The form allows more than one box and has write-in lines, so the respondent, who may be the person or another household member, can write in the word “mixed,” though the Bureau then classifies what is written. Yet the state still asks the question and still sorts every answer into a fixed list of categories. The grandparent on paper now matters only if the respondent chooses to report it.",
+      "Between 1930 and 2020 the decision moved from the census taker to the respondent. In 1930 paragraph 151 told the enumerator to record a person “of mixed white and Negro blood” as “Neg,” whatever the share, and Louisiana’s Supreme Court read the state’s word “colored” the same way. Only ancestry counted, and the person’s own description and standing among neighbours had no bearing. In 2020 the Census Bureau says the answer rests on self-identification. The form allows more than one box and has write-in lines. The respondent, who may be the person or another household member, can therefore write in the word “mixed,” though the Bureau then classifies what is written. Yet the state still asks the question and still sorts every answer into a fixed list of categories. The grandparent on paper now matters only if the respondent chooses to report it.",
   },
 };

@@ -200,7 +200,7 @@ export function DocumentViewer({
     <div data-viewer className="flex flex-col gap-4 lg:h-full lg:min-h-0">
       <div className="flex items-start justify-between gap-4 border-b border-(--hair) pb-3">
         <h2 id={headingId} className="font-title text-lg leading-snug sm:text-xl lg:text-2xl">
-          Close view: <SlotText value={item.provenance.title} />
+          Close view: <span lang={item.provenance.titleLang}><SlotText value={item.provenance.title} /></span>
         </h2>
         <button ref={closeRef} type="button" onClick={onCloseClick} className="target quiet shrink-0 px-2 text-sm">
           Close
@@ -291,7 +291,7 @@ function Caption({ item, onShowSource }: { item: Item; onShowSource: (() => void
   if (isSlot(title) && isSlot(holder) && !onShowSource) return null;
   return (
     <figcaption data-viewer-caption className="flex flex-wrap items-baseline gap-x-3 text-sm">
-      {!isSlot(title) && <span className="font-title text-[0.9375rem] leading-snug"><LinkedText value={title} /></span>}
+      {!isSlot(title) && <span lang={item.provenance.titleLang} className="font-title text-[0.9375rem] leading-snug"><LinkedText value={title} /></span>}
       {!isSlot(holder) && <span className="soft font-interface"><LinkedText value={holder} /></span>}
       {onShowSource && (
         <button type="button" onClick={onShowSource} className="target quiet -mx-2 px-2 text-sm">

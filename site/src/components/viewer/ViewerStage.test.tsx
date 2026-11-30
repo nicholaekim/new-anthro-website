@@ -92,25 +92,31 @@ const wheel = (el: Element, init: WheelEventInit) => {
 };
 
 describe("the viewer's page", () => {
-  it("draws one outline button per highlight, named by its label, over the page at its whole size", async () => {
+  it("draws one outline button per highlight, named by its number and label, over the page at its whole size", async () => {
     const { area, page } = await openViewer();
     expect(page()).toBe(WHOLE);
-    expect(within(area).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Paragraph 1", "Paragraph 2"]);
+    // Named by the number drawn on it, then the label: the visible text is in the name (WCAG 2.5.3).
+    expect(within(area).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["1. Paragraph 1", "2. Paragraph 2"]);
+    for (const outline of within(area).getAllByRole("button")) {
+      const number = outline.querySelector("[data-outline-number]")?.textContent ?? "";
+      expect(number).not.toBe("");
+      expect(outline.getAttribute("aria-label")?.startsWith(`${number}.`)).toBe(true);
+    }
   });
 
   it("marks an outline chosen, zooms to it, and says so", async () => {
     const { dialog, area, page, user } = await openViewer();
-    const outline = within(area).getByRole("button", { name: "Paragraph 2" });
+    const outline = within(area).getByRole("button", { name: "2. Paragraph 2" });
     await user.click(outline);
     expect(outline).toHaveAttribute("aria-current", "true");
-    expect(within(area).getByRole("button", { name: "Paragraph 1" })).not.toHaveAttribute("aria-current");
+    expect(within(area).getByRole("button", { name: "1. Paragraph 1" })).not.toHaveAttribute("aria-current");
     expect(page()).not.toBe(WHOLE);
     expect(dialog).toHaveTextContent("Showing Paragraph 2.");
   });
 
   it("moves and zooms by keys only while the image area itself has focus", async () => {
     const { area, page } = await openViewer();
-    const outline = within(area).getByRole("button", { name: "Paragraph 1" });
+    const outline = within(area).getByRole("button", { name: "1. Paragraph 1" });
     const start = page();
     fireEvent.keyDown(outline, { key: "+" });
     fireEvent.keyDown(outline, { key: "ArrowUp" });
@@ -137,7 +143,7 @@ describe("the viewer's page", () => {
     const to = vi.spyOn(gsap, "to");
     await user.click(within(dialog).getByRole("button", { name: "Fit width" }));
     expect(page()).toContain("scale(1.333");
-    await user.click(within(area).getByRole("button", { name: "Paragraph 1" }));
+    await user.click(within(area).getByRole("button", { name: "1. Paragraph 1" }));
     await user.click(within(dialog).getByRole("button", { name: /reset/i }));
     expect(page()).toBe(WHOLE);
     expect(to).not.toHaveBeenCalled();
@@ -157,7 +163,7 @@ describe("keyboard focus on an outline", () => {
     for (let i = 0; i < 9; i++) fireEvent.keyDown(area, { key: "+" });
     for (let i = 0; i < 9; i++) fireEvent.keyDown(area, { key: "ArrowLeft" });
     for (let i = 0; i < 9; i++) fireEvent.keyDown(area, { key: "ArrowUp" });
-    const outline = within(area).getByRole("button", { name: "Paragraph 2" });
+    const outline = within(area).getByRole("button", { name: "2. Paragraph 2" });
     const placed = () => {
       const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(outline.style.transform);
       return { x: Number(m?.[1]), y: Number(m?.[2]), w: parseFloat(outline.style.width), h: parseFloat(outline.style.height) };
@@ -255,7 +261,7 @@ describe("the zoom controls", () => {
     }
     await user.click(within(dialog).getByRole("button", { name: "Fit width" }));
     check();
-    await user.click(within(area).getByRole("button", { name: "Paragraph 2" }));
+    await user.click(within(area).getByRole("button", { name: "2. Paragraph 2" }));
     check();
   });
 });

@@ -83,3 +83,12 @@ export const HEADER_VAR = "--header-h";
 export function headerScript(): string {
   return `(function(){try{var h=document.querySelector("body > header"),d=document.documentElement;if(!h)return;function u(){d.style.setProperty(${JSON.stringify(HEADER_VAR)},h.getBoundingClientRect().height+"px")}u();if(typeof ResizeObserver!=="undefined")new ResizeObserver(u).observe(h)}catch(e){}})()`;
 }
+
+// Whether a pinned section's content fits the slot the pin leaves it (from under the header to
+// the story bar): the bottom of its lowest visible content against the slot's bottom, both
+// measured from the pinned wrapper's top, with half a pixel for rounding. Text made taller by the
+// reader's own styles (letter, word and line spacing, a minimum font size), which the room does
+// not see, is caught here: a section that does not fit is not pinned.
+export function panelFits(contentBottom: number, slotBottom: number): boolean {
+  return contentBottom <= slotBottom + 0.5;
+}

@@ -424,7 +424,9 @@ export function ViewerStage({
                 key={h.id}
                 type="button"
                 data-highlight={h.id}
-                aria-label={h.label}
+                // Named by the number drawn on it, then the label (as the list under the image is),
+                // so the visible text is in the name (WCAG 2.5.3).
+                aria-label={`${i + 1}. ${h.label}`}
                 aria-current={selected ? "true" : undefined}
                 // Tabbing to an outline out of view: the browser would scroll the overflow-hidden
                 // viewport to show it, out of step with the drawn page. Undo that and move the

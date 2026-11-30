@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { holdPlace } from "./keepPlace";
 import { COMPACT_QUERY, MOTION_QUERY, pinsFit, ROOM_ATTR, roomFor, SHORT_QUERY, XL_QUERY } from "./room";
 
 // The motion layer's side of room.ts (kept apart from it: the root layout, a server component,
@@ -19,13 +20,22 @@ export function measureRoom(): string {
 
 // The attribute's observer is enough wherever the head script runs (it measures on resize); the
 // resize listener is for the page without the attribute, where the hook measures for itself.
+// When the answer is about to flip, the reader's place is held first, while the old layout is
+// still there (keepPlace.ts; PlacePhotographMotion restores it once the pins have changed).
 function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
+  let last = pinsFit(snapshot());
+  const changed = () => {
+    const next = pinsFit(snapshot());
+    if (next !== last) holdPlace();
+    last = next;
+    onChange();
+  };
+  const observer = new MutationObserver(changed);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: [ROOM_ATTR] });
-  window.addEventListener("resize", onChange);
+  window.addEventListener("resize", changed);
   return () => {
     observer.disconnect();
-    window.removeEventListener("resize", onChange);
+    window.removeEventListener("resize", changed);
   };
 }
 

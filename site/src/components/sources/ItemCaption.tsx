@@ -18,7 +18,7 @@ export function ItemCaption({ item, source }: { item: Item; source: string | nul
       {(showTitle || showHolder) && (
         <p className="item-caption__line">
           {showTitle && (
-            <span className="item-caption__title">
+            <span className="item-caption__title" lang={item.provenance.titleLang}>
               <LinkedText value={title} />
             </span>
           )}

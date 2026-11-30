@@ -6,10 +6,46 @@ import { useSetEraInView } from "@/components/StoryProgress";
 import type { Era } from "@/content/types";
 import { eraFromProgress, progressFromYear, scrollForProgress, scrollTargetForEra, yearFromProgress } from "./era";
 import { gsap, HOUSE_EASE, MOTION_QUERY, pinStart, ScrollTrigger, useGSAP } from "./gsap";
+import { holdPlace, restorePlace } from "./keepPlace";
 import { useMotionMode } from "./MotionProvider";
+import { panelFits, ROOM_ATTR } from "./room";
 import { usePinsFit } from "./usePinsFit";
 
 const ERAS: readonly Era[] = ["historical", "present"];
+
+// The text and controls of the pinned section, the hidden era's panel included (it is laid out in
+// the same place, only not shown). What a clipping box inside the section cuts off (the
+// shortened quotation) and the divider's year labels are left out.
+const CONTENT = "p, h2, h3, dt, dd, a, button, input, li, blockquote, summary, figcaption";
+
+// The bottom of the pinned section's lowest content and the bottom of its slot, both from the
+// wrapper's top. In the pinned layout the wrapper is exactly the slot's height (globals.css).
+export function pinnedContent(wrapper: HTMLElement): { content: number; slot: number } {
+  const top = wrapper.getBoundingClientRect().top;
+  let content = 0;
+  for (const el of wrapper.querySelectorAll<HTMLElement>(CONTENT)) {
+    if (el.closest("[data-divider]")) continue;
+    let clipped = false;
+    for (let p = el.parentElement; p && p !== wrapper; p = p.parentElement) {
+      if (/hidden|clip/.test(getComputedStyle(p).overflowY)) {
+        clipped = true;
+        break;
+      }
+    }
+    if (clipped) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) content = Math.max(content, r.bottom - top);
+  }
+  return { content, slot: wrapper.clientHeight };
+}
+
+// After the last resize event, how long to wait before trying the pin again.
+export const RETRY_AFTER_RESIZE_MS = 200;
+
+// What the fit check's answer depends on besides the content: when any of it changes, the pin is
+// tried again (and measured again).
+const roomNow = () =>
+  `${window.innerWidth}x${window.innerHeight} ${getComputedStyle(document.documentElement).fontSize} ${document.documentElement.getAttribute(ROOM_ATTR)} ${document.fonts?.status}`;
 
 // clearProps leaves an empty style attribute behind; remove it.
 const tidy = (targets: unknown[]) =>
@@ -87,6 +123,9 @@ export function ChangeOfDateMotion({
   const [eraInView, setEraInView] = useState<Era>("historical");
   const [message, setMessage] = useState("");
   const setStoryEra = useSetEraInView();
+  // The room in which the pinned section was measured and did not fit; not pinned again until the
+  // room changes (a resize, fonts loaded), so a section near the line cannot switch to and fro.
+  const [tooTall, setTooTall] = useState<string | null>(null);
 
   function paint(raw: number) {
     // On the stage, not the wrapper: the pin writes and restores the wrapper's own inline style.
@@ -131,7 +170,9 @@ export function ChangeOfDateMotion({
       const mm = gsap.matchMedia(el);
       context.ignore(() =>
         mm.add({ all: "all", wide: MOTION_QUERY }, (media) => {
-          const pinned = mode === "full" && !!media.conditions?.wide && fits;
+          const blocked = tooTall !== null && tooTall === roomNow();
+          const pinned = mode === "full" && !!media.conditions?.wide && fits && !blocked;
+          let stopChecking = () => {};
           if (pinned) {
             // The scroll position sets the value from here on; it starts from the historical date.
             apply(0);
@@ -153,6 +194,31 @@ export function ChangeOfDateMotion({
             });
             tl.fromTo(value, { p: 0 }, { p: 1, ease: "none", duration: 1, onUpdate: () => paint(value.p) });
             pin.current = tl.scrollTrigger ?? null;
+            // Nothing scrolls inside the pin, so its content must fit the slot. Measured in the
+            // pinned layout once it is drawn, after every refresh, once the fonts are in and when
+            // the panels change size; if it does not fit, the section is not pinned (as with too
+            // little room), and stays so until the room changes.
+            let frame = 0;
+            const check = () => {
+              if (!el.hasAttribute("data-pinned")) return;
+              const { content, slot } = pinnedContent(el);
+              if (panelFits(content, slot)) return;
+              holdPlace();
+              setTooTall(roomNow());
+            };
+            // At once as well as on the next frame: this runs in useGSAP's layout effect, so a
+            // section that does not fit is unpinned before the pinned layout is ever painted.
+            check();
+            frame = requestAnimationFrame(check);
+            ScrollTrigger.addEventListener("refresh", check);
+            document.fonts?.ready.then(check);
+            const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => check());
+            el.querySelectorAll("[data-info], [data-stage-head], [data-era-control]").forEach((n) => observer?.observe(n));
+            stopChecking = () => {
+              cancelAnimationFrame(frame);
+              ScrollTrigger.removeEventListener("refresh", check);
+              observer?.disconnect();
+            };
           } else if (mode === "full") {
             let running: gsap.core.Tween | null = null;
             stopCrossing.current = () => running?.kill();
@@ -168,6 +234,7 @@ export function ChangeOfDateMotion({
             }) as (progress: number) => void;
           }
           return () => {
+            stopChecking();
             el.removeAttribute("data-pinned");
             pin.current = null;
             cross.current = null;
@@ -179,8 +246,44 @@ export function ChangeOfDateMotion({
         }),
       );
     },
-    { scope: wrapper, dependencies: [mode, enhanced, fits], revertOnUpdate: true },
+    { scope: wrapper, dependencies: [mode, enhanced, fits, tooTall], revertOnUpdate: true },
   );
+
+  // Once the room changes the pin is tried again; while it has not, nothing is measured in the
+  // unpinned layout, so the two cannot alternate.
+  useEffect(() => {
+    if (tooTall === null) return;
+    // Once resizing has stopped (about as ScrollTrigger waits before measuring again), not on every
+    // resize event of a drag: each would pin, measure and unpin the section again.
+    let live = true;
+    let timer = 0;
+    const retry = () => {
+      if (!live || roomNow() === tooTall) return;
+      holdPlace();
+      setTooTall(null);
+    };
+    const later = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(retry, RETRY_AFTER_RESIZE_MS);
+    };
+    window.addEventListener("resize", later);
+    document.fonts?.ready.then(retry);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", later);
+    };
+  }, [tooTall]);
+
+  // The fit check added or took away this pin: every trigger is measured again and the reader is
+  // put back where they were (keepPlace.ts), as when the room does it (PlacePhotographMotion).
+  const checked = useRef(tooTall);
+  useEffect(() => {
+    if (checked.current === tooTall) return;
+    checked.current = tooTall;
+    ScrollTrigger.refresh();
+    restorePlace();
+  }, [tooTall]);
 
   // In full motion the panel coming into view rises a little and fades in; the other is hidden at once.
   const faded = useRef<Era>("historical");

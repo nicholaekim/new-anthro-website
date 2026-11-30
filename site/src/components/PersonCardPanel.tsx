@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent, ReactNode } from "react";
+import type { FocusEvent, MouseEvent, ReactNode } from "react";
 import { factsUsedAt, type FactUses } from "./story";
 import { useActiveBeat } from "./StoryProgress";
 
@@ -31,9 +31,28 @@ export function PersonCardButton({ uses }: { uses: Pick<FactUses, "basis" | "pre
 
 // The card as a bottom sheet below the breakpoint (a native popover, so it opens without
 // scripts) with its own Close control. A link chosen inside the sheet closes it, so the section
-// it goes to is not covered. At the breakpoint globals.css shows the card in its column instead;
+// it goes to is not covered, and so does the sheet when keyboard focus leaves it (Tab past its
+// last control, Shift+Tab before its first): the sheet is not modal, and the control focus moves
+// to would otherwise sit hidden under it. At the breakpoint globals.css shows the card in its column instead;
 // a sheet left open as the width crosses it (a rotated tablet) dims nothing there (max-lg:backdrop).
+// Whether the element is the sheet, shown (a browser without popovers has no such state).
+function isOpenSheet(el: HTMLElement) {
+  try {
+    return el.matches(":popover-open");
+  } catch {
+    return false;
+  }
+}
+
 export function PersonCardPanel({ children }: { children: ReactNode }) {
+  function onBlur(e: FocusEvent<HTMLDivElement>) {
+    const panel = e.currentTarget;
+    const next = e.relatedTarget;
+    // Only a move to another control: a press outside closes it by itself (light dismiss).
+    if (!(next instanceof Node) || panel.contains(next) || !isOpenSheet(panel)) return;
+    panel.hidePopover();
+  }
+
   function onClick(e: MouseEvent<HTMLDivElement>) {
     const panel = e.currentTarget;
     if (!(e.target as Element).closest("a")) return;
@@ -51,6 +70,7 @@ export function PersonCardPanel({ children }: { children: ReactNode }) {
         popover="auto"
         data-person-card
         onClick={onClick}
+        onBlur={onBlur}
         className="inset-x-0 top-auto bottom-0 m-0 max-h-[85svh] w-full max-w-none overflow-y-auto overscroll-contain border-0 border-t border-rule bg-raised px-3 pb-4 text-paper max-lg:backdrop:bg-surround/80"
       >
         <div className="sticky top-0 z-10 -mx-3 mb-1 flex justify-end bg-raised px-3 py-1 lg:hidden">

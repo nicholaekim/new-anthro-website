@@ -4,6 +4,8 @@ This file records a sentence-level edit of the site's written text made on 29 No
 
 Later changes: on 30 November 2026 some passages were changed again. They are the opening's introduction; the Louisiana 2020 outcome, its confidence line and the reflection; the notes on section 2 of the Group Areas Act, in the Johannesburg chapter and in the method note; the São Paulo 2020 notes and the attribution of its rules to IBGE's 2016 and 2018 manuals; and the method note and the bibliography. This record is otherwise kept as it was on 29 November, so for those passages the current wording is in `site/src/content/`, not in the "After" text below.
 
+A second sentence-level edit, also of 30 November 2026, is recorded in `docs/editorial-pass-2026-11-30.md`.
+
 ## What the edit was and was not
 
 The edit covered grammar, syntax, clarity, flow and tone: long sentences were split, semicolons and colons used to chain clauses were replaced by full stops or ordinary conjunctions, and wording was made plainer. It did not add a fact, an example, an argument, an interpretation or a source, and it did not write a replacement reflection or conclusion.

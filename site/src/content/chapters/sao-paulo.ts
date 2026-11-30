@@ -51,7 +51,7 @@ export const saoPaulo: Chapter = {
       reference:
         "Accession number BR_RJANRIO_PH_0_FOT_03819_0004 (Fundo Correio da Manhã); https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_S%C3%A3o_Paulo,_Fundo_Correio_da_Manh%C3%A3.tif; also published by the Arquivo Nacional at https://www.flickr.com/photos/arquivonacionalbrasil/29962135408/, where the reference is written BR_RJANRIO_PH_0_FOT_03819_004 and the date August 1958",
       rights:
-        "Public domain, as stated on the Wikimedia Commons file page: \"This media is a faithful reproduction of public domain multimedia and it was the result of a GLAM partnership between the Arquivo Nacional and the Wikimedia Users Group in Brazil.\" Requested attribution: \"Domínio público / Acervo Arquivo Nacional\" (English: \"Public domain / Arquivo Nacional Collection\"). The Arquivo Nacional's own Flickr page for the same photograph shows the licence \"All rights reserved.\"",
+        "Public domain, as stated on the Wikimedia Commons file page: \"This media is a faithful reproduction of public domain multimedia and it was the result of a GLAM partnership between the Arquivo Nacional and the Wikimedia Users Group in Brazil.\" Requested attribution: \"Domínio público / Acervo Arquivo Nacional\" (English: \"Public domain / Arquivo Nacional Collection\"). The Arquivo Nacional's own Flickr page for the same photograph shows the licence \"All rights reserved.\" The Arquivo Nacional's page on the Correio da Manhã collection says: \"Reproduções podem ser solicitadas conforme as normas vigentes, que incluem a assinatura, em duas vias, de termo de responsabilidade pelo uso da imagem, no qual está explícita a proibição de repasse das reproduções a terceiros.\" (English: \"Reproductions may be requested under the rules in force, which include signing, in two copies, a statement of responsibility for the use of the image, in which the ban on passing the reproductions on to third parties is explicit.\") (https://www.gov.br/arquivonacional/pt-br/servicos/acervos/copy_of_acervos-mais-consultados/correio-da-manha, accessed 30 November 2026).",
       alterations: slot("any alteration you made"),
     },
     contentNote: null,
@@ -78,6 +78,7 @@ export const saoPaulo: Chapter = {
         creator:
           "Instituto Brasileiro de Geografia e Estatística (IBGE), Conselho Nacional de Estatística, Serviço Nacional de Recenseamento",
         title: "Censo demográfico: Instruções ao recenseador (Recenseamento Geral de 1950)",
+        titleLang: "pt",
         holder: "IBGE Biblioteca (digital library of the Instituto Brasileiro de Geografia e Estatística)",
         reference:
           "Form number C. D. 1.30, printed on the cover; IBGE digital library file doc46.pdf. Passages from printed pages 11 and 28.",
@@ -115,6 +116,7 @@ export const saoPaulo: Chapter = {
       provenance: {
         creator: "Serviço Nacional de Recenseamento, Divisão Técnica (Brazil)",
         title: "Censo demográfico 1950: Código para uso do codificador",
+        titleLang: "pt",
         holder: "IBGE Biblioteca (digital library of the Instituto Brasileiro de Geografia e Estatística)",
         reference:
           "No form number printed on the cover; IBGE digital library file doc48.pdf. Passages from the cover (item 4) and PDF page 8.",
@@ -150,7 +152,7 @@ export const saoPaulo: Chapter = {
   outcome: {
     level: "low",
     text:
-      "Someone first declares a colour. If the person heads their household, or is enumerated on their own in a collective dwelling, they answer for themself. Otherwise the head of the family, or a stand-in such as a spouse or eldest child, answers for them. The card does not say which. The word written down then decides the code. How the person describes themself counts only if the declarant reports that description. The instructions list no answers for question 8. The code numbers 'Parda — Mulata' as 4 and 'Mestiço' as 7, so the result depends on the Portuguese word used. The code gives no rule for a word it does not list. The other three facts on the card play no part. Apart from applying 'Amarela' only to people 'de raça amarela' and their descendants, the rule asks for no ancestry, standing among neighbours or papers.",
+      "Someone first declares a colour. If the person heads their household, or is enumerated on their own in a collective dwelling, they answer for themself. Otherwise the head of the family, or a stand-in such as a spouse or eldest child, answers for them. The card does not say which. The word written down then decides the code. How the person describes themself counts only if the declarant reports that description. The instructions list no answers for question 8. In the code, 'Parda — Mulata' is number 4 and 'Mestiço' number 7, so the result depends on the Portuguese word used. The code gives no rule for a word it does not list. The other three facts on the card play no part. Apart from applying 'Amarela' only to people 'de raça amarela' and their descendants, the rule asks for no ancestry, standing among neighbours or papers.",
     confidence:
       "Low. The result turns on who answers and which word they give, then on how that word is coded, and the card settles none of these.",
     citation:
@@ -178,6 +180,7 @@ export const saoPaulo: Chapter = {
         creator:
           "Instituto Brasileiro de Geografia e Estatística (IBGE), Diretoria de Pesquisas, Coordenação de Trabalho e Rendimento",
         title: "Pesquisa Nacional por Amostra de Domicílios Contínua: Manual básico da entrevista (August 2018 edition)",
+        titleLang: "pt",
         holder: "IBGE Biblioteca (digital library of the Instituto Brasileiro de Geografia e Estatística)",
         reference: "IBGE digital library file doc5609.pdf; passage on page 61. No other reference number stated.",
         rights:
@@ -188,11 +191,11 @@ export const saoPaulo: Chapter = {
       annotations: [
         {
           id: "sao-paulo-present-instrument-annotation-1",
-          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone from 17 March 2020, according to IBGE's note of 6 August 2020. IBGE's core questionnaire headed '2018 (1 Trimestre) – ATUAL' ('2018 (first quarter) – current') asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020.",
+          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone from 17 March 2020, according to IBGE's note of 6 August 2020. IBGE's survey pages as archived in 2020 linked a complete questionnaire headed 'Questionário Completo 13/02/2017' ('Complete questionnaire 13/02/2017') and a basic questionnaire headed 'Questionário Básico para à Internet - 21 03 2018' ('Basic questionnaire for the internet - 21 03 2018'). Both ask 'Cor ou raça' with these five options at each of the five interviews, and the first also records who gave the information. A later IBGE file headed '2018 (1 Trimestre) – ATUAL' ('2018 (first quarter) – current'), first archived in July 2023, shows the same question. IBGE's dictionary of the 2020 fifth-visit microdata lists a sixth value for this question, 'Ignorado' ('unknown'). No document found says how an answer comes to be recorded so. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020. The same note says the survey was designed to be collected face to face, and that there was even a guideline that it not be done by telephone. IBGE's technical notes on the survey of 28 May, 6 August and 31 August 2020, and its note announcing figures on the work of children and adolescents, do not mention the colour or race question.",
         },
         {
           id: "sao-paulo-present-instrument-annotation-2",
-          text: "This August 2018 edition is the latest edition from before 2020 found in IBGE's library. No edition dated between August 2018 and June 2022 was found there. IBGE's survey page, as archived through 2020, listed the October 2016 edition as the interview manual, and it linked this August 2018 edition by May 2021. The two editions give the same instruction on colour or race, except that only the 2018 edition adds the note on 'Amarela'. No IBGE instructions for telephone interviews were found, and the edition interviewers used in 2020 is not confirmed. In the transcription, a vertical bar marks the break between the option and description columns of the manual's table.",
+          text: "This August 2018 edition is the latest edition from before 2020 found in IBGE's library. No edition dated between August 2018 and June 2022 was found there. IBGE's survey page, as archived through 2020, listed the October 2016 edition as the interview manual, and it linked this August 2018 edition by May 2021. The earliest archived copy of the 2018 edition found is from 10 July 2021. The two editions give the same instruction on colour or race, except that only the 2018 edition adds the note on 'Amarela'. No IBGE instructions for telephone interviews were found, and the edition interviewers used in 2020 is not confirmed. In the transcription, a vertical bar marks the break between the option and description columns of the manual's table.",
         },
       ],
       gapNote: null,
@@ -212,7 +215,7 @@ export const saoPaulo: Chapter = {
     outcome: {
       level: "moderate",
       text:
-        "Under IBGE's 2016 and 2018 manuals, the procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. The person's own description is only the starting point. When asked, the person says 'mixed', but this is not one of the five options. To be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'. Neither manual gives a rule for an answer outside the five options, and neither lets the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. The other three facts on the card play no part. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, standing among neighbours or documents.",
+        "Under IBGE's 2016 and 2018 manuals, the procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. The person's own description is only the starting point. When asked, the person says 'mixed', but this is not one of the five options. Under the manuals' instructions, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena' for the answer to be recorded. Neither manual gives a rule for an answer outside the five options, and neither lets the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. The other three facts on the card play no part. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, standing among neighbours or documents.",
       confidence:
         "Moderate. The procedure is stated plainly, but which of the five options the person would choose cannot be read from the card. Which edition of the manual governed interviews in 2020 was not confirmed, and the card does not say who would answer.",
       citation:
@@ -231,6 +234,6 @@ export const saoPaulo: Chapter = {
         accessed,
     },
     reflection:
-      "In 1950 the official question in São Paulo was answered with a word supplied by a declarant, often the head of the family. By 2020, as IBGE's 2016 and 2018 manuals describe it, the answer was a choice among five read-out options, made by the person or another informant. At both dates the state asked for a declaration rather than evidence. Apart from the rule on 'Amarela', neither instruction asks about ancestry, neighbours or papers, so the other three facts on the card stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word, which could be one such as 'Mestiço', against a numbered list after the interview. In 2020 the sorting happens during the interview itself, because whoever answers must fit 'mixed' into one of the five listed categories.",
+      "In 1950 the official question in São Paulo was answered with a word supplied by a declarant, often the head of the family. By 2020, as IBGE's 2016 and 2018 manuals describe it, the answer was a choice among five read-out options, made by the person or another informant. At both dates the state asked for a declaration rather than evidence. Apart from the rule on 'Amarela', neither instruction asks about ancestry, neighbours or papers, so the other three facts on the card stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word (it could be, for instance, 'Mestiço') against a numbered list after the interview. As the manuals describe it, in 2020 the sorting happens during the interview itself, because whoever answers is to fit 'mixed' into one of the five listed categories.",
   },
 };

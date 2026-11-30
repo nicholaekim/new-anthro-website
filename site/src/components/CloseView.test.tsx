@@ -162,11 +162,16 @@ describe("CloseView with highlights", () => {
     const user = userEvent.setup();
     const dialog = await openView(item, highlights);
     const names = within(dialog).getByRole("list", { name: "Highlights" });
-    await user.click(within(names).getByRole("button", { name: "Paragraph 1" }));
+    // Each name begins with the number shown beside it, as on the outline over the page.
+    expect(within(names).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["1. Paragraph 1", "2. Paragraph 2"]);
+    // The same names as the outlines over the page.
+    const outlines = [...dialog.querySelectorAll("[data-highlight]")].map((b) => b.getAttribute("aria-label"));
+    if (outlines.length) expect(outlines).toEqual(["1. Paragraph 1", "2. Paragraph 2"]);
+    await user.click(within(names).getByRole("button", { name: "1. Paragraph 1" }));
     expect(dialog.querySelectorAll('[data-annotation][aria-current="true"]')).toHaveLength(1);
-    await user.click(within(names).getByRole("button", { name: "Paragraph 2" }));
-    expect(within(names).getByRole("button", { name: "Paragraph 2" })).toHaveAttribute("aria-current", "true");
-    expect(within(names).getByRole("button", { name: "Paragraph 1" })).not.toHaveAttribute("aria-current");
+    await user.click(within(names).getByRole("button", { name: "2. Paragraph 2" }));
+    expect(within(names).getByRole("button", { name: "2. Paragraph 2" })).toHaveAttribute("aria-current", "true");
+    expect(within(names).getByRole("button", { name: "1. Paragraph 1" })).not.toHaveAttribute("aria-current");
     expect(dialog.querySelectorAll('[data-annotation][aria-current="true"]')).toHaveLength(0);
   });
 
@@ -423,7 +428,7 @@ describe("CloseView opened from beat 6's stage", () => {
     const dialog = dialogOf(container);
     expect(dialog).toContainElement(document.activeElement as HTMLElement);
     // The page's highlights are still drawn in the close view itself.
-    expect(within(dialog).getByRole("button", { name: "Paragraph 1" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "1. Paragraph 1" })).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: /^close$/i }));
     expect(document.activeElement).toBe(opener);
   });

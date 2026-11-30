@@ -27,10 +27,17 @@ export function HighlightList({
             data-highlight-opener={opensDialog ? h.id : undefined}
             aria-haspopup={opensDialog ? "dialog" : undefined}
             aria-current={numbered && h.id === selectedId ? "true" : undefined}
+            // In the close view the number is part of the name, given exactly as on the outline over
+            // the page ("1. Paragraph 150", ViewerStage), so the two cannot read differently.
+            aria-label={numbered ? `${i + 1}. ${h.label}` : undefined}
             onClick={(e) => onChoose(h.id, e)}
             className="target quiet gap-1.5 px-2 text-sm aria-[current=true]:border-(--soft) aria-[current=true]:no-underline"
           >
-            {numbered && <span aria-hidden data-highlight-number className="soft tabular-nums">{i + 1}</span>}
+            {numbered && (
+              <span aria-hidden data-highlight-number className="soft tabular-nums">
+                {i + 1}
+              </span>
+            )}
             {h.label}
           </button>
         </li>
