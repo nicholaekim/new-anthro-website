@@ -5,6 +5,7 @@ import {
   COMPACT_QUERY,
   headerScript,
   MOTION_QUERY,
+  panelFits,
   pinsFit,
   ROOM_ATTR,
   roomFor,
@@ -77,6 +78,17 @@ describe("roomFor: a short window's memory", () => {
     // Tall stays tall down to 20em.
     expect(roomFor(568, 324, 16, undefined, "narrow tall")).toBe("narrow tall");
     expect(roomFor(568, 319, 16, undefined, "narrow tall")).toBe("narrow short");
+  });
+});
+
+describe("panelFits", () => {
+  it("fits while the lowest content ends at or above the slot's bottom (half a pixel for rounding)", () => {
+    expect(panelFits(700, 728)).toBe(true);
+    expect(panelFits(728, 728)).toBe(true);
+    expect(panelFits(728.5, 728)).toBe(true);
+    expect(panelFits(729, 728)).toBe(false);
+    // The text-spacing override at 1280 by 800: São Paulo's panel ended 375 to 425px under the bar.
+    expect(panelFits(1142 - 40, 767 - 40)).toBe(false);
   });
 });
 

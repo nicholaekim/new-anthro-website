@@ -170,6 +170,47 @@ describe("motion clean-up on the real chapter pages", () => {
     }
   });
 
+  // Beat 6's pinned content must fit the slot the pin leaves it (nothing scrolls inside the pin).
+  // jsdom has no layout: the slot's height (the pinned wrapper's clientHeight) is stubbed, and the
+  // content's rects are the stub of placeLaterSectionsBelowTheView (100px tall, from the
+  // wrapper's own top). The browser sweep is the real check.
+  function slotHeight(height: number) {
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(function (this: HTMLElement) {
+      return this.hasAttribute("data-change-of-date") ? height : 0;
+    });
+  }
+
+  it("keeps beat 6 pinned while its content fits the slot", async () => {
+    slotHeight(10000);
+    const { container, ScrollTrigger } = await renderFull("louisiana");
+    await act(async () => {
+      await twoFrames();
+      ScrollTrigger.refresh();
+      await twoFrames();
+    });
+    expectPins(container, ScrollTrigger.getAll());
+  });
+
+  it("takes beat 6's pin down when its content does not fit, and leaves nothing of it behind", async () => {
+    slotHeight(50);
+    const { container, ScrollTrigger, chapter } = await renderFull("louisiana");
+    const beat6 = () => ScrollTrigger.getAll().filter((t) => t.vars.pin && container.querySelector('section[data-beat="6"]')?.contains(t.trigger ?? null));
+    const range = container.querySelector<HTMLInputElement>('section[data-beat="6"] [data-era-control] input');
+    if (range) fireEvent.change(range, { target: { value: String(chapter.presentYear) } });
+    await act(async () => {
+      await twoFrames();
+      await twoFrames();
+    });
+    expect(beat6()).toEqual([]);
+    expect(container.querySelector("[data-change-of-date]")).not.toHaveAttribute("data-pinned");
+    expect(container.querySelector('section[data-beat="6"] .pin-spacer')).toBeNull();
+    expect(container.querySelector("[data-change-of-date]")?.getAttribute("style")).toBeNull();
+    expect(range?.value).toBe(String(chapter.historicalYear));
+    expect(container.querySelector("[data-date-indicator]")).toHaveTextContent(String(chapter.historicalYear));
+    // Beat 2's pin is not affected.
+    expect(ScrollTrigger.getAll().some((t) => t.vars.pin && container.querySelector('section[data-beat="2"]')?.contains(t.trigger ?? null))).toBe(true);
+  });
+
   it("leaves no style attribute on the person card's bars once their emphasis has drawn, nor after Motion is turned off", async () => {
     const { container } = await renderFull("louisiana");
     // Scroll to beat 4: sections up to it are at the top of the view, the rest far below.
