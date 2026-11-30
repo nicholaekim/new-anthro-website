@@ -33,6 +33,15 @@ describe("NavMenu", () => {
     expect(container.querySelectorAll("summary, button")).toHaveLength(1);
   });
 
+  // At 320 by 568 with 200% text the panel ran 200px past the window, sideways and below, with
+  // nothing to scroll: its least width now gives way to the window's, and it scrolls inside.
+  it("keeps its panel within the window, scrolling inside it", () => {
+    const { container } = render(<NavMenu links={menuLinks} />);
+    const panel = container.querySelector('nav[aria-label="Site"]');
+    expect(panel).toHaveClass("min-w-[min(16rem,calc(100vw-1rem))]", "max-w-[calc(100vw-1rem)]", "overflow-y-auto", "overscroll-contain");
+    expect(panel?.className).toMatch(/max-h-\[calc\(100svh-/);
+  });
+
   it("lists the opening, the four chapters and the ending, in order", () => {
     const { container } = render(<NavMenu links={menuLinks} />);
     const links = [...container.querySelectorAll("a")];

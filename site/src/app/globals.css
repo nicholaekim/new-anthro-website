@@ -325,7 +325,17 @@ html[data-motion="full"] :is(a, button, summary, input, [data-item]) {
     font-weight: 600;
   }
 }
-:is([data-emphasis="historical"] [data-era-mark="historical"], [data-emphasis="present"] [data-era-mark="present"]) {
+:is([data-emphasis="historical"] [data-era-mark="historical"], [data-emphasis="present"] [data-era-mark="present"]) [data-mark-label] {
+  font-weight: 600;
+}
+/* Each mark's words keep the width of their bold form, so emphasis never rewraps a fact (with
+   touch at 1024px it pushed "See the rule" to a new line and moved the facts below by 16px). */
+[data-mark-label]::after {
+  content: attr(data-mark-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
   font-weight: 600;
 }
 

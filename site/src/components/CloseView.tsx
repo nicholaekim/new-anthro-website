@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { highlights as allHighlights, type Highlight } from "@/content/regions";
 import { isSlot } from "@/content/slot";
 import type { Item } from "@/content/types";
+import { focusWithoutScroll } from "@/motion/pinFocus";
 import { DocumentViewer } from "./viewer/DocumentViewer";
 import { HighlightList } from "./viewer/HighlightList";
 
@@ -55,7 +56,7 @@ export function CloseView({
     setOpen(null);
     // Without scrolling: in beat 6's pin, or after a click on a tall page image, the page stays
     // where the reader left it.
-    openerRef.current?.focus({ preventScroll: true });
+    if (openerRef.current) focusWithoutScroll(openerRef.current);
   }
 
   // An item with no image, no transcription and no annotations has nothing more to show close
@@ -64,7 +65,9 @@ export function CloseView({
 
   const words = opener ?? "Open close view";
   return (
-    <div className={opener ? "shrink-0" : "flex flex-col gap-3"}>
+    // Beside its label in beat 6 the opener wraps to a row of its own when there is no room, and
+    // its words wrap there too (at 200% text it ran 100px past the window at 1280).
+    <div className={opener ? "min-w-0" : "flex flex-col gap-3"}>
       <div className="-mx-2 flex flex-wrap gap-x-2">
         <button
           type="button"

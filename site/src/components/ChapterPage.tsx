@@ -46,7 +46,9 @@ export function ChapterPage({
       className={`grid pb-28 ${card ? "lg:grid-cols-[21rem_1fr]" : ""}`}
     >
       <StartAtTop />
-      <SectionReveals className={card ? "lg:col-start-2" : undefined}>
+      {/* min-w-0: a pin's spacer has a whole-pixel width (870px in an 869.6px column at 1280); as the
+          grid item's least width it widened the column past the window, a 0.8px sideways scroll. */}
+      <SectionReveals className={card ? "min-w-0 lg:col-start-2" : "min-w-0"}>
         <ChapterCard chapter={chapter} number={position?.number} />
         <PlacePhotograph chapter={chapter} />
         <ItemsBeat items={chapter.items} />

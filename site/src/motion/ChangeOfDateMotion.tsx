@@ -274,7 +274,9 @@ export function ChangeOfDateMotion({
   return (
     <section data-beat="6" id="beat-6" aria-labelledby="beat-6-heading" className="beat">
       <div ref={wrapper} data-change-of-date data-enhanced={enhanced ? "" : undefined} className="flex flex-col gap-5">
-        <div data-stage-head className="flex items-end justify-between gap-4">
+        {/* flex-wrap: with large text the date takes a line of its own rather than widening the page
+            (at 200% text it ran 86px past the window at 1280 in Tobique's pin). */}
+        <div data-stage-head className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           {intro}
           {enhanced && (
             <p ref={date} aria-hidden data-date-indicator className="font-title font-light leading-none tabular-nums">

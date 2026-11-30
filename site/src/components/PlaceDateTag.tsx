@@ -41,7 +41,8 @@ export function PlaceDateTag({
         data-tag-era={present ? "present" : "historical"}
         // Tighter tracking than other labels and no wrapping: the longest tag stays on one line at 320
         // wide, so it never grows past the top scroll padding.
-        className="caps max-w-[calc(100vw-1rem)] whitespace-nowrap border [--caps-track:0.06em] border-rule bg-raised px-2 py-1 text-right text-paper lg:border-0 lg:border-l lg:bg-transparent lg:pl-3 lg:pr-0"
+        // tabular-nums: the year changes in place (1950 to 2020) without moving the place name.
+        className="caps max-w-[calc(100vw-1rem)] whitespace-nowrap tabular-nums border [--caps-track:0.06em] border-rule bg-raised px-2 py-1 text-right text-paper lg:border-0 lg:border-l lg:bg-transparent lg:pl-3 lg:pr-0"
       >
         {place}, {present ? presentYear : historicalYear}
       </p>

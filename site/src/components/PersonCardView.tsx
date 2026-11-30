@@ -52,7 +52,7 @@ export function PersonCardView({ person, chapter = null }: { person: PersonCard;
                   {marks.map((m) => (
                     <li key={m.era} data-era-mark={m.era} className="flex flex-wrap items-center gap-x-2">
                       <span aria-hidden className={`block size-2 shrink-0 ${m.used ? "bg-ink" : "border border-ink-soft"}`} />
-                      <span className={m.used ? "text-ink" : "soft"}>{m.label}</span>
+                      <span data-mark-label={m.label} className={m.used ? "text-ink" : "soft"}>{m.label}</span>
                       {m.used && (
                         <a href={`#beat-${m.beat}`} className="target quiet text-ink hover:text-interface-deep">
                           <span aria-hidden>See the rule</span>
