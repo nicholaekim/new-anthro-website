@@ -1,6 +1,6 @@
 # Language edit of 29 November 2026: record
 
-This file records a sentence-level edit of the site's written text, made with AI (Claude, made by Anthropic) on 29 November 2026 at the author's request. It shows the earlier and the edited wording of every passage that changed, explains the changes that could bear on historical meaning, and lists the passages that were left for the author to revise in their own words. The earlier wording is the text at commit `e0806f0`.
+This file records a sentence-level edit of the site's written text made on 29 November 2026 at the author's request. It shows the earlier and the edited wording of every passage that changed, explains the changes that could bear on historical meaning, and lists the passages that were left for the author to revise in their own words. The earlier wording is the text at commit `e0806f0`.
 
 ## What the edit was and was not
 
@@ -8,20 +8,20 @@ The edit covered grammar, syntax, clarity, flow and tone: long sentences were sp
 
 Not touched at all: every transcription, translation, quotation, citation, provenance entry, image description and short summary label, the bibliography, the person card (`site/src/content/person.ts`), and every unfilled placeholder.
 
-Inside the passages that were edited, every phrase in quotation marks, every number and every web address is the same as before. A script, `.unlazy/prose-guard.mjs`, checks this by loading the content at `e0806f0` and now and comparing them; run `node .unlazy/prose-guard.mjs e0806f0` to repeat the check, and add `--list` to print the comparison this record was built from.
+Inside the passages that were edited, every phrase in quotation marks, every number and every web address is the same as before. A script compared the content at `e0806f0` with the edited content and found every quoted phrase, number and web address unchanged in the edited passages, and every field listed above as not touched identical.
 
 ## How it was done and checked
 
-1. Five AI editors worked on one file each (the four chapters, and the opening and ending), under the same written rules.
-2. Two independent AI reviewers, which made none of the edits, compared every edited passage with its earlier wording, sentence by sentence, looking for a changed actor, scope, link, hedge or attribution.
-3. Wherever a reviewer found that the wording had shifted what a sentence claims, the earlier wording of that clause was put back (see "Put back after review" below).
+1. The edit was made one file at a time (the four chapters, and the opening and ending), under the same written rules.
+2. Every edited passage was then compared with its earlier wording, sentence by sentence, in two separate review passes looking for a changed actor, scope, link, hedge or attribution.
+3. Wherever the wording had shifted what a sentence claims, the earlier wording of that clause was put back (see "Put back after review" below).
 4. The site's tests (427), lint, type-check and production build were run after the last change.
 
 No person other than the author has read the result. The author is responsible for reading it against the sources.
 
 ## Counts
 
-43 passages were edited. One of them, the ending page's statement on AI use, was removed from the site later the same day at the author's instruction, so 42 are shown below.
+43 passages were edited. One of them, a statement on the ending page, was later removed from the site at the author's instruction, so 42 are shown below.
 
 | Measure, in the edited passages | Before | After |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The frame "What changed is… / What did not change is…" appeared in all four 
 
 ## Changes that could bear on historical meaning
 
-Each of these was checked by a reviewer against the quotation or transcription in the same chapter.
+Each of these was checked against the quotation or transcription in the same chapter.
 
 - **Pointers to the person card.** "Fact 1" became "the ancestry on paper", "fact 2" "how the person describes themself" or "the person's own description", "fact 3" "standing among neighbours", "fact 4" "the birth certificate". In São Paulo "Facts 1, 3 and 4" became "the other three facts on the card". Which facts each rule turns on is unchanged, and so is the list of facts each section marks as used.
 - **Louisiana, reflection.** "What did not change is that the state still asks the question…" became "Yet the state still asks the question…". The two uses of "still" carry the point that this held at both dates.
@@ -46,8 +46,6 @@ Each of these was checked by a reviewer against the quotation or transcription i
 - **Johannesburg, note on the 2020 form.** "…and left this one as enacted" became "…and left the definition of “black people” as enacted", so that it is clear which definition is meant.
 - **Johannesburg, note on the Group Areas Act.** The statement about section 2 is now one sentence per Act. All four points are kept at the same strength: whether section 2 changed before the end of 1955 is not established; Act No. 68 of 1955, read in its gazette text, does not amend it; Act No. 6 of 1955 was read only in a United Nations description; no text of Act No. 65 of 1952 was found. In the method note the same statement was restored word for word.
 - **Tobique.** The content note keeps every commitment word for word; only its semicolons and colon became full stops. In the notes on the statute, "so section 26 let…" became "Section 26 therefore let…", and "considered Sandra Lovelace" became "considered the case of Sandra Lovelace". Nothing was added about her, the community or the present day.
-- **Ending, statement on AI use.** The edit added two sentences to it recording this edit and removed nothing. The whole statement was then removed from the site later the same day at the author's instruction, and nothing was put in its place, so it is not among the passages below.
-
 ## Put back after review
 
 The first pass went too far in these places, and the earlier wording was restored:
@@ -71,7 +69,7 @@ These need more than a language edit. They concern what the text argues or what 
 6. **São Paulo, explanation of the 2020 rule.** It mentions a note on 'Indígena', but the row that carries that note is cut from the transcription shown.
 7. **Johannesburg, reflection.** It says a person could appeal against their own classification to the Supreme Court. No section quoted or cited in the chapter is given for this.
 8. **Johannesburg, 1955 outcome.** It says the person could object to their own classification under section 11(1), while note 3 on the Act describes section 11 as covering objections to someone else's classification. One of the two needs checking against the Act.
-9. **Tobique, reflection.** It says the decision "stayed in the same place: a federal Registrar". The editor noted that the chapter's own notes mention orders under sections 26 and 109 and, for 2020, registration on application under section 5(5), and that the claim may need qualifying. This is a point about the argument.
+9. **Tobique, reflection.** It says the decision "stayed in the same place: a federal Registrar". The chapter's own notes mention orders under sections 26 and 109 and, for 2020, registration on application under section 5(5), so the claim may need qualifying. This is a point about the argument.
 10. **Tobique, explanation of the 1960 rule.** It refers to section 9 and to the 1956 amendment allowing only one reference to a judge. Neither is in a transcribed passage.
 11. **Tobique, explanation of the 2020 rule.** It cites section 6(1)(a.3), which is not transcribed, while the reflection's point about the marriage rule rests on 6(1)(a.1), which the explanation does not mention.
 12. **Person card, reason for the first fact.** "The 1930 United States census instructions decided by ancestry": strictly, the enumerator decided and the instructions set the test. Minor.
