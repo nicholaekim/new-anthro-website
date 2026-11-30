@@ -42,11 +42,11 @@ export const johannesburg: Chapter = {
       title: "Aerial view of Johannesburg (Italian: \"Veduta aerea di Johannesburg\")",
       holder: "Archivio Storico del Touring Club Italiano (Milan); digital copy on Wikimedia Commons",
       reference:
-        "Touring Club Italiano BBs 232; Wikimedia Commons file \"Photo Aerial view of Joannesburg 1954 - Touring Club Italiano BBs 232.jpg\", https://commons.wikimedia.org/wiki/File:Photo_Aerial_view_of_Joannesburg_1954_-_Touring_Club_Italiano_BBs_232.jpg (original file https://upload.wikimedia.org/wikipedia/commons/3/32/Photo_Aerial_view_of_Joannesburg_1954_-_Touring_Club_Italiano_BBs_232.jpg); dated 1954 on the file page",
+        "Touring Club Italiano BBs 232 (accession number on Wikimedia Commons: \"BBs_232.jpg\"); Wikimedia Commons file \"Photo Aerial view of Joannesburg 1954 - Touring Club Italiano BBs 232.jpg\", https://commons.wikimedia.org/wiki/File:Photo_Aerial_view_of_Joannesburg_1954_-_Touring_Club_Italiano_BBs_232.jpg (original file https://upload.wikimedia.org/wikipedia/commons/3/32/Photo_Aerial_view_of_Joannesburg_1954_-_Touring_Club_Italiano_BBs_232.jpg); dated 1954 on the file page",
       rights:
         "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/; published on Wikimedia Commons with permission from Touring Club Italiano (VRT ticket #2022090510003181). Credit: Touring Club Italiano.",
       alterations:
-        "Scan of 3298 by 2440 pixels resized to 2000 by 1480 pixels and saved as JPEG; not cropped, colourised or retouched.",
+        "Scan of 3298 by 2440 pixels resized to 2000 by 1480 pixels and saved as JPEG; on the page, served by the site in a web image format; not cropped, colourised or retouched.",
     },
     contentNote: null,
     annotations: [],
@@ -82,7 +82,7 @@ export const johannesburg: Chapter = {
       annotations: [
         {
           id: "johannesburg-item-1-annotation-1",
-          text: "This is the wording as enacted in 1950. Parliament passed several Population Registration Amendment Acts in later years, so later versions of these definitions should not be read back into 1955.",
+          text: "This is the wording as enacted in 1950. Parliament passed several Population Registration Amendment Acts in later years, so later versions of these definitions should not be read back into 1955. The numeral printed after each definition, such as \"(iv)\", is kept as it appears in the source.",
         },
         {
           id: "johannesburg-item-1-annotation-2",
@@ -90,7 +90,7 @@ export const johannesburg: Chapter = {
         },
         {
           id: "johannesburg-item-1-annotation-3",
-          text: "Section 11 let a person object in writing to the Director against their own classification, and let anyone object to someone else's on depositing ten pounds. The Director referred objections to a board for decision. The numeral printed after each definition, such as \"(iv)\", is kept as it appears in the source.",
+          text: "Section 11 let a person object in writing to the Director against their own classification, and let anyone object to someone else's on depositing ten pounds. The Director referred objections to a board for decision.",
         },
       ],
       gapNote: null,
@@ -124,7 +124,7 @@ export const johannesburg: Chapter = {
         },
         {
           id: "johannesburg-item-2-annotation-2",
-          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950. Section 2 of the Group Areas Amendment Act, No. 65 of 1952, amended it before 1955. It added sub-paragraphs (b)(iii) and (c)(iii), which placed in the \"native group\" or the \"coloured group\" \"any white man\" married to, or cohabiting with, a woman who was a member of that group. It also inserted \"or (iii)\" after \"(ii)\" in paragraph (a), and replaced \"a native group\" with \"the native group\" in sub-paragraph (b)(ii). None of the words shown here was changed in 1952. The Group Areas Amendment Act, No. 6 of 1955, and the Group Areas Further Amendment Act, No. 68 of 1955, did not amend section 2. Each Act was read in its gazette text.",
+          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950. Section 2 of the Group Areas Amendment Act, No. 65 of 1952, amended this section before 1955. It added sub-paragraphs (b)(iii) and (c)(iii), which placed in the \"native group\" or the \"coloured group\" \"any white man\" married to, or cohabiting with, a woman who was a member of that group. It also inserted \"or (iii)\" after \"(ii)\" in paragraph (a), and replaced \"a native group\" with \"the native group\" in sub-paragraph (b)(ii). None of the words shown here was changed in 1952. The Group Areas Amendment Act, No. 6 of 1955, and the Group Areas Further Amendment Act, No. 68 of 1955, did not amend section 2. Each Act was read in its gazette text.",
         },
       ],
       gapNote:
@@ -210,13 +210,13 @@ export const johannesburg: Chapter = {
       text:
         "This applies only if the person works for a designated employer, which the card does not state. The form asks the person to mark with an \"X\" the \"categories\" they belong to, and it lists \"African\", \"Coloured\", \"Indian\" and \"White\". The answer starts from how the person describes themself, but \"mixed\" is not offered. The form does not limit the person to one box or say what to do if more than one applies, and regulation 8(2) allows the person to add information. The form does not ask about appearance, standing among neighbours or ancestry. If the person refused to complete the form or the answer were inaccurate, the employer could use \"reliable historical and existing data\", but the birth certificate the person holds has no race entry. Whether the person falls in a \"designated group\" also depends on citizenship, which the card does not state.",
       confidence:
-        "Low. The form records what the person declares, and the card says only that they describe themself as \"mixed\", a term the form does not offer, so which box or boxes they would mark cannot be known from the card. Nor does the card say whether the employer is a designated one or what the person's citizenship is.",
+        "Low. The form records what the person declares. The card says only that they describe themself as \"mixed\", a term the form does not offer, so the card cannot show which box or boxes they would mark. Nor does the card say whether the employer is a designated one or what the person's citizenship is.",
       citation:
         "Department of Labour, Employment Equity Regulations, 2014, Government Notice No. R. 595, Government Gazette No. 37873, 1 August 2014, reg. 8 and Form EEA1, pp. 9 and 13, " +
         REGS_URL +
         ", accessed 26 November 2026.",
     },
     reflection:
-      "In Johannesburg the first step moved from an official's decision to the person's own declaration between 1955 and 2020. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\". A person could object to their own classification, and anyone could object to someone else's. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, which is used to count a workforce rather than to enter employees in a national register. Two of the Act's categories, \"coloured\" and \"white\" (on the form \"Coloured\" and \"White\"), appear at both dates. The 1950 Act's third, \"native\", is not on the 2020 form, which lists \"African\" and adds \"Indian\". The form has no place for \"mixed\". Neither system leaves the matter entirely to the person. In 1955 the Director classified, a board decided objections, and the Supreme Court heard appeals against one's own classification. In 2020 the regulations let the employer establish the employee's designation from \"reliable historical and existing data\" if the employee refuses or gives inaccurate information.",
+      "In Johannesburg the first step moved from an official's decision to the person's own declaration between 1955 and 2020. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\". A person could object to their own classification, and anyone could object to someone else's. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, which is used to count a workforce rather than to enter employees in a national register. Two of the Act's categories, \"coloured\" and \"white\" (on the form \"Coloured\" and \"White\"), appear at both dates. The 1950 Act's third, \"native\", is not on the 2020 form, which lists \"African\" and adds \"Indian\". The form has no place for \"mixed\". Neither system leaves the matter entirely to the person. In 1955 the Director classified, a board decided objections, and the Supreme Court heard a person's appeal against their own classification. In 2020 the regulations let the employer establish the employee's designation from \"reliable historical and existing data\" if the employee refuses or gives inaccurate information.",
   },
 };
