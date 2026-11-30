@@ -144,11 +144,14 @@ describe("motion clean-up on the real chapter pages", () => {
     // Beat 6 moved on to 2020 before the room changes.
     if (range) fireEvent.change(range, { target: { value: String(chapter.presentYear) } });
 
+    // Every other trigger is measured again (no resize happens to do it).
+    const refresh = vi.spyOn(ScrollTrigger, "refresh");
     await act(async () => {
       document.documentElement.setAttribute("data-room", "wide tall");
       await twoFrames();
     });
 
+    expect(refresh).toHaveBeenCalled();
     expect(pinTriggers()).toEqual([]);
     expect(container.querySelectorAll("[data-pinned], .pin-spacer")).toHaveLength(0);
     // Nothing the pins wrote is left inline on the wrappers they held or the drifting type (the
