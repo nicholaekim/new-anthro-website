@@ -86,3 +86,25 @@ body > header:has(> [data-nav-menu][open]) {
   min-width: 1.6em;
   text-align: left;
 }
+
+/* The header's controls never break inside their words (the body lets long words break anywhere,
+   for web addresses): with large text the header wraps between controls instead. */
+body > header > :is(a, button),
+body > header > details > summary {
+  white-space: nowrap;
+}
+/* On a chapter page narrower than lg, the chapter's position ("Chapter 1 of 4", PlaceDateTag)
+   sits at the right end of the header's rows: the controls keep clear of it, and wrap before
+   they reach it. Its width is about 6.8rem (2.7rem for "1 of 4", under 360px or compact) and
+   0.5rem from the edge; rem follows every way text is enlarged, so the room grows with it. */
+body:has([data-chapter-position]) > header {
+  @variant max-lg {
+    padding-right: 7.3rem;
+  }
+  @media (max-width: 359.98px) {
+    padding-right: 3.25rem;
+  }
+  @variant compact {
+    padding-right: 3.25rem;
+  }
+}

@@ -3,10 +3,10 @@
 /* The stage on phones and tablets, where the viewer is one scrolling column: the image area is
    as tall as the page drawn across the column's width (100cqw over the page's width to height),
    so a wide page leaves no empty band and the passage controls stay near it; never more than
-   the window allows beside the controls, nor less than a usable area. From 1024px the stage
-   fills its column beside the panel. */
-@media (max-width: 1023px) {
-  [data-viewer] [data-viewer-viewport] {
+   the window allows beside the controls, nor less than a usable area. From the lg width (64em,
+   globals.css) the stage fills its column beside the panel. */
+[data-viewer] [data-viewer-viewport] {
+  @variant max-lg {
     flex: none;
     height: max(12rem, min(calc(100cqw / var(--page-ratio, 0.75)), calc(72svh - 9rem), 44rem));
   }
@@ -61,8 +61,9 @@
 [data-zoom-level] {
   white-space: nowrap;
 }
-@media (max-width: 359px) {
-  [data-passage-position] {
+/* Under 22.5em of the reader's text (360px at the default size) the position may wrap. */
+[data-passage-position] {
+  @variant compact {
     white-space: normal;
   }
 }

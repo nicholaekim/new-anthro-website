@@ -37,13 +37,14 @@ export function ChapterPage({
 
   return (
     // The bottom padding (7rem) keeps the last content clear of the fixed story bar, one row of
-    // 2rem, 3.25rem on touch (BeatTicks). Keyed by the chapter, so moving to another chapter
+    // 2rem, 3.25rem on touch (BeatTicks); in a short or compact
+    // window the bar follows the content instead. Keyed by the chapter, so moving to another chapter
     // starts its progress afresh and measures it again.
     <StoryProgressProvider
       key={chapter.slug}
       slug={chapter.slug}
       beats={beats}
-      className={`grid pb-28 ${card ? "lg:grid-cols-[21rem_1fr]" : ""}`}
+      className={`grid pb-28 flow:pb-0 ${card ? "lg:grid-cols-[21rem_1fr]" : ""}`}
     >
       <StartAtTop />
       {/* min-w-0: a pin's spacer has a whole-pixel width (870px in an 869.6px column at 1280); as the
