@@ -106,7 +106,10 @@ export function BeatTicks({ beats }: { beats: readonly number[] }) {
               </li>
             ))}
           </ol>
-          <details ref={list} data-section-list className="relative" onKeyDown={onKeyDown} onBlur={onBlur}>
+          {/* Compact (large text in a narrow window): the list is placed from the bar, which spans the
+              window, rather than from the label, so it is centred in the window and never wider
+              than it (it ran 100px past the edge at 320 by 568 with 200% text). */}
+          <details ref={list} data-section-list className="relative compact:static" onKeyDown={onKeyDown} onBlur={onBlur}>
             <summary className="target quiet list-none gap-2 whitespace-nowrap px-2 no-underline hover:text-interface compact:whitespace-normal compact:[overflow-wrap:normal] [&::-webkit-details-marker]:hidden">
               {/* Read in plain case; shown in capitals, at a fixed least width (the longest label,
                   "06 Change of date"), so the ticks beside it do not shift as it changes. */}
@@ -120,7 +123,7 @@ export function BeatTicks({ beats }: { beats: readonly number[] }) {
               </span>
               <span aria-hidden className="soft">▴</span>
             </summary>
-            <ol className="absolute bottom-full left-1/2 mb-2 flex min-w-52 -translate-x-1/2 flex-col border border-rule bg-raised p-1 shadow-[0_-18px_40px_-16px_rgb(0_0_0/0.8)]">
+            <ol className="absolute bottom-full left-1/2 mb-2 flex min-w-[min(13rem,calc(100vw-1rem))] max-w-[calc(100vw-1rem)] -translate-x-1/2 flex-col border border-rule bg-raised p-1 shadow-[0_-18px_40px_-16px_rgb(0_0_0/0.8)]">
               {beats.map((n) => (
                 <li key={n}>
                   <a
