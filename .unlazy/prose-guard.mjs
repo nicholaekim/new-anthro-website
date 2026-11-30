@@ -89,7 +89,14 @@ const flat = (v, path, out) => {
 const a = flat(before, '', new Map());
 const b = flat(after, '', new Map());
 
-const spans = (s) => new Set(s.match(/“[^”]*”/g) ?? []);
+// Quoted spans: curly double quotes, straight double quotes, and single quotes that open after a
+// non-letter and close before a non-letter (so an apostrophe inside a word is not taken for one).
+const spans = (s) =>
+  new Set([
+    ...(s.match(/“[^”]*”/g) ?? []),
+    ...(s.match(/"[^"]*"/g) ?? []),
+    ...(s.match(/(?<![\p{L}\p{N}])['‘][^'‘’]+['’](?![\p{L}])/gu) ?? []),
+  ]);
 // "Fact 1", "Facts 2 and 3" are pointers to the person card, which an edit may replace with the
 // fact's own label, so their digits are not counted as numbers of the text.
 const numbers = (s) =>
