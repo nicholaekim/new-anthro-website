@@ -6,7 +6,7 @@ import type { CoverState } from "./cover";
 import { MotionProvider } from "./MotionProvider";
 import { MotionReady } from "./MotionReady";
 import { PENDING_ATTR } from "./pending";
-import { Reveal } from "./Reveal";
+import { Reveal, RevealCueContext } from "./Reveal";
 
 // jsdom has no layout, so line splitting means nothing here: watch the constructor instead. Like
 // the real one, the stand-in remembers the target's markup and restores it with innerHTML.
@@ -160,6 +160,29 @@ describe("Reveal keeps React's own nodes", () => {
     onSplitOf()(split.created[0].instance);
     unmount();
     expect(heading?.firstChild).toBe(original);
+  });
+});
+
+describe("Reveal after its sequence has finished", () => {
+  // A chapter reached through the cover has its title focused, which finishes the title page's
+  // sequence; switching Motion off and on again then sets the reveal up with the cue at finish.
+  // The real SplitText calls onSplit inside its constructor and goes on using its split
+  // afterwards, so a reveal that ends inside onSplit broke the page ("This page couldn't load").
+  it("shows the title as it is, unsplit and with nothing inline", () => {
+    const { container } = render(
+      <MotionProvider>
+        <RevealCueContext value="finish">
+          <Reveal>
+            <span>title</span>
+          </Reveal>
+        </RevealCueContext>
+      </MotionProvider>,
+    );
+    const heading = container.querySelector("h1");
+    expect(split.created).toHaveLength(0);
+    expect(heading).toHaveTextContent("title");
+    expect(heading?.querySelector("[style]")).toBeNull();
+    expect(heading).not.toHaveAttribute("style");
   });
 });
 

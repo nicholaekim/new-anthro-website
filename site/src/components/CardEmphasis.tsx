@@ -27,9 +27,15 @@ export function CardEmphasis({ children }: { children: ReactNode }) {
       const bars = (era: Era | null) => (era ? [...el.querySelectorAll(`[data-uses-${era}] [data-fact-bar]`)] : []);
       const on = bars(emphasis);
       const off = bars(before).filter((b) => !on.includes(b));
-      const tween = { ease: HOUSE_EASE, clearProps: "transform" };
+      // clearProps and the revert leave an empty style attribute behind; remove it.
+      const tidy = () =>
+        [...on, ...off].forEach((b) => {
+          if (b.getAttribute("style") === "") b.removeAttribute("style");
+        });
+      const tween = { ease: HOUSE_EASE, clearProps: "transform", onComplete: tidy };
       if (on.length) gsap.fromTo(on, { scaleY: 0 }, { ...tween, scaleY: 1, duration: 0.35 });
       if (off.length) gsap.fromTo(off, { scaleY: 1 }, { ...tween, scaleY: 0, duration: 0.25 });
+      return tidy;
     },
     { scope: ref, dependencies: [emphasis, mode], revertOnUpdate: true },
   );

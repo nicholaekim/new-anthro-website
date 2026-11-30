@@ -212,7 +212,7 @@ One exception to "no hidden starting state in CSS": while the page loads, a shor
 
 To turn one extra off for good, leaving the others:
 
-- title reveals: in `site/src/motion/Reveal.tsx`, change `if (mode !== "full" || !el) return;` to `return;`;
+- title reveals: in `site/src/motion/Reveal.tsx`, change `if (mode !== "full" || !el || cueNow.current === "finish") return;` to `return;`;
 - animated opening: in `site/src/app/page.tsx`, remove the `<OpeningMotion>` wrapper (keep what is inside it), and remove the light and border if you do not want them in the still page either;
 - chapter title page: in `site/src/components/beats/ChapterCard.tsx`, replace `<ChapterEntrance>` with a fragment;
 - section reveals: in `site/src/motion/SectionReveals.tsx`, change `if (mode !== "full" || !root) return;` to `return;`;
