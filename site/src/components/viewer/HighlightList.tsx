@@ -30,7 +30,15 @@ export function HighlightList({
             onClick={(e) => onChoose(h.id, e)}
             className="target quiet gap-1.5 px-2 text-sm aria-[current=true]:border-(--soft) aria-[current=true]:no-underline"
           >
-            {numbered && <span aria-hidden data-highlight-number className="soft tabular-nums">{i + 1}</span>}
+            {/* In the close view the number is part of the name, as on the outline over the page
+                ("1. Paragraph 150"), so the two read alike. */}
+            {numbered && (
+              <span data-highlight-number className="soft tabular-nums">
+                {i + 1}
+                <span className="sr-only">.</span>
+              </span>
+            )}
+            {numbered && " "}
             {h.label}
           </button>
         </li>
