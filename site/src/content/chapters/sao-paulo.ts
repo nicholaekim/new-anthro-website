@@ -9,6 +9,10 @@ const code1950Url = "https://biblioteca.ibge.gov.br/visualizacao/instrumentos_de
 const manual2018 =
   "Instituto Brasileiro de Geografia e Estatística, Diretoria de Pesquisas, Coordenação de Trabalho e Rendimento, Pesquisa Nacional por Amostra de Domicílios Contínua: Manual básico da entrevista (Rio de Janeiro: IBGE, August 2018)";
 const manual2018Url = "https://biblioteca.ibge.gov.br/visualizacao/instrumentos_de_coleta/doc5609.pdf";
+const manual2016 =
+  "Instituto Brasileiro de Geografia e Estatística, Diretoria de Pesquisas, Coordenação de Trabalho e Rendimento, Pesquisa Nacional por Amostra de Domicílios Contínua: Manual básico da entrevista (Rio de Janeiro: IBGE, October 2016)";
+const manual2016Url = "https://biblioteca.ibge.gov.br/visualizacao/instrumentos_de_coleta/doc5361.pdf";
+const accessed2016 = "accessed 30 November 2026.";
 const accessed = "accessed 26 November 2026.";
 
 export const saoPaulo: Chapter = {
@@ -184,11 +188,11 @@ export const saoPaulo: Chapter = {
       annotations: [
         {
           id: "sao-paulo-present-instrument-annotation-1",
-          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone from 17 March 2020, according to IBGE's note of 6 August 2020. IBGE's core questionnaire headed '2018 (1 Trimestre) – Atual' ('2018 (first quarter) – current') asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020.",
+          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone from 17 March 2020, according to IBGE's note of 6 August 2020. IBGE's core questionnaire headed '2018 (1 Trimestre) – ATUAL' ('2018 (first quarter) – current') asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire when collection moved to telephone in March 2020.",
         },
         {
           id: "sao-paulo-present-instrument-annotation-2",
-          text: "This August 2018 edition is the latest edition from before 2020 found in IBGE's library. No edition dated between August 2018 and June 2022 was found there. IBGE's survey page, as archived through 2020, listed the October 2016 edition as the interview manual, and it linked this August 2018 edition by May 2021. The two editions give the same instruction on colour or race, except that only the 2018 edition adds the note on 'Amarela'. No IBGE instructions for telephone interviews were found, so the edition interviewers used in 2020 is not confirmed. In the transcription, a vertical bar marks the break between the option and description columns of the manual's table.",
+          text: "This August 2018 edition is the latest edition from before 2020 found in IBGE's library. No edition dated between August 2018 and June 2022 was found there. IBGE's survey page, as archived through 2020, listed the October 2016 edition as the interview manual, and it linked this August 2018 edition by May 2021. The two editions give the same instruction on colour or race, except that only the 2018 edition adds the note on 'Amarela'. No IBGE instructions for telephone interviews were found, and the edition interviewers used in 2020 is not confirmed. In the transcription, a vertical bar marks the break between the option and description columns of the manual's table.",
         },
       ],
       gapNote: null,
@@ -196,7 +200,8 @@ export const saoPaulo: Chapter = {
     basis: {
       quote:
         "\"A cor ou raça dos moradores deve ser determinada pelo próprio entrevistado, sem qualquer influência do entrevistador, mesmo que este discorde das informações declaradas.\"",
-      citation: manual2018 + ", 61, " + manual2018Url + ", " + accessed,
+      citation:
+        manual2018 + ", 61, " + manual2018Url + ", " + accessed + " " + manual2016 + ", 53, " + manual2016Url + ", " + accessed2016,
       explanation:
         "IBGE's continuous household survey asks for colour or race as a declaration. IBGE's 2016 and 2018 manuals for interviewers say to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. In both editions each option is defined by what the person declares. Only 'Amarela' carries a note on origin, and 'Indígena' has a note that it applies on and off indigenous lands. Both editions also have the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
       originalLang: "pt",
@@ -216,6 +221,12 @@ export const saoPaulo: Chapter = {
         manual2018Url +
         ", " +
         accessed +
+        " " +
+        manual2016 +
+        ", 53, " +
+        manual2016Url +
+        ", " +
+        accessed2016 +
         " For the later rule: the same manual, June 2022 edition, 63–64, https://biblioteca.ibge.gov.br/visualizacao/instrumentos_de_coleta/doc5642.pdf, " +
         accessed,
     },
