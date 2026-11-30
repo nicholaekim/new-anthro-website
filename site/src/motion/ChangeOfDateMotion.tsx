@@ -39,6 +39,9 @@ export function pinnedContent(wrapper: HTMLElement): { content: number; slot: nu
   return { content, slot: wrapper.clientHeight };
 }
 
+// After the last resize event, how long to wait before trying the pin again.
+export const RETRY_AFTER_RESIZE_MS = 200;
+
 // What the fit check's answer depends on besides the content: when any of it changes, the pin is
 // tried again (and measured again).
 const roomNow = () =>
@@ -203,6 +206,9 @@ export function ChangeOfDateMotion({
               holdPlace();
               setTooTall(roomNow());
             };
+            // At once as well as on the next frame: this runs in useGSAP's layout effect, so a
+            // section that does not fit is unpinned before the pinned layout is ever painted.
+            check();
             frame = requestAnimationFrame(check);
             ScrollTrigger.addEventListener("refresh", check);
             document.fonts?.ready.then(check);
@@ -247,14 +253,26 @@ export function ChangeOfDateMotion({
   // unpinned layout, so the two cannot alternate.
   useEffect(() => {
     if (tooTall === null) return;
+    // Once resizing has stopped (about as ScrollTrigger waits before measuring again), not on every
+    // resize event of a drag: each would pin, measure and unpin the section again.
+    let live = true;
+    let timer = 0;
     const retry = () => {
-      if (roomNow() === tooTall) return;
+      if (!live || roomNow() === tooTall) return;
       holdPlace();
       setTooTall(null);
     };
-    window.addEventListener("resize", retry);
+    const later = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(retry, RETRY_AFTER_RESIZE_MS);
+    };
+    window.addEventListener("resize", later);
     document.fonts?.ready.then(retry);
-    return () => window.removeEventListener("resize", retry);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", later);
+    };
   }, [tooTall]);
 
   // The fit check added or took away this pin: every trigger is measured again and the reader is
