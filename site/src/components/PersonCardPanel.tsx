@@ -5,15 +5,35 @@ import { factsUsedAt, type FactUses } from "./story";
 import { useActiveBeat } from "./StoryProgress";
 
 // Below the breakpoint: the fixed button (under the header, --header-h; in a short or compact
-// window it is placed first in the page instead, under the header) that opens the person card, with the number of facts the
-// section in view uses, and the card as a bottom sheet (a native popover, so it opens without
+// window it is in the page instead, under the header) that opens the person card, with the number
+// of facts the section in view uses. It comes before the sections in the page (ChapterPage), as it
+// is seen, so the keyboard and a screen reader meet it first; the card itself (with its heading)
+// comes after them, as complementary content, so the page's h1 is still its first heading.
+export function PersonCardButton({ uses }: { uses: Pick<FactUses, "basis" | "present"> }) {
+  const { activeBeat, eraInView } = useActiveBeat();
+  const count = factsUsedAt(uses, activeBeat, eraInView).length;
+  return (
+    <button
+      type="button"
+      popoverTarget="person-card-panel"
+      aria-label={count > 0 ? `Person card, ${count === 1 ? "1 fact" : `${count} facts`} used in this section` : undefined}
+      className="target quiet fixed left-2 top-[calc(var(--header-h,2.5rem)+0.25rem)] z-20 gap-1.5 whitespace-nowrap bg-raised px-2 text-xs text-paper hover:text-interface pointer-coarse:top-[calc(var(--header-h,3.75rem)+0.25rem)] flow:static flow:mt-1 flow:ml-2 flow:justify-self-start lg:hidden"
+    >
+      Person card
+      {count > 0 && (
+        <>
+          <span aria-hidden className="border border-current/60 px-1 tabular-nums">{count}</span>
+        </>
+      )}
+    </button>
+  );
+}
+
+// The card as a bottom sheet below the breakpoint (a native popover, so it opens without
 // scripts) with its own Close control. A link chosen inside the sheet closes it, so the section
 // it goes to is not covered. At the breakpoint globals.css shows the card in its column instead;
 // a sheet left open as the width crosses it (a rotated tablet) dims nothing there (max-lg:backdrop).
-export function PersonCardPanel({ uses, children }: { uses: Pick<FactUses, "basis" | "present">; children: ReactNode }) {
-  const { activeBeat, eraInView } = useActiveBeat();
-  const count = factsUsedAt(uses, activeBeat, eraInView).length;
-
+export function PersonCardPanel({ children }: { children: ReactNode }) {
   function onClick(e: MouseEvent<HTMLDivElement>) {
     const panel = e.currentTarget;
     if (!(e.target as Element).closest("a")) return;
@@ -26,19 +46,6 @@ export function PersonCardPanel({ uses, children }: { uses: Pick<FactUses, "basi
 
   return (
     <>
-      <button
-        type="button"
-        popoverTarget="person-card-panel"
-        aria-label={count > 0 ? `Person card, ${count === 1 ? "1 fact" : `${count} facts`} used in this section` : undefined}
-        className="target quiet fixed left-2 top-[calc(var(--header-h,2.5rem)+0.25rem)] z-20 gap-1.5 whitespace-nowrap bg-raised px-2 text-xs text-paper hover:text-interface pointer-coarse:top-[calc(var(--header-h,3.75rem)+0.25rem)] flow:static flow:-order-1 flow:mt-1 flow:ml-2 flow:justify-self-start lg:hidden"
-      >
-        Person card
-        {count > 0 && (
-          <>
-            <span aria-hidden className="border border-current/60 px-1 tabular-nums">{count}</span>
-          </>
-        )}
-      </button>
       <div
         id="person-card-panel"
         popover="auto"

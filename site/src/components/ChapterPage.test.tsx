@@ -55,6 +55,23 @@ describe("ChapterPage", () => {
     expect(firstHeading).toHaveTextContent(String(c.historicalYear));
   });
 
+  it("puts the person card button and the place-and-date tag before the first section, and the card itself after the sections", () => {
+    // As they are seen (under the header): first by keyboard and to a screen reader. The card,
+    // with its own heading, follows the sections, so the h1 stays the page's first heading.
+    const { container } = renderChapter(fixtureChapter());
+    const first = container.querySelector("section[data-beat]");
+    const last = [...container.querySelectorAll("section[data-beat]")].at(-1);
+    const button = container.querySelector("button[popovertarget='person-card-panel']:not([popovertargetaction])");
+    const tag = container.querySelector("aside[aria-label='Where you are']");
+    const card = container.querySelector("[data-person-card]");
+    expect(first && button && tag && card && last).toBeTruthy();
+    const before = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(before(button!, first!)).toBe(true);
+    expect(before(tag!, first!)).toBe(true);
+    expect(before(last!, card!)).toBe(true);
+    expect(container.querySelector("h1, h2, h3, h4, h5, h6")?.tagName).toBe("H1");
+  });
+
   it("gives a chapter without an outcome no outcome beat and no mark", () => {
     const { container } = renderChapter(fixtureChapter(1, { withOutcome: false }));
     expect(container.querySelector('[data-beat="5"]')).toBeNull();

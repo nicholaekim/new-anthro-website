@@ -12,8 +12,8 @@ import { useActiveBeat } from "./StoryProgress";
 // header's controls are at the left), so below the breakpoint the position is as tall as the header
 // (--header-h, measured in the root layout: 2.5rem, 3.75rem on touch, more where large text wraps
 // the header's controls, which keep clear of it: journey.css) and the tag follows 0.25rem below.
-// In a short or compact window (flow, room.ts) it is not fixed: it is placed in the page, first
-// (order), on its own row under the header and the person card button, so it never depends on the
+// In a short or compact window (flow, room.ts) it is not fixed: it is in the page, before the first
+// section (ChapterPage), on its own row under the header and the person card button, so it never depends on the
 // header's measured height and cannot cover the header, its open menu or the button, scripts or
 // not.
 
@@ -32,7 +32,7 @@ export function PlaceDateTag({
   const present = activeBeat !== null && (activeBeat >= 7 || (activeBeat === 6 && eraInView === "present"));
   return (
     // A named landmark, so its text is not loose outside every landmark (axe: region).
-    <aside aria-label="Where you are" className="pointer-events-none fixed right-2 top-0 z-30 flow:static flow:-order-1 flow:col-span-full flow:px-2 flow:pt-1 flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:gap-3">
+    <aside aria-label="Where you are" className="pointer-events-none fixed right-2 top-0 z-30 flow:static flow:col-span-full flow:px-2 flow:pt-1 flex flex-col items-end gap-1 lg:right-4 lg:top-2 lg:flex-row lg:items-center lg:justify-end lg:gap-3">
       {position && (
         // Below 370px wide (a 360px phone has no room for "Chapter" beside the header's controls), or with large text in a narrow window (compact), "Chapter" is read but not
         // shown, so the row keeps room for the header's controls.
