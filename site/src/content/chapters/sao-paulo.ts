@@ -86,11 +86,11 @@ export const saoPaulo: Chapter = {
       annotations: [
         {
           id: "sao-paulo-item-1-annotation-1",
-          text: "Section 10.7 makes the head of the family, or if the head is unable a spouse, eldest child or other able resident, answer for everyone on the family bulletin. A head of family, including a person living alone, therefore answers for themself; so does a person enumerated on their own in a collective dwelling, on the individual bulletin.",
+          text: "Section 10.7 makes the head of the family answer for everyone on the family bulletin. If the head is unable, a spouse, the eldest child or another able resident answers instead. A head of family, including a person living alone, therefore answers for themself. So does a person enumerated on their own in a collective dwelling, who answers on the individual bulletin.",
         },
         {
           id: "sao-paulo-item-1-annotation-2",
-          text: "The instruction for question 8 defines no colour except 'Amarela', which it applies only to people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants); a further sentence, cut here, adds that the term does not cover people whose skin is yellowed by illness. Its remaining rule bars the answer 'morena'. It does not tell the enumerator to judge colour by sight.",
+          text: "The instruction for question 8 defines only one colour, 'Amarela'. It applies the term only to people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants). A further sentence, cut here, adds that the term does not cover people whose skin is yellowed by illness. The instruction's one other rule bars the answer 'morena'. It does not tell the enumerator to judge colour by sight.",
         },
       ],
       gapNote: null,
@@ -137,7 +137,7 @@ export const saoPaulo: Chapter = {
       "\"A responsabilidade das declarações cabe: a) no boletim de família, ao Chefe da família; no impedimento dêste, ao cônjuge, ao filho mais velho ou a outra pessoa residente no domicílio e em condições de responsabilizar-se pelas informações; b) no boletim individual, ao próprio recenseado; [...]\"",
     citation: instructions1950 + ", 11, " + instructions1950Url + ", " + accessed,
     explanation:
-      "The 1950 census did not tell enumerators to judge colour by sight. Its instructions placed responsibility for every answer on a declarant: the head of the family for everyone on the family bulletin, or the person themself on the individual bulletin. The colour question came with limits only on 'Amarela', reserved for people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants), and a bar on the answer 'morena'. The coders' manual then matched the written word against a numbered list, and its cover notes that the list includes many other words that may occur, according to the declarant's own understanding.",
+      "The 1950 census did not tell enumerators to judge colour by sight. Its instructions made a declarant responsible for every answer. On the family bulletin the head of the family answered for everyone, and on the individual bulletin the person answered for themself. The colour question set only two limits. 'Amarela' was reserved for people 'de raça amarela' ('of the yellow race': Japanese, Chinese, etc., and their descendants), and the answer 'morena' was barred. Coders then matched the written word against the numbered list in their manual. The manual's cover notes that the list includes many other words that may occur, according to the declarant's own understanding.",
     originalLang: "pt",
     quoteTranslation:
       "\"Responsibility for the declarations lies: a) on the family bulletin, with the head of the family; if the head is unable, with the spouse, the eldest child or another person living in the household and able to take responsibility for the information; b) on the individual bulletin, with the person enumerated; [...]\"",
@@ -146,7 +146,7 @@ export const saoPaulo: Chapter = {
   outcome: {
     level: "low",
     text:
-      "First, someone declares a colour. If the person heads their household, or is enumerated on their own in a collective dwelling, they answer for themself; otherwise the head of the family, or a stand-in such as a spouse or eldest child, answers for them. The card does not say which. Second, the word written decides the code. Fact 2 counts only if the declarant reports the person's own description; the instructions list no answers for question 8. The code numbers 'Parda — Mulata' as 4 and 'Mestiço' as 7, so the result depends on the Portuguese word used, and the code gives no rule for a word it does not list. Facts 1, 3 and 4 play no part: apart from applying 'Amarela' only to people 'de raça amarela' and their descendants, the rule asks for no ancestry, community standing or papers.",
+      "Someone first declares a colour. If the person heads their household, or is enumerated on their own in a collective dwelling, they answer for themself. Otherwise the head of the family, or a stand-in such as a spouse or eldest child, answers for them, and the card does not say which is the case. The word written down then decides the code. How the person describes themself counts only if the declarant reports that description. The instructions list no answers for question 8. The code numbers 'Parda — Mulata' as 4 and 'Mestiço' as 7, so the result depends on the Portuguese word used. The code gives no rule for a word it does not list. Apart from applying 'Amarela' only to people 'de raça amarela' and their descendants, the rule asks for no ancestry, community standing or papers. The ancestry on paper, the person's standing among neighbours and the papers they hold therefore have no effect on the code.",
     confidence:
       "Low. The result turns on who answers and which word they give, then on how that word is coded, and the card settles none of these.",
     citation:
@@ -184,7 +184,7 @@ export const saoPaulo: Chapter = {
       annotations: [
         {
           id: "sao-paulo-present-instrument-annotation-1",
-          text: "The census planned for 2020 was not taken that year: IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on, by telephone. IBGE's core questionnaire, headed as current from the first quarter of 2018, asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020; its note on the April 2020 collection adds that there was no time to adjust the questionnaire.",
+          text: "The census planned for 2020 was not taken that year. IBGE's 2020 management report (Relatório de Gestão 2020, listed in the bibliography) records that in mid-March its board decided to postpone the Demographic Census to 2021. The continuous household survey (PNAD Contínua) went on by telephone. IBGE's core questionnaire, headed as current from the first quarter of 2018, asks 'Cor ou raça' with these five options at every interview. IBGE's technical note 04/2022 says the 2020 figures on residents' general characteristics came from fifth-visit interviews and that collection was entirely by telephone from March 2020. IBGE's note on the April 2020 collection adds that there was no time to adjust the questionnaire.",
         },
         {
           id: "sao-paulo-present-instrument-annotation-2",
@@ -198,7 +198,7 @@ export const saoPaulo: Chapter = {
         "\"A cor ou raça dos moradores deve ser determinada pelo próprio entrevistado, sem qualquer influência do entrevistador, mesmo que este discorde das informações declaradas.\"",
       citation: manual2018 + ", 61, " + manual2018Url + ", " + accessed,
       explanation:
-        "IBGE's continuous household survey asks colour or race by declaration. The interviewer's manual says to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. Each option is defined by what the person declares; 'Amarela' alone carries a note on origin, and 'Indígena' a note that it applies on and off indigenous lands. The manual also has the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
+        "IBGE's continuous household survey asks for colour or race as a declaration. The interviewer's manual says to read out five options and mark the one declared, without influencing the answer even when the interviewer disagrees. Each option is defined by what the person declares. Only 'Amarela' carries a note on origin, and 'Indígena' has a note that it applies on and off indigenous lands. The manual also has the interviewer record whether the answers came from the person, another resident or a non-resident, so one member of a household may still answer for another.",
       originalLang: "pt",
       quoteTranslation:
         "\"The colour or race of the residents must be determined by the person interviewed, without any influence from the interviewer, even if the interviewer disagrees with the information declared.\"",
@@ -207,7 +207,7 @@ export const saoPaulo: Chapter = {
     outcome: {
       level: "moderate",
       text:
-        "The procedure is fixed, and the answer belongs to whoever is interviewed: the person, another resident or a non-resident informant. Fact 2 is only the starting point. Asked, the person says 'mixed', which is not one of the five options, so to be recorded the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'. The August 2018 manual gives no rule for an answer outside the five options (the June 2022 edition adds one: the interviewer rereads the options and asks the person to choose), and it does not let the interviewer choose. Facts 1, 3 and 4 play no part: apart from a note on origin under 'Amarela', the instruction asks for no ancestry, community standing or documents.",
+        "The procedure is fixed. The answer belongs to whoever is interviewed, whether the person, another resident or a non-resident informant. When asked, the person says 'mixed', but this is not one of the five options. To be recorded, the respondent must choose 'Branca', 'Preta', 'Amarela', 'Parda' or 'Indígena'. The person's own description is therefore where the answer starts, not what is recorded. The August 2018 manual gives no rule for an answer outside the five options, and it does not let the interviewer choose. The June 2022 edition adds such a rule, under which the interviewer rereads the options and asks the person to choose. Apart from a note on origin under 'Amarela', the instruction asks for no ancestry, community standing or documents. What the card records on these points does not come into the answer.",
       confidence:
         "Moderate. The procedure is stated plainly, but which of the five options the person would choose cannot be read from the card.",
       citation:
@@ -220,6 +220,6 @@ export const saoPaulo: Chapter = {
         accessed,
     },
     reflection:
-      "Between 1950 and 2020 the official question in São Paulo moved from a word supplied by a declarant, often the head of the family, to a choice among five read-out options made by the person or another informant. At both dates the state asked for a declaration rather than evidence: neither instruction asks about ancestry, neighbours or papers, so facts 1, 3 and 4 stay outside the record. What changed is where the sorting happens. In 1950 a coder matched the written word, which could be one such as 'Mestiço', against a numbered list after the interview. In 2020 the sorting happens during the interview itself, because the person must fit 'mixed' into one of the five listed categories.",
+      "In 1950 the official question in São Paulo took a word supplied by a declarant, often the head of the family. By 2020 it offered five read-out options, and the person or another informant chose one. At both dates the state asked for a declaration rather than evidence. Neither instruction asks about ancestry, neighbours or papers, so the ancestry on paper, the person's standing among neighbours and the papers they hold stay outside the record. The two dates differ in where the sorting happens. In 1950 a coder matched the written word, which could be one such as 'Mestiço', against a numbered list after the interview. In 2020 the sorting happens during the interview itself, because the person must fit 'mixed' into one of the five listed categories.",
   },
 };

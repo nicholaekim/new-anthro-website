@@ -53,7 +53,7 @@ export const johannesburg: Chapter = {
     gapNote: null,
   },
   photographContext:
-    "This aerial photograph shows Johannesburg from above, with tall apartment and office blocks, tree-lined avenues and a palm-planted traffic circle in front, and pale mine dumps along the horizon. The photograph is dated 1954, a year before this chapter's year of 1955. Its photographer is not named. It belongs to the historical archive of the Touring Club Italiano in Milan, which released it on Wikimedia Commons under a free licence. It is used here under a Creative Commons Attribution-ShareAlike 4.0 licence, credited to Touring Club Italiano, and has only been resized.",
+    "This aerial photograph shows Johannesburg, with tall apartment and office blocks, tree-lined avenues and a palm-planted traffic circle in front, and pale mine dumps along the horizon. It is dated 1954, one year before 1955, the year this chapter looks at. Its photographer is not named. It belongs to the historical archive of the Touring Club Italiano in Milan, which released it on Wikimedia Commons under a free licence. It is used here under a Creative Commons Attribution-ShareAlike 4.0 licence, credited to Touring Club Italiano, and has only been resized.",
   items: [
     {
       id: "johannesburg-item-1",
@@ -120,15 +120,15 @@ export const johannesburg: Chapter = {
       annotations: [
         {
           id: "johannesburg-item-2-annotation-1",
-          text: "The Group Areas Act sets out its own groups using almost the same tests of appearance and general acceptance as the Population Registration Act, rather than referring to the population register. Group membership mattered here because section 1 as enacted defines a \"disqualified person\" in a group area as one \"who is not a member of the group specified\" for that area.",
+          text: "Rather than referring to the population register, the Group Areas Act sets out its own groups, using almost the same tests of appearance and general acceptance as the Population Registration Act. Group membership mattered here because section 1, as enacted, defines a \"disqualified person\" in a group area as one \"who is not a member of the group specified\" for that area.",
         },
         {
           id: "johannesburg-item-2-annotation-2",
-          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950; the Act was amended before the end of 1955, and whether section 2 had changed by then is not established here: the Group Areas Further Amendment Act, No. 68 of 1955, read in its gazette text, does not amend section 2; Act No. 6 of 1955 was read only in a United Nations description, which does not mention section 2; and no text of Act No. 65 of 1952 could be found.",
+          text: "Sub-paragraphs (b)(ii) and (c)(ii), cut here, placed in the \"native group\" or \"coloured group\" any woman married to, or living with, a member of that group. This is the text as enacted in 1950. The Act was amended before the end of 1955, and whether section 2 had changed by then is not established here. The Group Areas Further Amendment Act, No. 68 of 1955, was read in its gazette text and does not amend section 2. Act No. 6 of 1955 was read only in a United Nations description, which does not mention section 2. No text of Act No. 65 of 1952 could be found.",
         },
       ],
       gapNote:
-        "No image is shown: South African History Online, which holds the scan, asks for permission before its material is republished on the web. The Act can be read there at " +
+        "No image is shown because South African History Online, which holds the scan, asks for permission before its material is republished on the web. The Act can be read there at " +
         GAA_URL +
         ".",
     },
@@ -141,14 +141,14 @@ export const johannesburg: Chapter = {
       PRA_URL +
       ", accessed 26 November 2026.",
     explanation:
-      "The Act made classification an administrative decision. Section 5(1) required the Director of Census to place every registered person in one of three categories, applying the definitions in section 1. Those definitions rest on three tests: how a person looked, whether others generally accepted them as belonging to a group, and, for \"native\", whether the person \"in fact\" was a member of an \"aboriginal race or tribe of Africa\". Section 19(1) added that a person who \"in appearance obviously is a white person\" is \"presumed to be a white person until the contrary is proved\". Section 3 told the Director to draw the register's particulars from the 1951 census returns and other available records. The person's own description of themself is not named anywhere in these provisions.",
+      "The Act made classification an administrative decision. Section 5(1) required the Director of Census to place every registered person in one of three categories, applying the definitions in section 1. Those definitions rest on three tests: how a person looked, whether others generally accepted them as belonging to a group, and, for \"native\", whether the person \"in fact\" was a member of an \"aboriginal race or tribe of Africa\". Section 19(1) added that a person who \"in appearance obviously is a white person\" is \"presumed to be a white person until the contrary is proved\". Section 3 told the Director to draw the register's particulars from the 1951 census returns and other available records. None of these provisions mentions the person's own description of themself.",
     quoteTranslation: null,
     cardFactsUsed: ["fact-3"],
   },
   outcome: {
     level: "undetermined",
     text:
-      "The Director decides (section 5(1)). The first limb of the \"white person\" definition, appearance, cannot be applied from the card alone. The second limb, general acceptance, depends on fact 3: no single community claims this person, so the card shows no general acceptance as \"white\", as \"coloured\" or as a member of an \"aboriginal race or tribe of Africa\". The Act does not say whether one grandparent recorded as of African descent (fact 1) makes someone \"in fact\" such a member. Self-description (fact 2) is not a test in the definitions, though the person could object to their own classification under section 11(1), and the birth certificate (fact 4) records no race. Because \"coloured person\" is the residual category, the result turns on the Director's judgement of appearance and of whether the person is \"in fact\" such a member.",
+      "Under section 5(1) the Director decides. The first limb of the \"white person\" definition, appearance, cannot be applied from the card alone. The second limb, general acceptance, depends on the person's standing among neighbours. No single community claims this person, so the card shows no general acceptance as \"white\", as \"coloured\" or as a member of an \"aboriginal race or tribe of Africa\". The Act does not say whether one grandparent recorded as of African descent makes someone \"in fact\" such a member. How the person describes themself is not a test in the definitions, though the person could object to their own classification under section 11(1). The birth certificate records no race. Because \"coloured person\" is the residual category, the result turns on the Director's judgement of appearance and of whether the person is \"in fact\" such a member.",
     confidence:
       "Cannot be determined. The definitions turn on appearance, on general acceptance and, for \"native\", on whether a person \"in fact\" is a member of an \"aboriginal race or tribe of Africa\", a phrase the Act does not define. The card records no physical description and no community's acceptance, so the outcome rests on an official's assessment the card cannot predict.",
     citation:
@@ -188,7 +188,7 @@ export const johannesburg: Chapter = {
       annotations: [
         {
           id: "johannesburg-present-instrument-annotation-1",
-          text: "The form defines none of its four categories, and the Employment Equity Act says only that \"black people\" is a \"generic term which means Africans, Coloureds and Indians\" (Employment Equity Act, No. 55 of 1998, section 1; the Employment Equity Amendment Act, No. 47 of 2013, replaced the definition of 'designated groups', whose wording the form closely follows, and left this one as enacted; both listed in the bibliography). There is no box for \"mixed\" and no instruction for a person who belongs to more than one category.",
+          text: "The form defines none of its four categories. The Employment Equity Act says only that \"black people\" is a \"generic term which means Africans, Coloureds and Indians\" (Employment Equity Act, No. 55 of 1998, section 1). The Employment Equity Amendment Act, No. 47 of 2013, replaced the definition of 'designated groups', whose wording the form closely follows, and left the definition quoted above as enacted. Both Acts are listed in the bibliography. There is no box for \"mixed\" and no instruction for a person who belongs to more than one category.",
         },
       ],
       gapNote: null,
@@ -208,7 +208,7 @@ export const johannesburg: Chapter = {
     outcome: {
       level: "low",
       text:
-        "This applies only if the person works for a designated employer, which the card does not state. The form asks the person to mark with an \"X\" the \"categories\" they belong to, listing \"African\", \"Coloured\", \"Indian\" and \"White\". Fact 2 is the starting point, but \"mixed\" is not offered. The form does not limit the person to one box or say what to do if more than one applies, and the person may add information, as regulation 8(2) allows. Appearance, neighbours' acceptance (fact 3) and ancestry (fact 1) are not asked. If the answer were inaccurate, the employer could use \"reliable historical and existing data\", but the birth certificate (fact 4) holds no race entry. Whether the person falls in a \"designated group\" also depends on citizenship, which the card does not state.",
+        "This applies only if the person works for a designated employer, which the card does not state. The form asks the person to mark with an \"X\" the \"categories\" they belong to, and it lists \"African\", \"Coloured\", \"Indian\" and \"White\". The answer starts from how the person describes themself, but \"mixed\" is not offered. The form does not limit the person to one box or say what to do if more than one applies, and regulation 8(2) allows the person to add information. The form does not ask about appearance, standing among neighbours or ancestry. If the answer were inaccurate, the employer could use \"reliable historical and existing data\", but the birth certificate the person holds has no race entry. Whether the person falls in a \"designated group\" also depends on citizenship, which the card does not state.",
       confidence:
         "Low. The form records what the person declares, and the card says only that they describe themself as \"mixed\", a term the form does not offer, so which box or boxes they would mark cannot be known from the card.",
       citation:
@@ -217,6 +217,6 @@ export const johannesburg: Chapter = {
         ", accessed 26 November 2026.",
     },
     reflection:
-      "Between 1955 and 2020 the decision in Johannesburg moved from an official to the person. In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\", and anyone could object to someone else's classification before a board. The Population Registration Act was repealed by Act No. 114 of 1991. In 2020 an employee marks a box on a confidential form, used to count a workforce rather than to enter them in a national register. What did not change is the set of named categories: the 2020 form still lists \"Coloured\" and \"White\" among four boxes and has no place for \"mixed\". Both systems also leave the last word with someone other than the person: the Director, on objection a board and, on appeal against one's own classification, the Supreme Court then; the employer's \"reliable historical and existing data\" now, if the employee refuses or gives inaccurate information.",
+      "In 1955 the Director of Census classified each registered person under definitions that turned on appearance, general acceptance and, for \"native\", membership \"in fact\". Anyone could object to someone else's classification before a board. The Population Registration Act was repealed by Act No. 114 of 1991. By 2020 the decision in Johannesburg had passed from an official to the person. An employee marks a box on a confidential form, which is used to count a workforce rather than to enter employees in a national register. The named categories carried over. The 2020 form still lists \"Coloured\" and \"White\" among its four boxes and has no place for \"mixed\". Both systems also leave the last word with someone other than the person. In 1955 that was the Director, a board on objection, and the Supreme Court on appeal against one's own classification. In 2020 it is the employer, using \"reliable historical and existing data\", if the employee refuses or gives inaccurate information.",
   },
 };

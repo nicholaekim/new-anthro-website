@@ -93,7 +93,7 @@ const spans = (s) => new Set(s.match(/“[^”]*”/g) ?? []);
 // "Fact 1", "Facts 2 and 3" are pointers to the person card, which an edit may replace with the
 // fact's own label, so their digits are not counted as numbers of the text.
 const numbers = (s) =>
-  new Set(s.replace(/\bFacts?\s+\d(?:\s*(?:,|and)\s*\d)*/g, '').match(/\d+(?:[.,]\d+)*/g) ?? []);
+  new Set(s.replace(/\bfacts?\s+\d(?:\s*(?:,|and)\s*\d)*/gi, '').match(/\d+(?:[.,]\d+)*/g) ?? []);
 const links = (s) => new Set(s.match(/https?:\/\/[^\s)”]+/g) ?? []);
 const minus = (x, y) => [...x].filter((v) => !y.has(v));
 

@@ -36,7 +36,7 @@ export const tobique: Chapter = {
     },
   },
   contentNote:
-    "This chapter quotes federal legislation and a United Nations decision; the term \"Indian\" is the legal term of the Indian Act and appears here only as the statute's wording, and the 1950s provisions quoted apply rules that differ by sex. No fictional person is placed in this community, and no outcome is given for anyone; the one real person named, Sandra Lovelace, appears only as the published United Nations decision in her case describes her: the chapter describes the federal registration system as it applied to Tobique First Nation (Neqotkuk), a Wolastoqiyik community, using only legislation, a published decision and the name the community gives itself on its website.",
+    "This chapter quotes federal legislation and a United Nations decision. The term \"Indian\" is the legal term of the Indian Act and appears here only as the statute's wording. The 1950s provisions quoted apply rules that differ by sex. No fictional person is placed in this community, and no outcome is given for anyone. The one real person named, Sandra Lovelace, appears only as the published United Nations decision in her case describes her. The chapter describes the federal registration system as it applied to Tobique First Nation (Neqotkuk), a Wolastoqiyik community, using only legislation, a published decision and the name the community gives itself on its website.",
   photograph: {
     id: "tobique-photograph",
     kind: "photograph",
@@ -78,11 +78,11 @@ export const tobique: Chapter = {
       annotations: [
         {
           id: "tobique-item-1-annotation-1",
-          text: "Section 5 keeps one national Indian Register in the federal Department, and section 7(1) gives the Registrar, a departmental officer, the power to add or delete names according to the Act's tests.",
+          text: "Section 5 keeps one national Indian Register in the federal Department. Section 7(1) gives the Registrar, a departmental officer, the power to add or delete names according to the Act's tests.",
         },
         {
           id: "tobique-item-1-annotation-2",
-          text: "Section 11 traces entitlement largely through men: a male person's descent \"in the male line\" from a male person described in paragraph 11(a) or (b), or being the \"wife or widow\" of an entitled person under paragraph 11(f).",
+          text: "Section 11 traces entitlement largely through men. A male person is entitled by descent \"in the male line\" from a male person described in paragraph 11(a) or (b), and so is the \"wife or widow\" of an entitled person under paragraph 11(f).",
         },
         {
           id: "tobique-item-1-annotation-3",
@@ -90,7 +90,7 @@ export const tobique: Chapter = {
         },
       ],
       gapNote:
-        "No image has been added yet; the text can be read in Library and Archives Canada's archived transcription at " +
+        "No image has been added yet. The text can be read in Library and Archives Canada's archived transcription at " +
         LAC_1952 +
         ".",
     },
@@ -118,19 +118,19 @@ export const tobique: Chapter = {
       annotations: [
         {
           id: "tobique-item-2-annotation-1",
-          text: "The 1956 wording keeps the rule that a woman who \"married a person who is not an Indian\" is not entitled to be registered, with one exception: a later marriage to a man described in section 11. No parallel rule applied to men, whose wives became entitled under paragraph 11(f).",
+          text: "The 1956 wording keeps the rule that a woman who \"married a person who is not an Indian\" is not entitled to be registered. It allows one exception, a later marriage to a man described in section 11. No parallel rule applied to men, whose wives became entitled under paragraph 11(f).",
         },
         {
           id: "tobique-item-2-annotation-2",
-          text: "Under section 109 as replaced by the same 1956 Act, a person enfranchised by order was \"deemed not to be an Indian within the meaning of this Act or any other statute or law\", so section 26 let the federal Cabinet end such a woman's legal status by order.",
+          text: "Under section 109, as replaced by the same 1956 Act, a person enfranchised by order was \"deemed not to be an Indian within the meaning of this Act or any other statute or law\". Section 26 therefore let the federal Cabinet end such a woman's legal status by order.",
         },
         {
           id: "tobique-item-2-annotation-3",
-          text: "In Lovelace v. Canada (views adopted 30 July 1981), the UN Human Rights Committee considered Sandra Lovelace, who had lost her status under paragraph 12(1)(b) after marrying in 1970, and found that denying her \"the legal right to reside on the Tobique Reserve\" breached article 27 of the International Covenant on Civil and Political Rights (Communication No. R.6/24, Official Records of the General Assembly, Thirty-sixth Session, Supplement No. 40 (A/36/40), annex XVIII, paragraph 19, p. 174; United Nations copy listed in the bibliography).",
+          text: "In Lovelace v. Canada (views adopted 30 July 1981), the UN Human Rights Committee considered the case of Sandra Lovelace, who had lost her status under paragraph 12(1)(b) after marrying in 1970. It found that denying her \"the legal right to reside on the Tobique Reserve\" breached article 27 of the International Covenant on Civil and Political Rights (Communication No. R.6/24, Official Records of the General Assembly, Thirty-sixth Session, Supplement No. 40 (A/36/40), annex XVIII, paragraph 19, p. 174; United Nations copy listed in the bibliography).",
         },
       ],
       gapNote:
-        "No image has been added yet; the text can be read in Library and Archives Canada's archived copy at " +
+        "No image has been added yet. The text can be read in Library and Archives Canada's archived copy at " +
         LAC_1956 +
         ".",
     },
@@ -143,7 +143,7 @@ export const tobique: Chapter = {
       LAC_1952 +
       ", accessed 26 November 2026.",
     explanation:
-      "In 1960 the Act defined an \"Indian\" by registration itself: a person was one in law if registered or entitled to be registered. The decision lay with the Registrar, an officer of the federal Department, who added or deleted names using the tests in sections 11 and 12. Those tests turned on recorded descent through men, band membership and marriage, not on how a person or a community described them. Under section 9 a protest against an addition or deletion went first to the Registrar, whose decision could be referred to a judge for review; the 1956 amendment allowed only one such reference. The criteria themselves were set by Parliament.",
+      "In 1960 the Act defined an \"Indian\" by registration itself. A person was one in law if registered or entitled to be registered. The decision lay with the Registrar, an officer of the federal Department, who added or deleted names using the tests in sections 11 and 12. Those tests turned on recorded descent through men, band membership and marriage, not on how a person or a community described them. Under section 9 a protest against an addition or deletion went first to the Registrar. The Registrar's decision could then be referred to a judge for review, and the 1956 amendment allowed only one such reference. Parliament set the criteria themselves.",
     quoteTranslation: null,
     cardFactsUsed: [],
   },
@@ -188,7 +188,7 @@ export const tobique: Chapter = {
         },
       ],
       gapNote:
-        "No image has been added yet; the text can be read on the Department of Justice Canada's Justice Laws Website at " +
+        "No image has been added yet. The text can be read on the Department of Justice Canada's Justice Laws Website at " +
         JUSTICE_2019 +
         ".",
     },
@@ -200,12 +200,12 @@ export const tobique: Chapter = {
         JUSTICE_2019 +
         ", accessed 26 November 2026.",
       explanation:
-        "In 2020 the Registrar, an officer of the Department of Indigenous Services, still decided entitlement, and under section 5(5) a name did not have to be recorded unless an application was made. Entitlement under paragraphs 6(1)(a.3) and (f) and subsection 6(2) turned on a parent's or ancestor's entitlement, so an application under those provisions rested on evidence of descent. Where a parent or ancestor was unknown or not named on a birth certificate, section 5(6) required the Registrar to rely on any credible evidence and draw every reasonable inference in the applicant's favour. Registration remained federal; band membership could be governed separately under section 10.",
+        "In 2020 the Registrar, an officer of the Department of Indigenous Services, still decided entitlement. Under section 5(5) a name did not have to be recorded unless an application was made. Entitlement under paragraphs 6(1)(a.3) and (f) and subsection 6(2) turned on a parent's or ancestor's entitlement, so an application under those provisions rested on evidence of descent. Where a parent or ancestor was unknown or not named on a birth certificate, section 5(6) required the Registrar to rely on any credible evidence and draw every reasonable inference in the applicant's favour. Registration remained federal, while band membership could be governed separately under section 10.",
       quoteTranslation: null,
       cardFactsUsed: [],
     },
     outcome: null,
     reflection:
-      "Between 1960 and 2020 the decision stayed in the same place: a federal Registrar applying tests written by Parliament and recording the result in one Indian Register. What the tests looked at changed. The 1950s provisions traced entitlement through men and made a woman who married a man outside the Act's definition not entitled to be registered; section 6 in 2020 counts descent through either parent and treats removal under that marriage rule as a ground for entitlement. The evidence changed, since the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour where an ancestor is unknown or unstated. What did not change is that the Act, rather than the community, defines who is an \"Indian\" in law, although a band may now set its own membership rules under section 10.",
+      "In both 1960 and 2020 a federal Registrar made the decision, applying tests written by Parliament and recording the result in one Indian Register. The content of the tests changed. The 1950s provisions traced entitlement through men. They also made a woman who married a man outside the Act's definition not entitled to be registered. Section 6 in 2020 counts descent through either parent, and it treats removal under that marriage rule as a ground for entitlement. The evidence changed as well. Where an ancestor is unknown or unstated, the Registrar must now rely on credible evidence and draw every reasonable inference in the applicant's favour. At both dates the Act, rather than the community, defines who is an \"Indian\" in law, although a band may now set its own membership rules under section 10.",
   },
 };
