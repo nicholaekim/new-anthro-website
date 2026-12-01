@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ENDING_DESCRIPTION, pageMetadata } from "@/app/title";
+import { apaReferences } from "@/components/ending/apa";
+import { ApaList } from "@/components/ending/ApaList";
 import { ComparisonMatrix } from "@/components/ending/ComparisonMatrix";
 import { ReferenceList } from "@/components/ending/ReferenceList";
 import { OPENING_CARD } from "@/components/navLinks";
@@ -59,6 +61,13 @@ export default function EndingPage() {
       <Part id="references" heading="References">
         <ReferenceList id="bibliography" heading="Bibliography" value={ending.bibliography} />
         <ReferenceList id="credits" heading="Image credits" value={ending.imageCredits} />
+        <ApaList
+          id="apa"
+          heading="References (APA style)"
+          level="h3"
+          note="The same sources as the bibliography above, in APA 7th edition form."
+          references={apaReferences}
+        />
       </Part>
       <section aria-labelledby="closing-heading" className="leaf flex flex-col gap-6 bg-sheet p-5 sm:p-8">
         <h2 id="closing-heading" className="font-title type-heading border-b border-(--hair) pb-3">Closing</h2>

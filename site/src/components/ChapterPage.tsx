@@ -8,6 +8,8 @@ import { PlaceDateTag } from "./PlaceDateTag";
 import { StartAtTop } from "./StartAtTop";
 import { StoryProgressProvider } from "./StoryProgress";
 import { chapterBeats } from "./story";
+import { chapterReferences } from "./ending/apa";
+import { ApaList } from "./ending/ApaList";
 import { BasisBeat } from "./beats/BasisBeat";
 import { ChangeOfDate } from "./beats/ChangeOfDate";
 import { ChapterCard } from "./beats/ChapterCard";
@@ -35,6 +37,7 @@ export function ChapterPage({
   const instrument = chapter.present.instrument;
   const present = instrument && instrument.id === chapter.changeOfDate?.presentItemId ? instrument : null;
   const beats = chapterBeats(chapter);
+  const references = chapterReferences(chapter);
 
   return (
     // The bottom padding (7rem) keeps the last content clear of the fixed story bar, one row of
@@ -71,6 +74,19 @@ export function ChapterPage({
         {historical && present && <ChangeOfDate chapter={chapter} historical={historical} present={present} />}
         <PresentDay chapter={chapter} person={card} />
         <CloseBeat next={next} />
+        {/* After the last section and outside every section[data-beat]: not a section of the
+            story bar, not revealed or pinned. Its list starts closed. */}
+        {references.length > 0 && (
+          <div className="chapter-references">
+            <ApaList
+              id="apa"
+              heading="References for this chapter (APA style)"
+              level="h2"
+              note="The same sources as the citations above, in APA 7th edition form."
+              references={references}
+            />
+          </div>
+        )}
       </SectionReveals>
       <Backdrop person={card} chapter={chapter} />
       <BeatTicks beats={beats} />
