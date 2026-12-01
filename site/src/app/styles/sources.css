@@ -28,6 +28,17 @@
   color: var(--color-ink);
 }
 
+/* A chapter's APA reference list, after its last section: the sections' own side margins, and a
+   little room below before the page's clearance for the story bar. */
+.chapter-references {
+  padding-inline: max(1.25rem, calc((100% - 50rem) / 2));
+  padding-bottom: 2rem;
+
+  @media (min-width: 640px) {
+    padding-inline: max(2rem, calc((100% - 50rem) / 2));
+  }
+}
+
 /* An address inside stored text, set as itself: underlined in the surface's secondary colour. */
 .source-address {
   text-decoration-line: underline;

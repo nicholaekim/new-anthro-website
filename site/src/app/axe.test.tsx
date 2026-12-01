@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import ChapterRoute from "@/app/chapters/[slug]/page";
 import EndingPage from "@/app/ending/page";
 import OpeningPage from "@/app/page";
+import { ChapterPage } from "@/components/ChapterPage";
 import { MotionSwitch } from "@/components/MotionSwitch";
 import { NavMenu } from "@/components/NavMenu";
 import { RestartButton } from "@/components/RestartButton";
@@ -86,6 +87,25 @@ describe("axe-core, every rule jsdom can evaluate", () => {
     const { container } = renderInLayout(<EndingPage />);
     await userEvent.click(container.querySelector("[data-nav-menu] summary") as HTMLElement);
     expect(container.querySelector("[data-nav-menu]")).toHaveAttribute("open");
+    expect(await violations()).toEqual([]);
+  });
+
+  // The fixture chapters cite no real source, so the chapter here is a live one; its list is opened.
+  it("a chapter page with its APA reference list open", async () => {
+    const { louisiana } = await import("@/content/chapters/louisiana");
+    const { person } = await import("@/content/person");
+    const { container } = renderInLayout(<ChapterPage chapter={louisiana} person={person} next={{ href: "/ending", label: "Ending" }} />);
+    await userEvent.click(container.querySelector("[data-apa-list] summary") as HTMLElement);
+    expect(container.querySelector("[data-apa-list] details")).toHaveAttribute("open");
+    expect(container.querySelectorAll("[data-apa-list] li").length).toBeGreaterThan(0);
+    expect(await violations()).toEqual([]);
+  });
+
+  it("the ending page with its APA reference list open", async () => {
+    const { container } = renderInLayout(<EndingPage />);
+    await userEvent.click(container.querySelector("[data-apa-list] summary") as HTMLElement);
+    expect(container.querySelector("[data-apa-list] details")).toHaveAttribute("open");
+    expect(container.querySelectorAll("[data-apa-list] li").length).toBeGreaterThan(0);
     expect(await violations()).toEqual([]);
   });
 
