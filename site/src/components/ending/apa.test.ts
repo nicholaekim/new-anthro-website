@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { chapters } from "@/content";
-import { apaSources, type Run } from "@/content/apa";
+import { apaSources, type ApaSource, type Run } from "@/content/apa";
 import { ending } from "@/content/pages";
 import { isSlot } from "@/content/slot";
-import { apaReferences, chapterReferences, chapterText } from "./apa";
+import { apaReferences, chapterReferences, chapterText, compareSources } from "./apa";
 import { linkSegments, parseReferences } from "./references";
 
 const text = (runs: Run[]) => runs.map((r) => (typeof r === "string" ? r : r.text)).join("");
@@ -71,6 +71,39 @@ describe("APA reference list (content/apa.ts)", () => {
       const expected = group.length > 1 ? group.map((_, i) => (group[0].year === -1 ? "-" : "") + "abcdefghij"[i]) : group.map(() => "");
       if (group.some((r) => /\((n\.d\.|\d{4})/.test(r.t))) expect(group.map((r) => r.letter)).toEqual(expected);
     }
+  });
+
+  it("orders one author's works of a year by date, the year alone first, and letters them in that order", () => {
+    // Titles in the reverse of the dates' order, so ordering by title would put them the other way.
+    const source = (title: string, detail?: string): ApaSource => ({
+      key: title,
+      group: "São Paulo",
+      lead: ["Author."],
+      date: { year: 2020, detail },
+      after: [title],
+    });
+    const sorted = [source("Zeta", "August 31"), source("Beta", "August 6"), source("Gamma"), source("Alpha", "December 1"), source("Omega", "May 28")].sort(compareSources);
+    expect(sorted.map((s) => s.key)).toEqual(["Gamma", "Omega", "Beta", "Zeta", "Alpha"]);
+
+    // The live list and a chapter's list: the IBGE notes of 2020 by date.
+    const note = (fragment: string) => (list: readonly { key: string; runs: Run[] }[]) =>
+      text(list.find((r) => r.key.includes(fragment))!.runs);
+    const saoPaulo = chapters.find((c) => c.slug === "sao-paulo")!;
+    for (const list of [apaReferences, chapterReferences(saoPaulo)]) {
+      expect(note("Coleta_da_PNAD_Continua_Abril_2020")(list)).toContain("(2020a, May 28)");
+      expect(note("Calendario_Agosto_2020")(list)).toContain("(2020b, August 6)");
+      expect(note("Divulgacao_2Tri2020")(list)).toContain("(2020c, August 31)");
+    }
+  });
+
+  it("puts every pair of sources in a fixed order, so the list never depends on the order of the data", () => {
+    for (const a of apaSources)
+      for (const b of apaSources) if (a !== b) expect(compareSources(a, b), `${a.key}\n${b.key}`).not.toBe(0);
+    const reversed = [...apaSources].reverse().sort(compareSources).map((s) => s.key);
+    expect(reversed).toEqual(apaReferences.map((r) => r.key));
+    // Two entries share a statute's name (the transcription and the printed volume): both listed.
+    for (const name of ["Indian Act, R.S.C. 1952, c. 149", "An Act to amend the Indian Act, S.C. 1956, c. 40"])
+      expect(apaReferences.filter((r) => text(r.runs).startsWith(name))).toHaveLength(2);
   });
 
   it("names each source a chapter cites without its address in that chapter's own words", () => {

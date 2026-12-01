@@ -41,7 +41,7 @@ export const apaSources: readonly ApaSource[] = [
     key: "https://lil.law.harvard.edu/blog/2024/03/26/transitions-for-the-caselaw-access-project",
     group: "Louisiana",
     lead: ["Harvard Law School Library Innovation Lab."],
-    date: { year: null },
+    date: { year: 2024, detail: "March 26" },
     after: [it("Transitions for the Caselaw Access Project"), ". https://lil.law.harvard.edu/blog/2024/03/26/transitions-for-the-caselaw-access-project"],
   },
   {
@@ -49,7 +49,7 @@ export const apaSources: readonly ApaSource[] = [
     group: "Louisiana",
     lead: ["IPUMS USA."],
     date: { year: null },
-    after: [it("1930 census: Enumerator instructions"), ". https://usa.ipums.org/usa/voliii/inst1930.shtml"],
+    after: [it("1930 Census: Enumerator instructions"), ". https://usa.ipums.org/usa/voliii/inst1930.shtml"],
   },
   {
     key: "https://static.case.law/la/126.pdf",
@@ -68,7 +68,7 @@ export const apaSources: readonly ApaSource[] = [
   {
     key: "https://static.case.law/la/126/html/0299-01.html",
     group: "Louisiana",
-    lead: ["State v. Treadaway et al., 126 La. 300, 52 So. 500 (La. 1910). https://static.case.law/la/126/html/0299-01.html"],
+    lead: ["State v. Treadaway, 126 La. 300, 52 So. 500 (La. 1910). https://static.case.law/la/126/html/0299-01.html"],
     after: [],
     named: ["State v. Treadaway"],
   },
@@ -90,10 +90,10 @@ export const apaSources: readonly ApaSource[] = [
     key: "https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/questionnaires-and-instructions/questionnaires/2020-informational-questionnaire-english_DI-Q1.pdf",
     group: "Louisiana",
     lead: ["U.S. Census Bureau."],
-    date: { year: null },
+    date: { year: 2019, detail: "May 31" },
     after: [
       it("2020 Census informational questionnaire"),
-      " (Form DI-Q1, 05-31-2019). https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/questionnaires-and-instructions/questionnaires/2020-informational-questionnaire-english_DI-Q1.pdf",
+      " (Form DI-Q1). https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/questionnaires-and-instructions/questionnaires/2020-informational-questionnaire-english_DI-Q1.pdf",
     ],
   },
   {
@@ -169,7 +169,7 @@ export const apaSources: readonly ApaSource[] = [
       itPt(
         "Dicionário das variáveis da PNAD contínua – 5ª visita com parte de características gerais dos moradores e rendimentos de outras fontes – 2020",
       ),
-      " [Dictionary of the variables of the PNAD Contínua – 5th visit, with the part on residents’ general characteristics and income from other sources – 2020] [Data dictionary]. https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_5/Documentacao/dicionario_PNADC_microdados_2020_visita5_20220224.xls",
+      " [Dictionary of the variables of the PNAD contínua – 5th visit with part of general characteristics of the residents and income from other sources – 2020] [Data dictionary]. https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_5/Documentacao/dicionario_PNADC_microdados_2020_visita5_20220224.xls",
     ],
     named: ["dictionary of the 2020 fifth-visit microdata"],
   },
@@ -287,7 +287,7 @@ export const apaSources: readonly ApaSource[] = [
     date: { year: null },
     after: [
       itPt("Censo demográfico: Instruções ao recenseador"),
-      " (C. D. 1.30) [Demographic census: Instructions to the enumerator]. ",
+      " [Demographic census: Instructions to the enumerator] (C. D. 1.30). ",
       { text: "Recenseamento Geral de 1950", lang: "pt" },
       " [General Census of 1950]. https://biblioteca.ibge.gov.br/visualizacao/instrumentos_de_coleta/doc46.pdf",
     ],
@@ -462,13 +462,12 @@ export const apaSources: readonly ApaSource[] = [
   {
     key: "https://archive.org/details/actsofparl1956v01cana",
     group: "Tobique",
-    lead: ["Canada."],
-    date: { year: 1956 },
-    after: [
-      "An Act to amend the Indian Act (Chapter 40, assented to 14 August 1956). In ",
-      it("Acts of the Parliament of Canada, 1956 (4-5 Elizabeth II): Part I, Public General Acts"),
-      " (pp. 285–294). " + QUEENS_PRINTER + " Internet Archive. https://archive.org/details/actsofparl1956v01cana",
+    lead: [
+      "An Act to amend the Indian Act, S.C. 1956, c. 40 (Canada), assented to 14 August 1956. Acts of the Parliament of Canada, 1956 (4-5 Elizabeth II), Part I, Public General Acts, pp. 285–294. " +
+        QUEENS_PRINTER +
+        " Internet Archive. https://archive.org/details/actsofparl1956v01cana",
     ],
+    after: [],
   },
   {
     key: "https://epe.lac-bac.gc.ca/100/205/301/ic/cdc/aboriginaldocs/stat/pdf/1956au14.PDF",
@@ -497,15 +496,12 @@ export const apaSources: readonly ApaSource[] = [
   {
     key: "https://archive.org/details/revised-statutes-of-canada-1952-volume-3",
     group: "Tobique",
-    lead: ["Canada."],
-    date: { year: 1952 },
-    after: [
-      "Indian Act (Chapter 149). In ",
-      it("The Revised Statutes of Canada, 1952"),
-      " (Vol. III, pp. 3349–3354 [sections 1 to 12] and 3387–3389 [sections 108 to 110]). " +
+    lead: [
+      "Indian Act, R.S.C. 1952, c. 149 (Canada). The Revised Statutes of Canada, 1952, Vol. III, pp. 3349–3354 (sections 1 to 12) and 3387–3389 (sections 108 to 110). " +
         QUEENS_PRINTER +
         " Internet Archive. https://archive.org/details/revised-statutes-of-canada-1952-volume-3",
     ],
+    after: [],
   },
   {
     key: "https://ethics.gc.ca/eng/tcps2-eptc2_2022_chapter2-chapitre2.html",
@@ -557,11 +553,10 @@ export const apaSources: readonly ApaSource[] = [
   {
     key: "https://digitallibrary.un.org/record/24432/files/A_36_40-EN.pdf",
     group: "Tobique",
-    lead: ["United Nations Human Rights Committee."],
-    date: { year: 1981, detail: "July 30" },
-    after: [
-      "Sandra Lovelace v. Canada, Communication No. R.6/24. Official Records of the General Assembly, Thirty-sixth Session, Supplement No. 40 (U.N. Doc. A/36/40), annex XVIII, pp. 166–175. https://digitallibrary.un.org/record/24432/files/A_36_40-EN.pdf",
+    lead: [
+      "Sandra Lovelace v. Canada, Communication No. R.6/24, Official Records of the General Assembly, Thirty-sixth Session, Supplement No. 40 (A/36/40), annex XVIII, pp. 166–175 (U.N. Human Rights Committee July 30, 1981). https://digitallibrary.un.org/record/24432/files/A_36_40-EN.pdf",
     ],
+    after: [],
     named: ["Lovelace v. Canada"],
   },
 ];

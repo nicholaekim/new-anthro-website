@@ -7,7 +7,9 @@ import { linkSegments, parseReferences } from "./references";
 // The APA reference list (content/apa.ts) put in order and lettered, once, over the whole list:
 // by author (or, with no author, by title, leaving out a first "A", "An" or "The"), letter by
 // letter with spaces, punctuation and accents ignored; then "n.d." before dated works, earliest
-// year first; then by title. One author's works of the same year get a, b, c… in that order,
+// year first; within a year, the year alone before a month and day, then by date; then by the
+// rest of the entry (for undated works, the title). One author's works of the same year get
+// a, b, c… in that order,
 // so a chapter's shorter list carries the same letters as the ending's.
 
 export type ApaReference = { key: string; runs: Run[] };
@@ -29,6 +31,18 @@ export function authorKey(source: ApaSource): string {
 
 const yearRank = (source: ApaSource) => (source.date ? (source.date.year ?? -Infinity) : -Infinity);
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// Within a year: a work with the year alone first, then by month and day ("June" before "June 3").
+export function dayRank(source: ApaSource): number {
+  const detail = source.date?.detail;
+  if (!detail) return -1;
+  const [month, day] = detail.split(" ");
+  const m = MONTHS.indexOf(month);
+  if (m < 0) throw new Error(`Unknown month in an APA date: "${detail}"`);
+  return (m + 1) * 100 + (day ? Number(day) : 0);
+}
+
 export function compareSources(a: ApaSource, b: ApaSource): number {
   const ak = authorKey(a);
   const bk = authorKey(b);
@@ -36,6 +50,9 @@ export function compareSources(a: ApaSource, b: ApaSource): number {
   const ay = yearRank(a);
   const by = yearRank(b);
   if (ay !== by) return ay - by;
+  const ad = dayRank(a);
+  const bd = dayRank(b);
+  if (ad !== bd) return ad - bd;
   const at = letters(plain(a.after));
   const bt = letters(plain(b.after));
   return at < bt ? -1 : at > bt ? 1 : 0;
